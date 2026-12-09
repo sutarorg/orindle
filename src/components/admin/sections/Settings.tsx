@@ -1,5 +1,6 @@
 import { adminDataConfigured, loadContactSubmissions, loadSettings } from "@/lib/admin/data";
 import { SITE } from "@/lib/content";
+import EnvStatus from "../EnvStatus";
 import { Card, DataTable, Empty, PageHead, Rules, dateTime, money } from "../ui";
 
 export default async function SettingsSection() {
@@ -18,7 +19,14 @@ export default async function SettingsSection() {
         status={configured ? "Read-only view" : "Setup required"}
       />
 
-      <div className="admin-grid">
+      <Card
+        title="Deployment environment"
+        subtitle="What this running build actually resolved. Names only — values are never displayed."
+      >
+        <EnvStatus />
+      </Card>
+
+      <div className="admin-grid admin-space">
         <Card title="Publication">
           <Rules
             items={[

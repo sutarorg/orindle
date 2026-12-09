@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import AdvertiserShell from "@/components/advertiser/AdvertiserShell";
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
+  // Request-time only: the closed/setup branch must never be baked into static HTML.
+  await connection();
+
   if (!isAuthConfigured()) {
     return (
       <main className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center px-6 py-16">

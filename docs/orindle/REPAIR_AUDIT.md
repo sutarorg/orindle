@@ -231,3 +231,43 @@ unconfigured notice and `noindex`, `/admin` setup screen, `/admin/articles` no d
 could not execute in this environment — Chromium is missing `libnspr4`/`libnss3`. A real
 password sign-in against hosted Supabase was also not exercised: no credentials were
 supplied, and the `supabase` connection is off.
+
+## Follow-up: "environment variables are not connected" on /admin (9 December 2026)
+
+**Reported.** `/admin` kept showing the "Admin workspace is not configured" screen on a
+deployment where every Supabase variable was set in the hosting dashboard.
+
+**Root causes (three, all confirmed).**
+
+1. **The setup branch was prerendered.** `src/app/admin/(workspace)/layout.tsx` returned
+   the setup screen without touching a dynamic API, so `/admin` was emitted as `○` (static)
+   at build time. Whatever the environment looked like during that build was frozen into the
+   HTML — adding variables afterwards could never change the response. Reproduced locally:
+   `next start` with `NEXT_PUBLIC_SUPABASE_URL` + keys set still served the screen.
+2. **Only one key name was accepted.** The code required
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, while the Vercel ↔ Supabase integration injects
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY`. A correctly configured deployment therefore reported
+   "not configured".
+3. **`NEXT_PUBLIC_*` was read through a literal expression**, which Next.js replaces with the
+   build-time value. A variable added after the build stays `undefined` at runtime even when
+   the host exposes it.
+
+**Fixes.**
+
+| Area | Change |
+| --- | --- |
+| Render mode | `await connection()` in the admin and advertiser layouts and on `/admin/login`; every workspace route now builds as `◐` (request-time) instead of `○` |
+| Variable names | `src/lib/server/env.ts` resolves URL, anon key and service key across all documented aliases, preferring the runtime-only names |
+| Inlining | the resolver reads `process.env[name]` dynamically, so values added on the host after the build are picked up at runtime (no rebuild needed for the unprefixed names) |
+| Diagnostics | `/admin/settings` and both setup screens list every candidate name and whether it resolved — names only, values are never rendered or logged |
+| Proxy gate | signed-out workspace requests now get a real `307` to `/admin/login?next=…` before rendering, instead of a 200 shell containing a client-side redirect |
+| Master Prompt | `GET /api/admin/editorial/master-prompt` always returns the prompt: when the archive is unreachable it composes from the bundled ruleset and sets `degraded`, and the panel shows that notice instead of "unavailable". The panel is also on `/admin` itself |
+
+**Verified.** `tsc` 0 errors · lint clean · 119 unit tests / 17 files (8 new env tests, 5 new
+route tests) · build PASS with all workspace routes `◐` · `next start` with Vercel-style
+names: `/admin` → `307 /admin/login?next=%2Fadmin`, `/admin/articles` →
+`307 …next=%2Fadmin%2Farticles`, `/admin/login` 200, `/advertiser` → `307 /login?next=%2Fadvertiser`;
+unconfigured build still shows the setup screens and the missing-name list.
+
+**Not verified.** A full sign-in against a live Supabase project (the `supabase` connection is
+off and no credentials were supplied), and the Playwright suite (Chromium cannot start here).

@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { resolveSupabaseConfig } from "@/lib/server/env";
 
 /** Sign out: clears the Supabase session cookies and returns to the homepage. */
 export async function POST(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const { url, anonKey: key } = resolveSupabaseConfig();
   if (url && key) {
     const jar = await cookies();
     const supabase = createServerClient(url, key, {

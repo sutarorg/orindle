@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import AdminShell from "@/components/admin/AdminShell";
 import { isAuthConfigured, requireAdmin } from "@/lib/server/auth";
+import EnvStatus from "@/components/admin/EnvStatus";
+import { missingEnvFor } from "@/lib/server/env";
 
 // Session-dependent route: opt out of instant-navigation validation and render
 // on the server for the signed-in user (Next.js 16 Cache Components).
@@ -19,10 +22,21 @@ export const metadata: Metadata = {
  * - Signed out → redirect to /admin/login?next=… (served outside this route group).
  * - Signed in without the admin role → a truthful 403, never any data.
  */
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  // Render on every request. Without this the layout is prerendered at build time,
+  // which bakes the "not configured" screen (and empty section shells) into the
+  // static HTML — a deployment whose variables were added after the build would
+  // keep serving that screen forever. `connection()` is the Cache Components way to
+  // opt out; `export const dynamic` is a hard error here.
+  await connection();
+
   if (!isAuthConfigured()) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center px-6 py-16">
+      <main className="mx-auto flex min-h-screen max-w-[720px] flex-col justify-center px-6 py-16">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
           Orindle
         </p>
@@ -30,15 +44,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           Admin workspace is not configured
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
-          This workspace requires Supabase Auth. Set
-          <code className="mx-1 rounded bg-page px-1.5 py-0.5 text-[13px]">NEXT_PUBLIC_SUPABASE_URL</code>
-          and
-          <code className="mx-1 rounded bg-page px-1.5 py-0.5 text-[13px]">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>
-          in the deployment environment, apply the migrations in
-          <code className="mx-1 rounded bg-page px-1.5 py-0.5 text-[13px]">supabase/migrations</code>
-          and promote the first administrator as described in DEPLOYMENT.md. Until then this route
-          exposes no data and no controls.
+          This workspace requires Supabase Auth, and this deployment is missing{" "}
+          <strong>{missingEnvFor("auth").join(" and ")}</strong>. Add the
+          variable in your hosting dashboard and redeploy — the panel below
+          shows which names the running build actually resolved.
         </p>
+        <div className="mt-6 rounded-card border border-line bg-surface p-5">
+          <EnvStatus />
+        </div>
+        <Link href="/" className="admin-button mt-6 inline-flex w-fit">
+          ← Back to Orindle News
+        </Link>
       </main>
     );
   }
@@ -51,11 +67,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           Administrator access required
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
-          You are signed in, but this account does not hold the administrator role. Advertiser
-          accounts can use the advertising dashboard; administrator access is granted only by the
-          site owner.
+          You are signed in, but this account does not hold the administrator
+          role. Advertiser accounts can use the advertising dashboard;
+          administrator access is granted only by the site owner.
         </p>
-        <Link href="/advertiser" className="admin-button mt-6 inline-flex w-fit">
+        <Link
+          href="/advertiser"
+          className="admin-button mt-6 inline-flex w-fit"
+        >
           Go to the advertiser dashboard
         </Link>
       </main>

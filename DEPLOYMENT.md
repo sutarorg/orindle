@@ -85,6 +85,13 @@ locally, restore from a backup (section 20) — there is no down-migration.
    - Additional redirect URLs: `https://orindle.com/auth/callback`,
      `https://*.vercel.app/auth/callback` (preview), `http://localhost:3000/auth/callback`.
 3. Password minimum length 8, matching the client validation.
+
+**Variable names.** Any of these are accepted (first present wins): `SUPABASE_URL` /
+`NEXT_PUBLIC_SUPABASE_URL`; `NEXT_PUBLIC_SUPABASE_ANON_KEY` /
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` /
+`SUPABASE_ANON_KEY`; `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_SERVICE_KEY` /
+`SUPABASE_SECRET_KEY`. `/admin/settings` reports which name each value came from, so a
+misnamed variable is visible instead of silent.
 4. Public sign-up can only ever create an *advertiser*. The `admin` role is never
    assignable through sign-up; see section 7.
 
@@ -315,7 +322,7 @@ After each preview deploy, check:
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `/admin` shows "not configured" | `NEXT_PUBLIC_SUPABASE_URL`/publishable key missing | set both, redeploy |
+| `/admin` shows "not configured" | none of the accepted URL/key names resolved in the running build | open `/admin/settings` or the setup screen: it lists each name and whether it resolved. Add the missing one and redeploy — `NEXT_PUBLIC_*` values are captured at build time, so a variable added after the last build needs a new deployment. Setting the unprefixed names (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) makes the value runtime-readable. |
 | Signed in but 403 on `/admin` | no `admin` row in `user_roles` | section 7 |
 | Redirect loop on `/advertiser` | cookies blocked or wrong project URL | check the URL, clear cookies |
 | `POST /api/admin/editorial/import` → 403 | `Origin` header ≠ `ORINDLE_SITE_ORIGIN` | fix the env value |

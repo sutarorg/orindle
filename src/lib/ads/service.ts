@@ -8,6 +8,7 @@ import {
   type RotationCandidate,
 } from "./rotation";
 import type { AdPlacementKind, AdServeResponse } from "@/lib/types";
+import { resolveSupabaseConfig } from "@/lib/server/env";
 
 /**
  * First-party ad delivery against Supabase.
@@ -24,15 +25,11 @@ const PLACEMENTS: AdPlacementKind[] = [
 ];
 
 export function isAdDeliveryConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY,
-  );
+  return resolveSupabaseConfig().serverReady;
 }
 
 function privileged(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const { url, serviceRoleKey: secret } = resolveSupabaseConfig();
   if (!url || !secret) return null;
   return createClient(url, secret, {
     auth: {
@@ -55,7 +52,7 @@ interface CandidateRow {
 }
 
 function publicUrl(path: string): string {
-  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const base = resolveSupabaseConfig().url;
   if (!base) return "";
   return `${base}/storage/v1/object/public/ad-creatives/${path}`;
 }
