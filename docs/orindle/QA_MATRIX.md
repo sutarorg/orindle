@@ -101,3 +101,16 @@ real data paths; Master Prompt built, versioned and copyable.
 | Keyboard/a11y: labelled fields, `aria-describedby` errors, focus to first invalid field, show/hide password, disabled submit | ✅ Implemented; screen-reader run not performed |
 | Responsive fit at 360/390/768/1440 | ⚠️ Spec written (`tests/e2e/admin-login.spec.ts`), **not run** — Chromium cannot start here (missing `libnspr4`/`libnss3`) |
 | Type check, lint, unit suite, build | ✅ `tsc` 0 errors · lint clean · 106 unit tests / 15 files · build PASS |
+
+### Environment resolution and Master Prompt availability — 9 December 2026
+
+| Check | Result |
+| --- | --- |
+| `/admin` is not build-baked | ✅ All workspace routes build as `◐`; `next start` with runtime env redirects instead of serving the setup screen |
+| Alias resolution (`NEXT_PUBLIC_SUPABASE_ANON_KEY`, `..._PUBLISHABLE_KEY`, `SUPABASE_URL`, …) | ✅ 8 unit tests |
+| Missing names are visible, values never rendered | ✅ `/admin/settings` + setup screens list candidates and sources |
+| Master Prompt served when the archive is unreachable | ✅ 5 route tests: 200 with `degraded: "not_configured"` / `"context_unavailable"`, prompt always contains the header |
+| Master Prompt visible on `/admin` itself | ✅ Card added to Overview; rendered per request |
+| Signed-out workspace request returns a real 307 | ✅ `curl`: `/admin` → `307 /admin/login?next=%2Fadmin`, `/advertiser` → `307 /login?next=%2Fadvertiser` |
+| Real sign-in against hosted Supabase | ⚠️ Not executed — no credentials, `supabase` connection off |
+| Playwright suite | ⚠️ Not executed — Chromium lacks `libnspr4`/`libnss3` |

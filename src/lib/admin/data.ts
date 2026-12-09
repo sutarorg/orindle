@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { resolveSupabaseConfig } from "@/lib/server/env";
 
 /**
  * Admin read models.
@@ -17,8 +18,7 @@ export interface AdminData<T> {
 }
 
 function privileged(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const { url, serviceRoleKey: secret } = resolveSupabaseConfig();
   if (!url || !secret) return null;
   return createClient(url, secret, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -26,7 +26,7 @@ function privileged(): SupabaseClient | null {
 }
 
 export function adminDataConfigured(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return resolveSupabaseConfig().serverReady;
 }
 
 /* ---------------------------------- overview ----------------------------- */

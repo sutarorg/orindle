@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
+import { resolveSupabaseConfig } from "@/lib/server/env";
 
 /**
  * POST /api/contact
@@ -61,8 +62,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ status: "stored" }, { headers: noStore });
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const { url, serviceRoleKey: secret } = resolveSupabaseConfig();
   if (!url || !secret) {
     return NextResponse.json({ status: "not_configured" }, { status: 503, headers: noStore });
   }

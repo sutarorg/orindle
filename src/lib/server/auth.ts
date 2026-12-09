@@ -3,6 +3,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { logMissingEnvironment, resolveSupabaseConfig } from "./env";
 
 /**
  * Server-side identity and role checks.
@@ -17,17 +18,20 @@ export interface SessionUser {
   email: string | null;
 }
 
+/**
+ * Auth is configured when a project URL and an anon/publishable key resolve at
+ * **runtime** (see `env.ts` for the accepted aliases and why the lookup is dynamic).
+ */
 export function isAuthConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-  );
+  return resolveSupabaseConfig().authReady;
 }
 
 async function serverClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return null;
+  const { url, anonKey: key } = resolveSupabaseConfig();
+  if (!url || !key) {
+    logMissingEnvironment("auth");
+    return null;
+  }
   const jar = await cookies();
   return createServerClient(url, key, {
     cookies: {

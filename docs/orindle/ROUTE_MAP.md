@@ -42,8 +42,8 @@ Updated 2026-12-09: public routes, admin workspace, advertiser workspace and API
 | `GET /api/ads/click` | `src/app/api/ads/click/route.ts` | Dynamic | Records click, redirects to the stored approved URL |
 | `GET/POST /api/admin/editorial/master-prompt` | `src/app/api/admin/editorial/master-prompt/route.ts` | Dynamic, admin-only | Compose / save a version of the Master Prompt |
 | `POST /api/admin/editorial/import` | `src/app/api/admin/editorial/import/route.ts` | Dynamic, admin-only | Atomic ten-article batch import (drafts) |
-| `/admin/login` | `src/app/admin/login/page.tsx` | Request-time (session read) | Administrator email/password sign-in; `noindex`; `?next=` sanitised to an `/admin` path |
-| `/admin` + 7 sections | `src/app/admin/(workspace)/**` | Static shells, request-time guard | Overview, Articles, AI Publishing Studio, Advertising, Analytics, SEO, Earnings, Settings |
+| `/admin/login` | `src/app/admin/login/page.tsx` | Request-time (`connection()`) | Administrator email/password sign-in; `noindex`; `?next=` sanitised to an `/admin` path |
+| `/admin` + 7 sections | `src/app/admin/(workspace)/**` | Request-time render (`connection()`), proxy gate + layout guard | Overview, Articles, AI Publishing Studio, Advertising, Analytics, SEO, Earnings, Settings |
 | `/advertiser` + 5 sections | `src/app/advertiser/**` | Static shells, request-time guard | Overview, Business Profile, My Advertisement, Performance, Billing, Account |
 
 ## Launch categories (`/category/[slug]`)
@@ -74,7 +74,12 @@ empty/truthful states until Supabase supplies content.
 
 ## Stage 2 admin workspace
 
-Eight routes: `/admin`, `/admin/articles`, `/admin/ai-studio`, `/admin/advertising`, `/admin/analytics`, `/admin/seo`, `/admin/earnings`, `/admin/settings`. Each is its own page file under `src/app/admin/<section>/page.tsx`; there is no catch-all segment (a `[section]` segment broke metadata prerendering under Cache Components, see REPAIR_AUDIT). Protection lives in `src/app/admin/(workspace)/layout.tsx` — a route group, so `/admin/login` sits outside it and stays reachable. The layout verifies a Supabase session plus the `admin` role from `public.user_roles`; signed-out → `/admin/login?next=…`; non-admin → 403 page; unconfigured → setup screen with no data. The sign-in page posts to the server action `signIn` (`src/lib/server/auth-actions.ts`), which rate-limits per IP and per email, verifies the password with Supabase Auth, requires the admin role, and signs out any non-admin it authenticated. `?next=` is passed through `safeAdminRedirect` (`src/lib/server/redirects.ts`), which only allows same-origin `/admin/...` paths. Data comes from `src/lib/admin/data.ts`.
+Eight routes: `/admin`, `/admin/articles`, `/admin/ai-studio`, `/admin/advertising`, `/admin/analytics`, `/admin/seo`, `/admin/earnings`, `/admin/settings`. Each is its own page file under `src/app/admin/<section>/page.tsx`; there is no catch-all segment (a `[section]` segment broke metadata prerendering under Cache Components, see REPAIR_AUDIT). Protection lives in `src/app/admin/(workspace)/layout.tsx` — a route group, so `/admin/login` sits outside it and stays reachable. The layout verifies a Supabase session plus the `admin` role from `public.user_roles`; signed-out → `/admin/login?next=…`; non-admin → 403 page; unconfigured → setup screen with no data. The sign-in page posts to the server action `signIn` (`src/lib/server/auth-actions.ts`), which rate-limits per IP and per email, verifies the password with Supabase Auth, requires the admin role, and signs out any non-admin it authenticated. `?next=` is passed through `safeAdminRedirect` (`src/lib/server/redirects.ts`), which only allows same-origin `/admin/...` paths.
+
+Two separate things keep this correct in production:
+
+1. **No build-time baking.** The workspace layout awaits `connection()`, so `/admin/**` and `/advertiser/**` are rendered per request. Without it Next.js prerendered the layout's setup branch into static HTML, and a deployment whose variables were added after that build kept showing "not configured" forever. They now appear as `◐` in the build output, never `○`.
+2. **A proxy gate.** `src/proxy.ts` redirects a request that carries no Supabase session cookie with a real `307` to `/admin/login?next=…` (or `/login?next=…`), before any HTML is streamed. The layout still verifies the token and the admin role — the gate is a fast path, not the authorisation. Data comes from `src/lib/admin/data.ts`.
 
 ## Stage 3 advertiser workspace
 

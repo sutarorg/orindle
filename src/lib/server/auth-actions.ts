@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import { rateLimit } from "@/lib/rate-limit";
 import { validateAuth } from "@/lib/validation";
 import { safeAdminRedirect, safeAdvertiserRedirect } from "./redirects";
+import { resolveSupabaseConfig } from "./env";
 
 /**
  * Password sign-in for the private workspaces.
@@ -34,8 +35,7 @@ interface SignInInput {
 }
 
 export async function signIn(input: SignInInput): Promise<SignInResult> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const { url, anonKey: key } = resolveSupabaseConfig();
   if (!url || !key) return { status: "not_configured" };
 
   const email = (input.email ?? "").trim();
@@ -118,8 +118,7 @@ export async function signIn(input: SignInInput): Promise<SignInResult> {
 
 /** Sign out from either workspace and return to the public site. */
 export async function signOut(): Promise<void> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const { url, anonKey: key } = resolveSupabaseConfig();
   if (url && key) {
     const jar = await cookies();
     const supabase = createServerClient(url, key, {
@@ -156,8 +155,7 @@ export async function signUp(input: {
   email: string;
   password: string;
 }): Promise<SignUpResult> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const { url, anonKey: key } = resolveSupabaseConfig();
   if (!url || !key) return { status: "not_configured" };
 
   const fieldErrors = validateAuth("signup", input);
@@ -216,8 +214,7 @@ export async function requestPasswordReset(input: {
   retryAfterSeconds?: number;
   fieldErrors?: Record<string, string>;
 }> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const { url, anonKey: key } = resolveSupabaseConfig();
   if (!url || !key) return { status: "not_configured" };
 
   const fieldErrors = validateAuth("forgot-password", input);

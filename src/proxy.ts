@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { CATEGORIES, TOPICS } from "@/lib/content";
 import { FIXTURE_ARTICLES } from "@/lib/fixtures";
+import { resolveSupabaseConfig } from "@/lib/server/env";
 
 /**
  * Proxy (Next.js 16 middleware).
@@ -24,7 +25,51 @@ import { FIXTURE_ARTICLES } from "@/lib/fixtures";
 
 const REWRITE_404 = "/__orindle-no-such-page__";
 
+/**
+ * Redirect a signed-out visitor away from a private workspace *before* the render
+ * starts. The layout still verifies the session and the admin role — this gate only
+ * saves a wasted render and, importantly, answers with a real 307 instead of a
+ * streamed shell containing a client-side redirect.
+ *
+ * Skipped entirely when Supabase Auth is not configured: the layouts then own the
+ * "not configured" explanation.
+ */
+function workspaceGate(request: NextRequest): NextResponse | null {
+  if (!resolveSupabaseConfig().authReady) return null;
+
+  const { pathname, search } = request.nextUrl;
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdminLogin =
+    pathname === "/admin/login" || pathname.startsWith("/admin/login/");
+  const isAdvertiser =
+    pathname === "/advertiser" || pathname.startsWith("/advertiser/");
+  if (!isAdmin && !isAdvertiser) return null;
+  if (isAdminLogin) return null;
+
+  // Supabase session cookies are `sb-<ref>-auth-token`, possibly chunked with a
+  // `.0`, `.1` suffix. Presence only — the layout verifies the token properly.
+  const hasSession = request.cookies
+    .getAll()
+    .some(
+      (cookie) =>
+        cookie.name.startsWith("sb-") && cookie.name.includes("-auth-token"),
+    );
+  if (hasSession) return null;
+
+  const next = `${pathname}${search}`;
+  const target = isAdmin
+    ? `/admin/login?next=${encodeURIComponent(next)}`
+    : `/login?next=${encodeURIComponent(next)}`;
+  const url = request.nextUrl.clone();
+  url.pathname = target.split("?")[0];
+  url.search = target.slice(target.indexOf("?"));
+  return NextResponse.redirect(url, 307);
+}
+
 export async function proxy(request: NextRequest) {
+  const gated = workspaceGate(request);
+  if (gated) return gated;
+
   let response = await refreshSession(request);
 
   const { pathname } = request.nextUrl;
@@ -69,8 +114,7 @@ export async function proxy(request: NextRequest) {
 }
 
 async function refreshSession(request: NextRequest): Promise<NextResponse> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const { url, anonKey: key } = resolveSupabaseConfig();
   if (!url || !key) return NextResponse.next();
 
   let response = NextResponse.next({ request });

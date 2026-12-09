@@ -1,9 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getSessionUser, hasRole } from "@/lib/server/auth";
-import { loadPromptContext, toPromptInput } from "@/lib/editorial/context";
+import {
+  EMPTY_CONTEXT,
+  loadPromptContext,
+  toPromptInput,
+  type LoadedContext,
+} from "@/lib/editorial/context";
 import { buildMasterPrompt } from "@/lib/editorial/master-prompt";
 import { rateLimit } from "@/lib/rate-limit";
+import { resolveSupabaseConfig } from "@/lib/server/env";
 import { createClient } from "@supabase/supabase-js";
 
 /**
@@ -32,14 +38,27 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "unauthorized" }, { status: auth.status, headers: noStore });
   }
 
+  // The Master Prompt is always served. When the archive cannot be read, the
+  // prompt is composed from the bundled editorial rules alone and flagged
+  // `degraded`, so the owner still has the live prompt to copy — labelled honestly
+  // rather than replaced by an error card.
+  const config = resolveSupabaseConfig();
+  let loaded: LoadedContext | null = null;
+  let degraded: "not_configured" | "context_unavailable" | null = null;
+
   try {
-    const loaded = await loadPromptContext();
-    if (!loaded.configured) {
-      return NextResponse.json(
-        { error: "not_configured" },
-        { status: 503, headers: noStore },
-      );
-    }
+    loaded = await loadPromptContext();
+  } catch {
+    degraded = "context_unavailable";
+  }
+
+  if (loaded && !loaded.configured) {
+    degraded = "not_configured";
+    loaded = null;
+  }
+  loaded ??= EMPTY_CONTEXT;
+
+  try {
     const built = buildMasterPrompt(toPromptInput(loaded));
     return NextResponse.json(
       {
@@ -49,11 +68,14 @@ export async function GET(request: NextRequest) {
         generatedAt: built.generatedAt,
         counts: built.counts,
         templateBody: loaded.activeVersion?.body ?? null,
+        degraded,
+        storageReady: config.serverReady,
       },
       { headers: noStore },
     );
   } catch {
-    return NextResponse.json({ error: "context_unavailable" }, { status: 503, headers: noStore });
+    // The builder itself failed (a bug, not a missing database). Say so plainly.
+    return NextResponse.json({ error: "compose_failed" }, { status: 500, headers: noStore });
   }
 }
 
@@ -82,8 +104,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const { url, serviceRoleKey: secret } = resolveSupabaseConfig();
   if (!url || !secret) {
     return NextResponse.json({ error: "not_configured" }, { status: 503, headers: noStore });
   }

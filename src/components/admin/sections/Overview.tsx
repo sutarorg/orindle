@@ -1,6 +1,22 @@
 import Link from "next/link";
 import { adminDataConfigured, loadOverview } from "@/lib/admin/data";
+import MasterPromptPanel from "../MasterPromptPanel";
 import { Card, Empty, Metrics, PageHead, money } from "../ui";
+
+/** The Master Prompt card is the same panel as AI Studio, always available. */
+function MasterPromptCard() {
+  return (
+    <Card
+      title="Master Prompt"
+      subtitle="Current date, archive, editorial memory and coverage gaps are appended at copy time"
+    >
+      <MasterPromptPanel />
+      <Link href="/admin/ai-studio" className="admin-button mt-4 inline-flex">
+        Open AI Publishing Studio
+      </Link>
+    </Card>
+  );
+}
 
 /** Overview — every figure is a live query, separated by source of truth. */
 export default async function OverviewSection() {
@@ -17,10 +33,16 @@ export default async function OverviewSection() {
             title="No data source is configured"
             body="Add NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to this deployment, apply the migrations in supabase/migrations, then reload. No figures are displayed until real records exist."
           />
-          <Link href="/admin/settings" className="admin-button mt-4 inline-flex">
+          <Link
+            href="/admin/settings"
+            className="admin-button mt-4 inline-flex"
+          >
             View settings
           </Link>
         </Card>
+        <div className="admin-space">
+          <MasterPromptCard />
+        </div>
       </>
     );
   }
@@ -31,9 +53,15 @@ export default async function OverviewSection() {
   if (!data) {
     return (
       <>
-        <PageHead section="overview" description="A live view of the publication, advertising and business health." />
+        <PageHead
+          section="overview"
+          description="A live view of the publication, advertising and business health."
+        />
         <Card title="Overview unavailable">
-          <Empty title="The reporting query failed" body="Reload to retry. No figures are shown rather than an incorrect zero." />
+          <Empty
+            title="The reporting query failed"
+            body="Reload to retry. No figures are shown rather than an incorrect zero."
+          />
         </Card>
       </>
     );
@@ -49,7 +77,9 @@ export default async function OverviewSection() {
       <PageHead
         section="overview"
         description="A live view of the publication, advertising and business health."
-        status={data.memberships.active === 0 ? "No active memberships" : "Live data"}
+        status={
+          data.memberships.active === 0 ? "No active memberships" : "Live data"
+        }
       />
 
       <Metrics
@@ -105,31 +135,52 @@ export default async function OverviewSection() {
           <div className="admin-space">
             <div className="admin-rule">
               <strong>MRR</strong>
-              <span>Sum of active membership amounts. Past-due and canceled memberships are excluded.</span>
+              <span>
+                Sum of active membership amounts. Past-due and canceled
+                memberships are excluded.
+              </span>
             </div>
             <div className="admin-rule">
               <strong>Cash received</strong>
-              <span>Confirmed Dodo payments only. Not connected until verified webhook records exist.</span>
+              <span>
+                Confirmed Dodo payments only. Not connected until verified
+                webhook records exist.
+              </span>
             </div>
             <div className="admin-rule">
               <strong>Profit</strong>
-              <span>Cash received minus refunds, provider fees and operating costs. Not derivable yet.</span>
+              <span>
+                Cash received minus refunds, provider fees and operating costs.
+                Not derivable yet.
+              </span>
             </div>
           </div>
         </Card>
 
-        <Card title="Measurement source" subtitle="Orindle first-party analytics only.">
+        <Card
+          title="Measurement source"
+          subtitle="Orindle first-party analytics only."
+        >
           <div className="admin-space">
             <div className="admin-rule">
               <strong>Advertising delivery</strong>
-              <span>First-party ad ledger written when a creative is served, viewed, clicked or skipped.</span>
+              <span>
+                First-party ad ledger written when a creative is served, viewed,
+                clicked or skipped.
+              </span>
             </div>
             <div className="admin-rule">
               <strong>Reader analytics</strong>
-              <span>No third-party analytics product is installed on Orindle.</span>
+              <span>
+                No third-party analytics product is installed on Orindle.
+              </span>
             </div>
           </div>
         </Card>
+      </div>
+
+      <div className="admin-space">
+        <MasterPromptCard />
       </div>
     </>
   );

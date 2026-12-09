@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { CATEGORIES } from "@/lib/content";
+import { resolveSupabaseConfig } from "@/lib/server/env";
 import type {
   ArchiveEntry,
   BatchEntry,
@@ -32,15 +33,14 @@ export interface LoadedContext {
 }
 
 function privileged(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const { url, serviceRoleKey: secret } = resolveSupabaseConfig();
   if (!url || !secret) return null;
   return createClient(url, secret, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }
 
-const EMPTY: LoadedContext = {
+export const EMPTY_CONTEXT: LoadedContext = {
   configured: false,
   activeVersion: null,
   archive: [],
@@ -52,7 +52,7 @@ const EMPTY: LoadedContext = {
 
 export async function loadPromptContext(): Promise<LoadedContext> {
   const client = privileged();
-  if (!client) return EMPTY;
+  if (!client) return EMPTY_CONTEXT;
 
   const [versionResult, archiveResult, batchResult, draftResult, memoryResult] =
     await Promise.all([
