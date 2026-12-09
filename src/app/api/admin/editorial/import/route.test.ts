@@ -1,0 +1,17 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+import {NextRequest} from 'next/server';
+const state=vi.hoisted(()=>({clients:null as unknown}));
+vi.mock('@/lib/server/supabase',()=>({editorialClients:async()=>state.clients}));
+import {POST} from './route';
+function request(body:string,origin='https://orindle.test',type='application/json'){return new NextRequest('https://orindle.test/api/admin/editorial/import',{method:'POST',headers:{origin,'content-type':type},body})}
+const item=(i:number)=>({title:`A distinct useful headline ${i}`,slug:`story-${i}`,excerpt:'A sufficiently informative article excerpt.',categorySlug:'ai-technology',contentMarkdown:Array(300).fill('research').join(' '),primaryKeyword:`keyword ${i}`,secondaryKeywords:[],searchIntent:'learn about technology',editorialAngle:'A valuable original editorial angle.',topicCluster:'technology',metaTitle:'A useful title',metaDescription:'A sufficiently long description for the article.',ogTitle:'A useful title',ogDescription:'A sufficiently clear social description.',byline:'Orindle Editorial Team',sources:[{title:'Primary source',publisher:'Publisher',url:'https://example.org/source',publicationDate:'2026-12-01',accessDate:'2026-12-02',claimSupported:'Supports the main claim'}],media:[],internalLinkSlugs:[],schemaType:'Article'});
+function clients(admin=true){const rpc=vi.fn(async()=>({data:'4f22c8a4-5bdd-42d4-94f7-c7827aff29a2',error:null}));const maybeSingle=vi.fn(async()=>({data:admin?{role:'admin'}:null,error:null}));const query={select:()=>query,eq:()=>query,maybeSingle};return {rpc,client:{user:{auth:{getClaims:async()=>({data:{claims:{sub:'user-id'}},error:null})},from:()=>query},privileged:{rpc}}}}
+beforeEach(()=>{process.env.ORINDLE_SITE_ORIGIN='https://orindle.test';state.clients=null});
+describe('editorial import endpoint',()=>{
+ it('rejects cross-origin before any privileged access',async()=>{const r=await POST(request('{}','https://evil.test'));expect(r.status).toBe(403);expect(r.headers.get('cache-control')).toContain('no-store')});
+ it('fails closed without provider configuration',async()=>expect((await POST(request('{}'))).status).toBe(503));
+ it('requires verified claims and an admin database role',async()=>{const x=clients(false);state.clients=x.client;expect((await POST(request('{}'))).status).toBe(403);expect(x.rpc).not.toHaveBeenCalled();state.clients={...x.client,user:{...x.client.user,auth:{getClaims:async()=>({data:null,error:new Error('invalid')})}}};expect((await POST(request('{}'))).status).toBe(401)});
+ it('rejects invalid input without invoking the database',async()=>{const x=clients();state.clients=x.client;expect((await POST(request('{'))).status).toBe(400);expect((await POST(request(JSON.stringify({articles:[]})))).status).toBe(422);expect(x.rpc).not.toHaveBeenCalled()});
+ it('returns draft status only after database success',async()=>{const x=clients();state.clients=x.client;const r=await POST(request(JSON.stringify({articles:Array.from({length:10},(_,i)=>item(i))})));expect(r.status).toBe(201);expect((await r.json()).status).toBe('imported_as_drafts');expect(x.rpc).toHaveBeenCalledOnce()});
+ it('does not leak database errors or claim an import on failure',async()=>{const x=clients();x.rpc.mockResolvedValueOnce({data:null as unknown as string,error:{message:'secret'} as unknown as null});state.clients=x.client;const r=await POST(request(JSON.stringify({articles:Array.from({length:10},(_,i)=>item(i))})));expect(r.status).toBe(409);expect(JSON.stringify(await r.json())).not.toContain('secret')});
+});
