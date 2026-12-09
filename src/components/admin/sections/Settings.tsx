@@ -1,11 +1,14 @@
-import { adminDataConfigured, loadSettings } from "@/lib/admin/data";
+import { adminDataConfigured, loadContactSubmissions, loadSettings } from "@/lib/admin/data";
 import { SITE } from "@/lib/content";
-import { Card, Empty, PageHead, Rules, dateTime, money } from "../ui";
+import { Card, DataTable, Empty, PageHead, Rules, dateTime, money } from "../ui";
 
 export default async function SettingsSection() {
   const configured = adminDataConfigured();
-  const settings = configured ? await loadSettings() : null;
+  const [settings, contact] = configured
+    ? await Promise.all([loadSettings(), loadContactSubmissions()])
+    : [null, null];
   const data = settings?.data ?? null;
+  const messages = contact?.data ?? [];
 
   return (
     <>
@@ -65,6 +68,38 @@ export default async function SettingsSection() {
               ["Secrets", "Server-only environment variables, never bundled"],
             ]}
           />
+        </Card>
+      </div>
+
+      <div className="admin-space">
+        <Card
+          title="Contact inbox"
+          subtitle="Messages submitted through /contact, stored in Supabase and visible to administrators only."
+        >
+          {!configured ? (
+            <Empty title="Database not configured" body="Submissions appear here once Supabase is configured." />
+          ) : messages.length === 0 ? (
+            <Empty
+              title="No messages yet"
+              body="Nothing has been submitted. The public contact page also offers a direct email link."
+            />
+          ) : (
+            <DataTable
+              caption="Contact submissions"
+              columns={["Received", "From", "Subject", "Message"]}
+              rows={messages.map((row) => [
+                dateTime(row.createdAt),
+                <span key="f">
+                  {row.name}
+                  <span className="block text-[12px] text-ink-muted">{row.email}</span>
+                </span>,
+                row.subject,
+                <span key="m" className="block max-w-[420px]">
+                  {row.message}
+                </span>,
+              ])}
+            />
+          )}
         </Card>
       </div>
     </>
