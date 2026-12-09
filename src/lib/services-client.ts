@@ -8,6 +8,11 @@ import type {
 } from "./types";
 import { SITE } from "./content";
 import { validateAuth, validateContact } from "./validation";
+import {
+  requestPasswordReset,
+  signIn,
+  signUp,
+} from "./server/auth-actions";
 
 /**
  * Browser-side entry points for the contact/auth integration contracts.
@@ -68,6 +73,61 @@ export async function submitAuth(
   const fieldErrors = validateAuth(mode, input);
   if (Object.keys(fieldErrors).length > 0) {
     return { status: "validation_error", fieldErrors };
+  }
+
+  if (mode === "login") {
+    const result = await signIn({
+      email: input.email ?? "",
+      password: input.password ?? "",
+      requireAdmin: false,
+      next: "/advertiser",
+    });
+    switch (result.status) {
+      case "ok":
+        return { status: "ok", redirectTo: result.redirectTo };
+      case "validation_error":
+        return { status: "validation_error", fieldErrors: result.fieldErrors };
+      case "invalid_credentials":
+        return { status: "invalid_credentials" };
+      case "rate_limited":
+        return { status: "rate_limited", retryAfterSeconds: result.retryAfterSeconds };
+      default:
+        return { status: "not_connected" };
+    }
+  }
+
+  if (mode === "signup") {
+    const result = await signUp({
+      name: input.name ?? "",
+      email: input.email ?? "",
+      password: input.password ?? "",
+    });
+    switch (result.status) {
+      case "signed_in":
+        return { status: "ok", redirectTo: result.redirectTo };
+      case "confirm_email":
+        return { status: "confirm_email" };
+      case "validation_error":
+        return { status: "validation_error", fieldErrors: result.fieldErrors };
+      case "already_registered":
+        return {
+          status: "validation_error",
+          fieldErrors: { email: "An account with this email already exists. Try signing in." },
+        };
+      case "rate_limited":
+        return { status: "rate_limited", retryAfterSeconds: result.retryAfterSeconds };
+      default:
+        return { status: "not_connected" };
+    }
+  }
+
+  const reset = await requestPasswordReset({ email: input.email ?? "" });
+  if (reset.status === "sent") return { status: "confirm_email" };
+  if (reset.status === "validation_error" && reset.fieldErrors) {
+    return { status: "validation_error", fieldErrors: reset.fieldErrors };
+  }
+  if (reset.status === "rate_limited") {
+    return { status: "rate_limited", retryAfterSeconds: reset.retryAfterSeconds ?? 60 };
   }
   return { status: "not_connected" };
 }

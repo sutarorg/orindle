@@ -88,3 +88,16 @@ real data paths; Master Prompt built, versioned and copyable.
 ### Stage 4 offline continuation
 
 70/70 unit tests passed (including PGlite simulations and mocked import route), and 17/17 admin/advertiser Chromium tests passed. Lint, TypeScript and production build passed. The database functions and API have not been tested against a real Supabase instance, and neither is wired to a user workflow. No screenshots retained. See `STAGE4_PROGRESS.md` for caveats and remaining launch blockers.
+### Administrator sign-in page — 9 December 2026
+
+| Check | Result |
+| --- | --- |
+| `/admin/login` returns 200 with a real form when Supabase is configured; honest setup screen when not | ✅ Verified in unconfigured mode via `next start`; configured branch not exercised (no credentials) |
+| Signed-out `/admin` redirect target | ✅ Guard now targets `/admin/login?next=…`; redirect observed only when Supabase is configured, otherwise the setup screen renders |
+| Open redirect via `?next=` | ✅ `safeAdminRedirect` unit tests 7/7; `/admin/login?next=https://evil.example` renders no external link or form action |
+| Non-admin signed in at `/admin/login` is rejected and signed out | ⚠️ Code path implemented; not executed against hosted Supabase |
+| Rate limits (10 IP / 5 min, 5 email / 5 min) | ⚠️ Logic implemented via `rateLimit`; not exercised end-to-end |
+| Page excluded from indexing | ✅ `robots: noindex, nofollow` present in served HTML |
+| Keyboard/a11y: labelled fields, `aria-describedby` errors, focus to first invalid field, show/hide password, disabled submit | ✅ Implemented; screen-reader run not performed |
+| Responsive fit at 360/390/768/1440 | ⚠️ Spec written (`tests/e2e/admin-login.spec.ts`), **not run** — Chromium cannot start here (missing `libnspr4`/`libnss3`) |
+| Type check, lint, unit suite, build | ✅ `tsc` 0 errors · lint clean · 106 unit tests / 15 files · build PASS |

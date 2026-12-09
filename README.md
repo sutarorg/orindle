@@ -91,10 +91,18 @@ docs/orindle/            stage documentation
 
 ## Admin workspace
 
-`/admin` is server-protected: the layout verifies the Supabase session and the `admin`
-role in `public.user_roles`, redirects signed-out visitors to `/login`, and shows a
-truthful 403 for signed-in non-admins. Without Supabase configured it renders a setup
-screen with no data and no controls. Sections: Overview, Articles, AI Publishing Studio
+`/admin` is server-protected: the workspace layout verifies the Supabase session and the
+`admin` role in `public.user_roles`, redirects signed-out visitors to
+`/admin/login?next=…`, and shows a truthful 403 for signed-in non-admins. Without
+Supabase configured it renders a setup screen with no data and no controls.
+
+`/admin/login` is the administrator door and lives in its own route (`src/app/admin/login`,
+outside the guarded `(workspace)` group so the guard cannot block it). Email + password go
+to the server action `signIn`, which rate-limits per IP (10 / 5 min) and per email
+(5 / 5 min), verifies the password with Supabase Auth, requires the `admin` role, and
+signs a non-admin straight back out. `?next=` is sanitised to a same-origin `/admin`
+path, the page is `noindex`, and no credential is ever written to local storage. The
+advertiser sign-in at `/login` uses the same action without the role requirement. Sections: Overview, Articles, AI Publishing Studio
 (Master Prompt + ten-article import), Advertising, Analytics (first-party only), SEO
 Management (internal checks), Earnings & Payments, Settings. Every figure comes from a
 real query; an empty table renders a no-records state, never a fabricated zero.

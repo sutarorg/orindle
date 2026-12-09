@@ -99,8 +99,8 @@ values ('YOUR_AUTH_USER_UUID', 'admin')
 on conflict do nothing;
 ```
 
-Verify: sign in, open `/admin`. A user without the row gets the 403 page, not the
-dashboard. To promote a second admin, repeat with their id. To revoke:
+Verify: sign in at `/admin/login`, then open `/admin`. A user without the row gets the
+403 page, not the dashboard — and the sign-in action drops their session cookie again. To promote a second admin, repeat with their id. To revoke:
 
 ```sql
 delete from public.user_roles where user_id = 'YOUR_AUTH_USER_UUID' and role = 'admin';
@@ -242,8 +242,9 @@ cp .env.example .env.local     # then fill in values
 npm run dev                    # http://localhost:3000
 ```
 
-With no `.env.local`, the public site runs in empty mode (no articles), and `/admin` and
-`/advertiser` show their closed/setup states. That is expected.
+With no `.env.local`, the public site runs in empty mode (no articles), `/admin` and
+`/admin/login` show their setup states, and `/advertiser` shows its closed page. That is
+expected — no credentials are ever accepted or stored in that mode.
 
 ## 17. Test commands
 
@@ -267,7 +268,8 @@ After each preview deploy, check:
 2. No horizontal scrollbar at 1024×768 or 360×800.
 3. `/articles/<known-slug>` returns 200; a bogus slug returns **404**, not a soft 404.
 4. `/contact` submits and returns "received"; the row appears in `contact_submissions`.
-5. `/admin` is closed to anonymous visitors or redirects to `/login`.
+5. `/admin` redirects anonymous visitors to `/admin/login?next=%2Fadmin`; `/admin/login`
+   itself answers 200 and is `noindex`.
 6. `/advertiser` behaves the same way.
 7. `/api/ads/serve?placement=rail-left&slot=0&page=xxxxxxxx&session=xxxxxxxx` returns
    either a creative with an `impressionId` or `{"creative":null}` — never an error.

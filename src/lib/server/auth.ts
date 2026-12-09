@@ -68,12 +68,12 @@ export async function hasRole(userId: string, role: "admin" | "advertiser"): Pro
 
 /**
  * Guard for /admin pages and admin API routes.
- * - not signed in  → redirect to /login?next=…
+ * - not signed in  → redirect to /admin/login?next=…
  * - signed in, not admin → null (caller renders a truthful 403, never data)
  */
 export async function requireAdmin(nextPath: string): Promise<SessionUser | null> {
   const user = await getSessionUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(nextPath)}`);
+  if (!user) redirect(`/admin/login?next=${encodeURIComponent(nextPath)}`);
   if (!(await hasRole(user.id, "admin"))) return null;
   return user;
 }

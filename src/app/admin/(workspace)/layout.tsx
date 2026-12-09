@@ -16,7 +16,7 @@ export const metadata: Metadata = {
  * Admin workspace guard.
  *
  * - No configured auth → a setup screen with no data and no controls.
- * - Signed out → redirect to /login?next=/admin.
+ * - Signed out → redirect to /admin/login?next=… (served outside this route group).
  * - Signed in without the admin role → a truthful 403, never any data.
  */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -62,5 +62,5 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     );
   }
 
-  return <AdminShell>{children}</AdminShell>;
+  return <AdminShell adminEmail={admin.email}>{children}</AdminShell>;
 }

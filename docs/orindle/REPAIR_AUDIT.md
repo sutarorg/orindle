@@ -202,3 +202,32 @@ Builder/build checks on this branch:
 - Windows-width verification of the rails is therefore done at the geometry/CSS level
   (`rails.test.ts` reproduces the rendered column and row model) and at the DOM level
   (10 slots per page in the built HTML), not through a browser.
+
+## Follow-up: administrator sign-in page (9 December 2026)
+
+**Defect.** The admin guard redirected signed-out visitors to the *public advertiser*
+`/login`, which had no working submit path (`submitAuth` returned `not_connected`). The
+owner therefore had no way to reach `/admin` on a configured deployment, and the admin
+shell still carried a stale "Authentication not connected." banner.
+
+**Fix.**
+
+| Item | Change |
+| --- | --- |
+| Route isolation | Admin pages moved into the `(workspace)` route group (`git mv`), leaving `/admin/login` outside the guard and reachable |
+| Sign-in page | `src/app/admin/login/page.tsx` — session-aware (an existing admin is redirected to `next`), `noindex`, truthful setup screen when Supabase is absent |
+| Form | `src/components/admin/AdminLoginForm.tsx` — labelled inputs, per-field errors bound with `aria-describedby`, `role="alert"` notice, focus moved to the first invalid field, show/hide password, submit disabled in flight |
+| Server action | `src/lib/server/auth-actions.ts` — `signIn` / `signOut`, Supabase `signInWithPassword`, per-IP 10/5 min + per-email 5/5 min limits, admin role check, non-admin signed out again |
+| Open redirect | `src/lib/server/redirects.ts` (`safeAdminRedirect`, `safeAdvertiserRedirect`) — rejects `//host`, `/\host`, `://`, control characters, whitespace and non-`/admin` paths; 7 unit tests |
+| Shell | `AdminShell` — stale banner removed, administrator email shown, real sign-out form added |
+| Advertiser parity | `/login`, `/signup`, `/forgot-password` now call the same server actions instead of reporting "not connected" |
+
+**Verified.** `npx tsc --noEmit` 0 errors · `npm run lint` clean · `npm test` 106 passed
+(15 files) · `npm run build` PASS · `next start` smoke: `/admin/login` 200 with the
+unconfigured notice and `noindex`, `/admin` setup screen, `/admin/articles` no data leak,
+`/login` 200, `?next=https://evil.example` produces no external link or redirect.
+
+**Not verified.** Playwright specs (including the new `tests/e2e/admin-login.spec.ts`)
+could not execute in this environment — Chromium is missing `libnspr4`/`libnss3`. A real
+password sign-in against hosted Supabase was also not exercised: no credentials were
+supplied, and the `supabase` connection is off.
