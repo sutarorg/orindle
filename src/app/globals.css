@@ -20,7 +20,7 @@
   --color-warning-soft: #fdf4e9;
   --color-skeleton: #e9e9e9;
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, "Segoe UI", Roboto,
+  --font-sans: "Poppins", ui-sans-serif, system-ui, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
     monospace;
@@ -88,21 +88,44 @@
     top: 12px;
   }
 
+  /*
+   * Three-column shell: [left rail] [central editorial panel] [right rail].
+   * Rail width, slot height, rail height, gap and panel width all come from the
+   * pre-paint geometry (src/lib/rails.ts → --rail-w / --slot-h / --rail-h /
+   * --rail-gap / --panel-w). What the geometry computes is what the browser
+   * renders, so five 16:9 slots always fit the viewport exactly.
+   */
   .orindle-shell {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-content: center;
-    align-items: flex-start;
+    align-items: start;
     min-height: 100dvh;
     background-color: var(--color-page);
   }
 
   .orindle-panel {
+    grid-column: 1;
     width: 100%;
     max-width: 1180px;
+    min-width: 0;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    justify-self: center;
     background-color: var(--color-surface);
+  }
+
+  /* Both rails are rendered or neither is — the geometry is symmetric. */
+  html[data-rails="on"] .orindle-shell {
+    grid-template-columns:
+      var(--rail-w) var(--rail-gap) minmax(0, var(--panel-w))
+      var(--rail-gap) var(--rail-w);
+  }
+
+  html[data-rails="on"] .orindle-panel {
+    grid-column: 3;
+    max-width: none;
   }
 
   /* --- Wide-desktop ad rails -------------------------------- */
@@ -112,23 +135,119 @@
 
   html[data-rails="on"] .ad-rail {
     display: block;
-    flex: 0 0 auto;
-    width: var(--rail-w, 300px);
+    align-self: start;
     position: sticky;
     top: 0;
-    align-self: flex-start;
+    width: var(--rail-w);
+    height: var(--rail-h);
+    overflow: hidden;
   }
 
+  html[data-rails="on"] .ad-rail--left {
+    grid-column: 1;
+  }
+
+  html[data-rails="on"] .ad-rail--right {
+    grid-column: 5;
+  }
+
+  /*
+   * Five equal 16:9 rows. The rail container is exactly
+   * (top padding 8 + 5 × slot + 4 × 8px gap + bottom padding 8) tall, which is
+   * the --rail-h the geometry guarantees fits the viewport; the fifth slot
+   * therefore always ends on screen.
+   */
   .ad-rail__inner {
     display: grid;
-    grid-template-rows: repeat(5, auto);
+    grid-template-rows: repeat(5, var(--slot-h));
     gap: 8px;
-    padding: 12px 0;
+    padding: 8px 0;
+    box-sizing: border-box;
+    min-height: 0;
   }
 
   .rail-slot {
-    width: var(--rail-w, 300px);
+    width: var(--rail-w);
+    height: var(--slot-h);
     aspect-ratio: 16 / 9;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  /* Approved paid creative (or the house creative) fills its 16:9 box exactly. */
+  .rail-slot__link,
+  .rail-slot__media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .rail-slot__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rail-slot__house {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-align: center;
+    padding: 8px 10px;
+    overflow: hidden;
+  }
+  .rail-slot__house-eyebrow {
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    font-weight: 600;
+  }
+  .rail-slot__house-title {
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .rail-slot__house-body {
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--color-ink-secondary);
+  }
+  /* In-article opportunity: full column width, still exactly 16:9. */
+  .article-ad-opportunity .rail-slot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .article-ad-opportunity .rail-slot__house-title {
+    font-size: 15px;
+  }
+  .article-ad-opportunity .rail-slot__house-body {
+    font-size: 12px;
+  }
+
+  .rail-slot__paid {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    z-index: 1;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #333;
+    padding: 1px 4px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.5;
   }
 
   /* --- Article typography ----------------------------------- */

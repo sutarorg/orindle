@@ -96,10 +96,13 @@ export default function PrivacyPage() {
 
         <h3>Analytics</h3>
         <p>
-          <em>Status: activates at launch, subject to your consent choices.</em>{" "}
-          When enabled, Google Analytics 4 measures aggregated usage (pages,
-          devices, general geography) so we can improve the site. We will load
-          analytics only according to the consent choices presented in the{" "}
+          Orindle measures readership with its own first-party counts stored in our
+          own database: page and article views, reading engagement and advertising
+          delivery events. No third-party analytics product is installed, no
+          cross-site profile is built, and the counts are not sold. Ad delivery uses
+          a per-page random key and a per-tab session key so a campaign is not
+          repeated on one page and frequency can be capped; neither key identifies
+          you. See the{" "}
           <Link href="/cookies" className="font-semibold text-accent hover:underline">
             Cookie Notice
           </Link>
@@ -127,7 +130,7 @@ export default function PrivacyPage() {
           <li><strong>Supabase</strong> — database, authentication and file storage (launch).</li>
           <li><strong>Vercel</strong> — hosting and delivery of this site.</li>
           <li><strong>Dodo Payments</strong> — subscription billing (launch).</li>
-          <li><strong>Google</strong> — Gmail API for contact delivery (launch) and GA4 analytics (launch, consent-based).</li>
+          <li><strong>No email or analytics vendor</strong> — contact messages are stored in our own database, and measurement is first-party.</li>
         </ul>
         <p>
           We do not sell personal data. We share it only with processors who need

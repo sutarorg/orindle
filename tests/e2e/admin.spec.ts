@@ -1,8 +1,61 @@
-import { test, expect } from '@playwright/test';
-import { expectNoHorizontalOverflow } from './helpers';
-const routes = ['/admin','/admin/articles','/admin/ai-studio','/admin/advertising','/admin/analytics','/admin/seo','/admin/earnings','/admin/settings'];
-for (const vp of [{width:360,height:800},{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:1440,height:900}]) {
-  test(`admin routes render without overflow at ${vp.width}`,async({page})=>{await page.setViewportSize(vp); for(const route of routes){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('h1')).toBeVisible();await expect(page.getByText('Authentication not connected.')).toBeVisible();await expectNoHorizontalOverflow(page);}});
+import { test, expect } from "@playwright/test";
+import { collectErrors, expectNoErrors, expectNoHorizontalOverflow } from "./helpers";
+
+/**
+ * Admin workspace access control.
+ *
+ * These specs run against a deployment with no Supabase credentials, so the
+ * truthful state is the setup screen: no data, no controls, no private pages.
+ * With credentials configured, an unauthenticated visitor is redirected to
+ * /login instead — both outcomes are asserted here so a regression to an open
+ * dashboard fails the suite.
+ */
+
+const routes = [
+  "/admin",
+  "/admin/articles",
+  "/admin/ai-studio",
+  "/admin/advertising",
+  "/admin/analytics",
+  "/admin/seo",
+  "/admin/earnings",
+  "/admin/settings",
+];
+
+const viewports = [
+  { width: 360, height: 800 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1440, height: 900 },
+];
+
+for (const vp of viewports) {
+  test(`admin routes never expose data or overflow at ${vp.width}`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    const errors = collectErrors(page);
+
+    for (const route of routes) {
+      const response = await page.goto(route);
+      expect(response?.status(), route).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+      // Either the setup screen or the sign-in redirect — never the dashboard.
+      const setup = page.getByRole("heading", { name: /Admin workspace is not configured/i });
+      const signedOut = page.url().includes("/login");
+      expect((await setup.count()) > 0 || signedOut, `${route} must not render admin data`).toBe(true);
+
+      await expectNoHorizontalOverflow(page);
+    }
+
+    await expectNoErrors(errors);
+  });
 }
-test('mobile menu opens, navigates and closes with Escape',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/admin');const trigger=page.getByRole('button',{name:'Open admin menu'});await trigger.click();const dialog=page.getByRole('dialog',{name:'Admin menu'});await expect(dialog).toBeVisible();await expect(dialog.getByRole('navigation').getByRole('link')).toHaveCount(8);await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();await trigger.click();await dialog.getByRole('link',{name:'AI Publishing Studio'}).click();await expect(page).toHaveURL('/admin/ai-studio');await expect(dialog).not.toBeVisible()});
-test('tabs switch and import validation remains local',async({page})=>{await page.goto('/admin/advertising');await page.getByRole('button',{name:'Creative Review'}).click();await expect(page.getByText('No creative data available')).toBeVisible();await page.getByRole('button',{name:'Rotation & Reader Comfort'}).click();await expect(page.getByText('Immediate skip; ≤3 seconds; never delay navigation')).toBeVisible();await page.goto('/admin/ai-studio');await page.locator('#batch-file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{oops')});await expect(page.getByRole('status')).toContainText('not valid JSON');await page.locator('#batch-file').setInputFiles({name:'batch.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({articles:[{slug:'same'},{slug:'same'}]}))});await expect(page.getByRole('status')).toContainText('Duplicate slug within batch');await expect(page.getByRole('status')).toContainText('Nothing was imported');await expect(page.getByRole('button',{name:'Copy Master Prompt'})).toBeDisabled();});
+
+test("admin exposes no Google Analytics, Search Console or Gmail integration", async ({ page }) => {
+  await page.goto("/admin");
+  const body = (await page.locator("body").innerText()).toLowerCase();
+  expect(body).not.toContain("google analytics");
+  expect(body).not.toContain("search console");
+  expect(body).not.toContain("gmail");
+});

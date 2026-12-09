@@ -13,13 +13,14 @@
 - Supabase project setup, migration review and application, full schema, real Auth/SSR, server authorization for every private route, Storage policy, article repository and published-slug validation. Admin/advertiser frontends are publicly accessible shells and must not receive private records yet.
 - Import transaction and persistent editorial memory; comprehensive validation, archive duplicates, moderated publication, audit logs and admin workflows.
 - Checkout, webhook signature verification/idempotence and safe conversion/reconciliation of reservations. A checkout may remain payable beyond a reservation expiry: until late payments, provider lifecycle, refunds and locking across all membership mutations are designed and tested, this reservation function must not be used for real checkout. Current default 15-minute expiry is not a payment guarantee.
-- Moderation, private assets, fair delivery and first-party ledger, recommendations, consent-aware analytics, Search Console, contact storage and Gmail sending, operational/legal setup and deployment.
+- Moderation, private assets, fair delivery and first-party ledger, recommendations, contact storage, operational/legal setup and deployment.
+- **Superseded 2026-12-09:** Google Analytics 4, Search Console and Gmail are removed from the product. See `REPAIR_AUDIT.md`.
 - Full accessibility and screenshot matrix, real multi-tenant security testing, concurrent load/race tests, external provider sandbox and production smoke tests, field performance and launch sign-off. No provider has been tested or claimed connected.
 
 ## Local verification
 
 - Production Next build, ESLint and TypeScript passed. Unit tests: 58/58, including 5 SQL simulations and 5 batch-validation tests. Admin Chromium tests: 7/7. Full browser regression, production deployment, live database and real provider integration were not tested in this Stage 4 work. Vitest emits a non-fatal config loader advisory.
-- No new screenshots retained. No credentials are included in the repository. Supabase and Vercel were turned off in the conversation; the owner must turn them on to inspect their connected projects. Dodo/Gmail/Google integrations require appropriately provisioned accounts and secure secrets outside the chat.
+- No new screenshots retained. No credentials are included in the repository. Supabase and Vercel were turned off in the conversation; the owner must turn them on to inspect their connected projects. Dodo and Supabase integrations require appropriately provisioned accounts and secure secrets outside the chat.
 
 ## Offline continuation — later on 8 December 2026
 

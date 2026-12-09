@@ -21,9 +21,9 @@ type Status =
 
 /**
  * Complete contact interface with accessible validation.
- * Stage 1: submission honestly reports that backend delivery is not connected yet
- * (Stage 4 wires the Gmail API) and offers a real working fallback — a pre-filled
- * email to the published address.
+ * Submission is stored in Supabase through POST /api/contact. If the database is
+ * not configured the form offers a real fallback — a pre-filled email to the
+ * published address. No email vendor is involved.
  */
 export default function ContactForm() {
   const [values, setValues] = useState({
@@ -91,7 +91,7 @@ export default function ContactForm() {
       });
       return;
     }
-    // "sent" is only reachable once Stage 4's Gmail integration accepts the message.
+    // "sent" is only returned after the submission row was stored.
     setStatus({ kind: "idle" });
   }
 

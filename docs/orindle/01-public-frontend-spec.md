@@ -83,13 +83,14 @@
 
 1. Content repository implementation swaps to Supabase without interface changes
    (`DATA_CONTRACTS.md` §7); trending must derive from real analytics.
-2. Contact form → Gmail API server-side OAuth → tejassutar.business@gmail.com; contract in
-   `DATA_CONTRACTS.md` §5; honeypot + rate limiting are server-enforced in Stage 4.
+2. Contact form → `POST /api/contact` → Supabase `contact_submissions`; contract in
+   `DATA_CONTRACTS.md` §5; honeypot + per-IP rate limiting are server-enforced. No email
+   provider is used; a `mailto:` link to tejassutar.business@gmail.com is also shown.
 3. Auth forms → Supabase Auth (email/password; Google only if configured); admin
    provisioned server-side.
 4. Ad rails/inline slots → `AdServeResponse` (`creative: null` keeps current shell).
-5. GA4/Search Console scripts are **not** loaded in Stage 1; cookie page wording must be
-   re-verified when they are enabled.
+5. No third-party analytics or search-console script is loaded anywhere. Measurement is
+   Orindle first-party only, and the cookie/privacy wording matches that.
 6. Fixture mode env var `ORINDLE_ENABLE_TEST_FIXTURES` must never be set in production
    (documented in launch checklist).
 

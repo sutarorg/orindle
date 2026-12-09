@@ -14,12 +14,12 @@ export { validateAuth, validateContact };
 /**
  * Stage 1 integration contracts.
  *
- * The backend (Stage 4) implements these functions for real:
- *  - submitContact → Gmail API via server-side OAuth, delivering to
- *    SITE.contactEmailPublic (tejassutar.business@gmail.com). Never Resend.
- *  - submitAuth → Supabase Auth (email/password; Google only if configured).
- *
- * Until then they truthfully report `not_connected`. No fake success states, ever.
+ * The server implementation:
+ *  - submitContact → stored in Supabase (`contact_submissions`) by POST /api/contact.
+ *    No email vendor is used; the public page also offers a plain mailto: link to
+ *    SITE.contactEmailPublic. When the database is not configured the result is
+ *    truthfully `not_connected`, never a fake success.
+ *  - submitAuth → Supabase Auth (email/password).
  */
 
 export async function submitContact(
@@ -29,7 +29,8 @@ export async function submitContact(
   if (Object.keys(fieldErrors).length > 0) {
     return { status: "validation_error", fieldErrors };
   }
-  // Stage 4: Gmail API send → only then { status: "sent", messageId }.
+  // The route handler (POST /api/contact) owns persistence; this server function is
+  // only used by tests and never reports success without a stored row.
   return { status: "not_connected" };
 }
 

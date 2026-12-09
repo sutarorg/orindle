@@ -1,18 +1,18 @@
-# Orindle — Data Contracts (frontend ↔ Stage 4 backend)
+# Orindle — Data Contracts
 
-Source of truth for TypeScript interfaces shared between Stage 1 (presentation) and
-Stage 4 (Supabase persistence, APIs, ads, billing). Mirrored in code at
-`src/lib/types.ts` and service interfaces at `src/lib/services/*`. Stage 4 may **extend**
-these types with server-only fields; it must not break public field names without
-updating this document and all consumers.
+Source of truth for TypeScript interfaces shared between presentation and backend
+(Supabase persistence, APIs, ads, billing). Mirrored in code at `src/lib/types.ts`,
+`src/lib/admin/data.ts`, `src/lib/advertiser/data.ts` and `src/lib/ads/*`. Extend these
+types with server-only fields; never break public field names without updating this
+document and all consumers. Last updated 2026-12-09.
 
 Rules:
 
 - Only public-safe fields appear here. Never expose Supabase service keys, RLS bypass
-  paths, Dodo secrets/webhook payloads, Gmail OAuth tokens, advertiser PII, or internal
+  paths, Dodo secrets/webhook payloads, advertiser PII, or internal
   IDs that aid enumeration. Payment/provider IDs (`dodo_*`, internal uuids) are server-only.
-- The public frontend never talks to Supabase/Dodo/Gmail directly — all through Next.js
-  route handlers or server actions defined in Stage 4.
+- The public frontend never talks to Supabase/Dodo directly — all through Next.js
+  route handlers or server actions.
 
 ## 1. Editorial content
 
@@ -161,7 +161,7 @@ export interface PublicSiteSettings {
 }
 ```
 
-## 5. Contact form contract (Stage 4 → Gmail API)
+## 5. Contact form contract (Supabase storage)
 
 ```ts
 export interface ContactSubmission {
@@ -174,14 +174,15 @@ export interface ContactSubmission {
 }
 
 export type ContactSubmissionResult =
-  | { status: "sent"; messageId: string }               // ONLY after Gmail API accepts
+  | { status: "sent"; messageId: string }               // ONLY after the row is stored
   | { status: "validation_error"; fieldErrors: Partial<Record<keyof ContactSubmission, string>> }
   | { status: "rate_limited"; retryAfterSeconds: number }
-  | { status: "not_connected" };                        // Stage 1 truthful state
+  | { status: "not_connected" };                        // database not configured
 
-// Delivery: Gmail API, server-side OAuth (web-server flow), single mailbox
-// tejassutar.business@gmail.com. Resend is explicitly prohibited.
-// No "sent" result may ever be returned before a real Gmail API success.
+// Delivery: POST /api/contact → Zod validation → per-IP rate limit (5 / 10 min)
+// → honeypot check → insert into public.contact_submissions. No email vendor is
+// used; the public page also shows a mailto: link to tejassutar.business@gmail.com.
+// No "sent" result may ever be returned before the insert succeeds.
 ```
 
 ## 6. Auth contract (Stage 4 → Supabase Auth)
@@ -212,19 +213,54 @@ export interface ContentRepository {
 }
 ```
 
-Stage 4 replaces the implementation with Supabase-backed queries (RLS: published content
-readable by anon; drafts only via service role/admin) **without changing this interface**.
+The production implementation is Supabase-backed (RLS: published content readable by anon;
+drafts only via service role/admin) **without changing this interface**.
 
 ## 8. Explicitly out of scope for the public bundle
 
-Dodo API keys and webhook secrets; Supabase `service_role` key; Gmail client secrets and
-refresh tokens; advertiser billing records; raw analytics; admin/editorial workflow
-statuses beyond what is rendered in Stage 2+ authenticated dashboards.
+Dodo API keys and webhook secrets; Supabase `service_role` key;
+refresh tokens; advertiser billing records; raw ad-ledger rows; admin/editorial
+workflow internals beyond what is rendered in the authenticated dashboards.
 
 
 ## Stage 2 admin contracts (partial)
 
-`src/lib/admin-contracts.ts` defines explicit disconnected/error/ready results and preliminary article, metric, integration and service shapes. These are scaffolding, not connected to the admin views yet. Stage 4 must authorize all server calls, use private no-store caching, enforce RLS and add full editor, advertising, financial, import and reporting contracts. Never expose privileged provider credentials. Browser-side JSON checks are preliminary and do not substitute for trusted server validation.
+`src/lib/admin/data.ts` holds the live read models used by the admin sections:
+`loadOverview`, `loadArticles`, `loadCreatives`, `loadMemberships`, `loadDelivery`,
+`loadSeoAudit`, `loadSettings`, `loadContactSubmissions`. Each returns
+`{state: "ready" | "unconfigured", data}` and queries Supabase directly (server-only,
+never cached, never shared between users). Metrics expose their calculation definition in
+the UI. `src/lib/admin-contracts.ts` remains as the legacy scaffold and is not imported by
+any page.
+
+## Ads delivery contracts (2026-12-09)
+
+```ts
+// GET /api/ads/serve?placement=rail-left|rail-right|inline-article
+//                      &slot=0..9&page=<opaque>&session=<opaque>
+// 200 → { creative: { id, imageUrl, destinationUrl, altText, width, height },
+//         placement: { kind, index }, label: "Advertisement", impressionId } | { creative: null }
+// 400 invalid_request · 429 rate_limited · 5xx never leaks internals
+
+// POST /api/ads/event   { type: "viewable" | "skip", impressionId: uuid }
+// GET  /api/ads/click?i=<impressionId> → 302 to the *stored approved* destination
+
+// First-party ledger: served (row insert), viewable/skip/click (idempotent updates,
+// monotonic timestamps). House creative is never recorded as paid delivery.
+```
+
+## Master Prompt contracts
+
+```ts
+// GET  /api/admin/editorial/master-prompt → { prompt, version, updatedAt,
+//      generatedAt, counts, templateBody }   (admin only, no-store)
+// POST /api/admin/editorial/master-prompt { body: string (50–40 000 chars) }
+//      → { saved: true, version, savedAt }    (creates the next active version)
+
+// Composition (pure): buildMasterPrompt(context) in
+// src/lib/editorial/master-prompt.ts — 10 articles, media limit 10, archive,
+// batches, draft queue, memory, coverage gaps, execution timestamp.
+```
 
 ## Stage 3 advertiser contracts
 

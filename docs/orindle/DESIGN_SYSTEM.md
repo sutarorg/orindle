@@ -95,21 +95,32 @@ CTA). Body text never uses `--color-ink-muted`. Never convey state by color alon
 ### 5.4 Wide desktop ad rails
 
 - Outer rails are **ad-only**: never header, nav, footer or editorial content.
-- Exactly **five 16:9 slots per rail**, stacked top-to-bottom, sized from viewport height:
+- Exactly **five 16:9 slots per rail**, stacked top-to-bottom, sized so the whole stack
+  fits the viewport (authoritative model, updated 2026-12-09 — see `REPAIR_AUDIT.md`):
 
 ```
-rowH   = (innerHeight − 24px vertical padding − 4 × 8px gaps) / 5
-railW  = rowH × 16 / 9          → slot width; aspect-ratio: 16/9 keeps shape
-panel  = min(1180px, innerWidth − 24px − 2 × railW)
-rails ON ⇔ innerWidth ≥ 1600px ∧ panel ≥ 960px ∧ railW ≤ 430px
+slotMax     = floor((innerHeight − 16 padding − 4 × 2 × 8px gaps) / 5)
+wFromHeight = slotMax × 16 / 9
+wFromCols   = (innerWidth − 2 × 12 gap − 900 min centre) / 2
+slotW       = floor(min(wFromHeight, wFromCols, 340))
+slotH       = min(floor(slotW × 9 / 16), slotMax)
+railW       = floor(slotH × 16 / 9)
+panel       = min(1180px, innerWidth − 24px − 2 × railW)
+rails ON ⇔ slotW ≥ 150 ∧ railW ≥ 150 ∧ panel ≥ 900
 ```
 
-- Geometry is evaluated by a small **pre-paint inline script** in `<head>` that sets
-  `html[data-rails="on|off"]` and the `--rail-w` custom property before first paint (no
-  layout shift), re-evaluated on resize. Without JS, rails stay hidden (progressive
-  enhancement). The computation is a pure function in `src/lib/rails.ts`, unit-tested.
-- Rails use sticky positioning (`top: 12px`) constrained to the shell height; they never
-  overlap the central panel (flex siblings).
+- The activation decision is derived from the geometry (roughly 1238px wide at 1000px
+  tall, 1280×800 and up on common laptops); there is no fixed 1600px cutoff.
+- One model, three consumers: the pure function in `src/lib/rails.ts`, the pre-paint inline
+  script (sets `html[data-rails]`, `--rail-w`, `--slot-h`, `--rail-h`, `--rail-gap`,
+  `--panel-w`) and the CSS grid. Unit tests assert the rendered column/row math.
+- The shell is an explicit 5-column grid
+  `var(--rail-w) var(--rail-gap) minmax(0, var(--panel-w)) var(--rail-gap) var(--rail-w)`;
+  the rail inner grid is `repeat(5, var(--slot-h))` with `gap: 8px; padding: 8px 0`, and
+  `--rail-h` equals that total, so the fifth slot always ends inside the viewport.
+- Rails use sticky positioning (`top: 0`) with `overflow: hidden` on the rail only; they
+  never overlap the centre panel (grid tracks).
+- Without JS the rails stay hidden (progressive enhancement).
 - At 1280px and below rails are always off; at heights/widths where geometry fails (e.g.
   1728×1117 with a 960px panel floor) the site falls back to the tablet/inline layout —
   this is measured, not guessed from device labels.
