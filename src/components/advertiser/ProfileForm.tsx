@@ -1,17 +1,121 @@
-'use client';
-import { useEffect, useState, type FormEvent } from 'react';
-import type { AdvertiserProfile } from '@/lib/advertiser-contracts';
-import { advertiserService } from '@/lib/advertiser-contracts';
-import { validateProfile } from '@/lib/advertiser-validation';
-const initial:AdvertiserProfile={businessName:'',website:'',description:'',industry:'',contactName:'',contactEmail:'',country:'',publicLabel:''};
-const fields: Array<{key:keyof AdvertiserProfile; label:string; type?:string; max:number; optional?:boolean; multiline?:boolean}> = [
- {key:'businessName',label:'Business or company name',max:120}, {key:'website',label:'Business website',type:'url',max:500}, {key:'description',label:'Short business description',max:500,multiline:true}, {key:'industry',label:'Industry or category',max:100}, {key:'contactName',label:'Contact name',max:120}, {key:'contactEmail',label:'Contact email',type:'email',max:254}, {key:'country',label:'Country or region',max:100}, {key:'publicLabel',label:'Public advertiser label',max:120,optional:true}
+"use client";
+
+import { useActionState } from "react";
+import { saveAdvertiserProfile, type ActionResult } from "@/lib/advertiser/actions";
+
+interface Values {
+  companyName: string;
+  websiteUrl: string;
+  description: string;
+  industry: string;
+  contactName: string;
+  contactEmail: string;
+  countryCode: string;
+  publicLabel: string;
+}
+
+const FIELDS: Array<{
+  key: keyof Values;
+  label: string;
+  type?: string;
+  max: number;
+  multiline?: boolean;
+  optional?: boolean;
+}> = [
+  { key: "companyName", label: "Business or company name", max: 120 },
+  { key: "websiteUrl", label: "Business website", type: "url", max: 500 },
+  { key: "description", label: "Short business description", max: 500, multiline: true },
+  { key: "industry", label: "Industry or category", max: 100 },
+  { key: "contactName", label: "Contact name", max: 120 },
+  { key: "contactEmail", label: "Contact email", type: "email", max: 254 },
+  { key: "countryCode", label: "Country or region", max: 60 },
+  { key: "publicLabel", label: "Public advertiser label", max: 120, optional: true },
 ];
-export default function ProfileForm(){
- const [data,setData]=useState(initial); const [errors,setErrors]=useState<Partial<Record<keyof AdvertiserProfile,string>>>({}); const [message,setMessage]=useState(''); const [pending,setPending]=useState(false);
- const dirty=Object.values(data).some(Boolean);
- useEffect(()=>{if(!dirty)return;function before(e:BeforeUnloadEvent){e.preventDefault();e.returnValue=''}function click(e:MouseEvent){const target=e.target as Element | null;const link=target?.closest('a[href]') as HTMLAnchorElement | null;if(!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.href===window.location.href)return;if(!window.confirm('Leave this page and discard unsaved profile entries?')){e.preventDefault();e.stopPropagation()}}window.addEventListener('beforeunload',before);document.addEventListener('click',click,true);return()=>{window.removeEventListener('beforeunload',before);document.removeEventListener('click',click,true)}},[dirty]);
- async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const found=validateProfile(data);setErrors(found);setMessage('');if(Object.keys(found).length){document.getElementById('profile-'+Object.keys(found)[0])?.focus();return}setPending(true);try {const result=await advertiserService.saveProfile(data);setMessage(result.status==='ready'?'Profile saved.':result.message)}catch{setMessage('The profile could not be saved. Try again when the service is available.')}finally{setPending(false)}}
- function reset(){if(dirty&&!window.confirm('Discard your unsaved profile entries?'))return;setData(initial);setErrors({});setMessage('Entries cleared. Nothing was saved.');}
- return <form onSubmit={submit} noValidate className="advertiser-form"><p className="advertiser-help">Fields marked required are necessary. Entries stay in this browser and are not saved while the service is unavailable.</p>{fields.map(f=>{const id='profile-'+f.key;const common={id,name:f.key,required:!f.optional,maxLength:f.max,value:data[f.key]||'',onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>setData({...data,[f.key]:e.target.value}), 'aria-invalid':!!errors[f.key], 'aria-describedby':errors[f.key]?id+'-error':undefined,className:'advertiser-field'};return <div key={f.key}><label className="advertiser-label" htmlFor={id}>{f.label} {f.optional?'(optional)':'(required)'}</label>{f.multiline?<textarea {...common} rows={4}/>:<input {...common} type={f.type||'text'} />}{errors[f.key]&&<p id={id+'-error'} className="advertiser-error">{errors[f.key]}</p>}</div>})}<div className="advertiser-actions"><button type="submit" className="admin-button primary" disabled={pending}>{pending?'Checking…':'Save profile'}</button><button type="button" className="admin-button" onClick={reset}>Clear entries</button></div>{message&&<p role="status" className="advertiser-status">{message}</p>}<p className="advertiser-help">Your business and destination website must comply with Orindle’s advertising standards. Billing details are managed by the payment provider and are not available here.</p></form>
+
+const initialState: ActionResult | null = null;
+
+export default function ProfileForm({
+  initial,
+  saved,
+}: {
+  initial: Values | null;
+  saved?: string;
+}) {
+  const [result, formAction, pending] = useActionState(
+    async (_previous: ActionResult | null, formData: FormData) =>
+      saveAdvertiserProfile(formData),
+    initialState,
+  );
+
+  const values: Values =
+    initial ?? {
+      companyName: "",
+      websiteUrl: "",
+      description: "",
+      industry: "",
+      contactName: "",
+      contactEmail: "",
+      countryCode: "",
+      publicLabel: "",
+    };
+  const errors = result?.status === "validation_error" ? result.fieldErrors : {};
+
+  return (
+    <form action={formAction} className="advertiser-form" noValidate>
+      {saved ? (
+        <p role="status" className="advertiser-status">
+          {saved}
+        </p>
+      ) : null}
+
+      {FIELDS.map((field) => {
+        const id = `profile-${field.key}`;
+        const error = errors[field.key];
+        const common = {
+          id,
+          name: field.key,
+          required: !field.optional,
+          maxLength: field.max,
+          defaultValue: values[field.key],
+          "aria-invalid": error ? true : undefined,
+          "aria-describedby": error ? `${id}-error` : undefined,
+          className: "advertiser-field",
+        };
+        return (
+          <div key={field.key}>
+            <label className="advertiser-label" htmlFor={id}>
+              {field.label} {field.optional ? "(optional)" : "(required)"}
+            </label>
+            {field.multiline ? (
+              <textarea {...common} rows={4} />
+            ) : (
+              <input {...common} type={field.type ?? "text"} />
+            )}
+            {error ? (
+              <p id={`${id}-error`} className="advertiser-error">
+                {error}
+              </p>
+            ) : null}
+          </div>
+        );
+      })}
+
+      <div className="advertiser-actions">
+        <button type="submit" className="admin-button primary" disabled={pending}>
+          {pending ? "Saving…" : "Save profile"}
+        </button>
+      </div>
+
+      {result?.status === "saved" ? (
+        <p role="status" className="advertiser-status">
+          {result.message}
+        </p>
+      ) : null}
+      {result?.status === "unavailable" ? (
+        <p role="alert" className="advertiser-error">
+          {result.message}
+        </p>
+      ) : null}
+    </form>
+  );
 }

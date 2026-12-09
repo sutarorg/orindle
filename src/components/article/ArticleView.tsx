@@ -6,7 +6,7 @@ import { formatDate, formatShortDate, isoDate } from "@/lib/format";
 import { Breadcrumbs, CategoryLabel } from "@/components/ui";
 import ShareActions from "./ShareActions";
 import RelatedArticles from "./RelatedArticles";
-import { InlineAdOpportunity } from "@/components/ads/AdSlotShell";
+import InlineAdSlot from "@/components/ads/InlineAdSlot";
 
 interface ArticleViewProps {
   article: Article;
@@ -93,7 +93,7 @@ function BlockRenderer({ block, adIndex }: { block: ArticleBlock; adIndex: numbe
         </pre>
       );
     case "adOpportunity":
-      return <InlineAdOpportunity id={block.id} index={adIndex} />;
+      return <InlineAdSlot id={block.id} index={adIndex} />;
     default:
       return null;
   }

@@ -31,13 +31,46 @@ The captured screenshots were full-page except the open mobile menu. Inspection 
 - Vite emitted an advisory about the future native config loader and ESM syntax in the current Vitest config; it did not fail the tests.
 - No field Core Web Vitals data, 3G throttling, mid-range device benchmark, comprehensive contrast audit, screen-reader audit, cross-browser/device test or full WCAG 2.2 AA conformance audit was completed. WCAG and p75 LCP/INP/CLS remain targets, not certified or measured outcomes. Perform these checks before launch.
 - Review privacy, cookies, terms and advertising disclosures against actual Stage 4 integrations with qualified counsel; the owner must supply business identity, jurisdiction, postal address and applicable billing/refund/tax particulars. Do not invent facts.
-- Contact delivery requires configured server-side Gmail OAuth and a real test; auth, Supabase, Dodo, analytics, consent and search require Stage 4. No credentials were used in Stage 1.
+- Contact delivery requires a configured Supabase project and a real test; See the 2026-12-09 entry below for the current state.
 
 
 ## Stage 2 progress — 8 December 2026
 
 - `tests/e2e/admin.spec.ts`: 7/7 passed. All eight routes were visited at 360×800, 390×844, 768×1024, 1024×768 and 1440×900, with horizontal overflow checked. Drawer open, Escape, focus return, navigation, section switches and preliminary local JSON validation tested. The production frontend reports that authorization is not connected.
 - Public regressions: 27/27 interaction tests passed, including fixture, forms, homepage and navigation after public-shell extraction. Stage 1 screenshot-generation tests were not rerun for this check.
+
+
+## Repair pass — 9 December 2026
+
+Recorded honestly, including what could not be measured.
+
+| Check | Result |
+| --- | --- |
+| `npx tsc --noEmit` | pass (0 errors; baseline had 1) |
+| `npm run lint` | pass (0 errors, 0 warnings) |
+| `npm test` | **99 / 99 pass** across 13 files (baseline 70 / 70) |
+| `npm run build` | pass (fonts now bundled locally) |
+| Rails geometry unit tests | 14 / 14 pass, including activation boundaries and the inline-script ↔ pure-function equivalence |
+| Fair-rotation unit tests | 7 / 7 pass, including a 300-page balance simulation (±3 impressions across 20 advertisers) |
+| Creative validation unit tests | 8 / 8 pass (byte sniffing, 16:9, size, destination rules) |
+| Master Prompt unit tests | 10 / 10 pass |
+| Built-HTML rail check | `/` returns 200 with exactly 10 slots (5 left, 5 right) and one rail per side |
+| Admin guard | `/admin` renders the setup screen (no data, no controls) with no credentials |
+| Advertiser guard | `/advertiser` renders the closed page with real `/advertise` and `/contact` links |
+| `/api/ads/serve` | `{"creative":null}` with no database (house creative path) |
+| `POST /api/contact` | 503 `not_configured` with no database — never a fake success |
+| `/articles/does-not-exist` | 404 |
+| Playwright suites (rails, admin, advertiser, forms, navigation, fixtures, screenshots) | **written, not executed** — no browser can start in this sandbox (missing libnspr4/libnss3; every CDN and apt mirror blocked) |
+| Screenshot audit (9 viewports) | **not performed** — requires the same browser |
+| Core Web Vitals (p75 LCP/INP/CLS) | **not measured** — no browser; no figure is claimed |
+| Hosted Supabase RLS / Storage tests | **blocked** — no Supabase credentials supplied |
+| Dodo sandbox checkout + webhook | **blocked** — no Dodo credentials supplied |
+
+Fix list from this pass: rail geometry unified and applied; fifth right slot no longer
+clipped; rails activate from geometry (1280×800 and up) instead of a fixed 1600px;
+house creative replaces placeholder copy; contact messages stored in Supabase; GA4,
+Search Console and Gmail removed; admin and advertiser workspaces server-protected with
+real data paths; Master Prompt built, versioned and copyable.
 - Production and fixture builds, lint, TypeScript and 44 unit tests passed. Three screenshots (mobile overview, mobile AI Studio, desktop overview) were captured and visually inspected, then deleted immediately per owner request. The 40 route/viewport combinations were also captured in memory and discarded immediately; they were not each visually inspected. The complete state-by-state visual matrix remains outstanding.
 - This is an **incomplete Stage 2**, not a finished dashboard: article editor and filters, full record-level batch validation, live-context master prompt editing/copy, data tables, date filters, confirmation flows, detailed settings controls and service wiring are still required. No real backend/auth/data is connected. No comprehensive screen-reader, WCAG, network-error or cross-browser audit has been performed.
 

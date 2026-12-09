@@ -111,14 +111,14 @@ its own entries; do not overwrite earlier entries.
 | Supabase Storage ACL | https://supabase.com/docs/guides/storage/security/access-control | Ad creatives/article media. |
 | Dodo Payments docs | https://docs.dodopayments.com/ | $99/mo subscription, 20-member cap. |
 | Dodo Next.js adapter | https://www.npmjs.com/package/@dodopayments/nextjs | Verify current version at Stage 4. |
-| Gmail API sending / web-server OAuth | https://developers.google.com/workspace/gmail/api/guides/sending , .../auth/web-server | Contact form → tejassutar.business@gmail.com. No Resend, ever. |
-| GA4 Data API / Search Console API | analytics/devguides/reporting/data/v1 , webmaster-tools | Stage 4 dashboards. |
+| ~~Gmail API sending~~ | — | **Cancelled 2026-12-09.** Contact messages are stored in Supabase; the public page shows a `mailto:` link. |
+| ~~GA4 / Search Console APIs~~ | — | **Cancelled 2026-12-09.** Admin analytics is Orindle first-party; SEO is an internal audit. |
 
 ## 8. Open items carried forward
 
 1. GitHub repository + OAuth connection (not available this session) → Stage 4/launch.
 2. TypeScript 5 vs 7 evaluation → Stage 4.
-3. Dodo/Supabase/Gmail/GA4/Search Console exact current API versions → Stage 4 re-check.
+3. Dodo/Supabase exact current API versions → re-check before implementing payments.
 4. Missing legal particulars (registered entity, jurisdiction) must be supplied by the
    owner before Terms/Privacy finalization — tracked in `01-public-frontend-spec.md`,
    surfaced in Stage 4 `DEPLOYMENT.md`. Never invented.
@@ -185,3 +185,32 @@ These are investigation notes, not evidence of configured services or completed 
 - Search Console reports need actual property access and dates: https://developers.google.com/webmaster-tools/v1/api_reference_index. Scaled content designed primarily to manipulate search ranking is prohibited regardless of how generated: https://developers.google.com/search/docs/essentials/spam-policies.
 - Vercel environment changes affect new deployments (https://vercel.com/docs/projects/environment-variables); production-only cron behavior: https://vercel.com/docs/cron-jobs/quickstart. No deployment was performed.
 - Offline continuation added `@supabase/ssr` 0.12.7 and `@supabase/supabase-js` 2.120.0. Local runtime emitted a Node 20 deprecation warning; use Node 22+ and recheck deployment runtime before launch. No provider connection was exercised.
+
+## Repair pass research — accessed 9 December 2026
+
+Entries below were read from the **installed** documentation in
+`node_modules/next/dist/docs/` and from the package registry, because several external
+documentation hosts are blocked from this sandbox (fonts.googleapis.com, gstatic.com,
+raw.githubusercontent.com, cdn.playwright.dev, deb.debian.org). Where a decision depends
+on an unreachable host, the decision is listed as pending live verification.
+
+| Source | Access date | Decision taken |
+| --- | --- | --- |
+| `node_modules/next/dist/docs/app/getting-started/caching.md` | 2026-12-09 | `cacheComponents` makes GET route handlers follow the page prerendering model; request-dependent work must not be cached. Ad serving therefore happens per request in dynamic route handlers, and the public shell stays static. |
+| `.../guides/authentication-with-cache-components.md` | 2026-12-09 | A session read cannot be part of the static shell. Admin/advertiser routes read the session at request time; the authenticated UI streams for that user and is never cached publicly. |
+| `.../guides/instant-navigation.md`, `.../route-segment-config/instant.md` | 2026-12-09 | `export const instant = false` is the supported opt-out for session-dependent routes; `export const prerender = false` is not a Cache Components segment config, so it was removed from the admin routes. |
+| `.../messages/blocking-prerender-metadata-runtime.md` (via build error) | 2026-12-09 | A catch-all `/admin/[section]` route failed metadata prerendering. Replaced with explicit route folders (`/admin/articles`, `/admin/ai-studio`, …) rather than disabling metadata. |
+| `.../file-conventions/route-segment-config/*` | 2026-12-09 | `dynamic = "force-dynamic"` is rejected alongside `cacheComponents` — removed from all ad/contact/admin route handlers; request data (search params, cookies, body) already makes them dynamic. |
+| npm registry (`registry.npmjs.org`) | 2026-12-09 | `@fontsource/poppins@5.3.1` bundles woff2 locally → build no longer depends on Google Fonts. `dodopayments@2.65.0` (sole dep `standardwebhooks`) installed for the subscription layer; `@sparticuz/chromium@158.0.1` added for browser QA but cannot run (see REPAIR_AUDIT). |
+| `node_modules/next/dist/docs/app/api-reference/functions/generate-metadata.md` | 2026-12-09 | Metadata follows component rules under Cache Components; no runtime data was introduced into metadata. |
+| Supabase SSR / RLS / Storage policies (from earlier entries, re-applied) | 2026-12-09 | `auth.getUser()` on the server for identity; roles from `user_roles`; service role confined to `server-only` modules; storage policies scoped to the advertiser's own folder. Hosted verification still pending credentials. |
+| Dodo webhooks / subscription lifecycle (from earlier entries) | 2026-12-09 | Kept as pending: no credentials, so no checkout, webhook or portal code path is presented as working. |
+
+Decisions superseded by this pass:
+
+- The earlier plan to deliver contact messages through the Gmail API is **cancelled**.
+  Contact submissions are stored in Supabase and surfaced to administrators; the public
+  page also shows a `mailto:` link. No email vendor is used.
+- The earlier plan to use GA4 and Search Console for admin reporting is **cancelled**.
+  Analytics is Orindle first-party (ad ledger + article records); SEO management is an
+  internal, deterministic audit of our own pages.

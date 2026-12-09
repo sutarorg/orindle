@@ -18,6 +18,21 @@ The $99 recurring monthly launch offer and cap of 20 are product terms, not a cl
 
 Profile fields validate locally with actionable, associated errors; unsaved edits generate a browser unload warning. Save produces a truthful disconnected result. The creative form supports image selection, local 16:9 preview, safe HTTP(S) destination, label and alt text; preview is not an upload, approval or ad serving. Performance defines served/viewable counts and CTR without inventing metrics. The onboarding route explains the seven steps and links to existing real routes.
 
-## Stage 4 handoff
+## Implemented 2026-12-09
 
-Use typed request/result contracts with explicit ready, disconnected and error states; extend with actual API-backed loading and response semantics. Supabase SSR must verify claims server-side and apply tenant-scoped RLS to tables and Storage. Prevent public caching of private data and auth cookies. Validate URLs, media bytes, file limits and business data again server-side. Dodo hosted checkout and customer portal must be server-generated; verify signed webhooks, handle idempotency/order and never accept return URL as payment confirmation. Apply provider-verified tax, cancellation and renewal policies, and make cancellation accessible. Advertiser reports derive from the first-party immutable event ledger, not GA4 alone.
+Six sections (Overview, Business Profile, My Advertisement, Performance, Subscription &
+Billing, Account Settings) behind a verified Supabase session, each reading only the
+advertiser's own rows. Business profile and 16:9 creative submission are real server
+actions; creative bytes are decoded server-side (format sniffing, 500 KB cap, exact 16:9)
+and stored privately pending moderation. Checkout and the customer portal are not
+rendered until Dodo Payments credentials exist — no disabled buttons.
+
+## Remaining before live use
+
+Hosted RLS verification with two real advertiser accounts, Dodo sandbox checkout +
+webhook lifecycle, moderation UI actions (approve/reject with reason), and delivery-report
+date filtering.
+
+## Earlier handoff notes
+
+Use typed request/result contracts with explicit ready, disconnected and error states; extend with actual API-backed loading and response semantics. Supabase SSR must verify claims server-side and apply tenant-scoped RLS to tables and Storage. Prevent public caching of private data and auth cookies. Validate URLs, media bytes, file limits and business data again server-side. Dodo hosted checkout and customer portal must be server-generated; verify signed webhooks, handle idempotency/order and never accept return URL as payment confirmation. Apply provider-verified tax, cancellation and renewal policies, and make cancellation accessible. Advertiser reports derive from the first-party event ledger only.

@@ -76,13 +76,7 @@ export default function CookiesPage() {
                 <td>Consent preference</td>
                 <td>Strictly necessary</td>
                 <td>Remembers the choices you make in the consent banner</td>
-                <td>When analytics launch</td>
-              </tr>
-              <tr>
-                <td>GA4 measurement</td>
-                <td>Analytics</td>
-                <td>Aggregated usage stats to improve the site — only after consent where required</td>
-                <td>When analytics launch</td>
+                <td>When you set a preference</td>
               </tr>
               <tr>
                 <td>Ad session ID</td>
@@ -101,8 +95,9 @@ export default function CookiesPage() {
             the site (and sign-in) doesn&apos;t function without it.
           </li>
           <li>
-            Analytics and any non-essential measurement will be gated behind a
-            consent choice you can change.
+            Orindle measures readership with its own first-party counts stored in
+            our own database. No third-party analytics product is installed and no
+            cross-site profile is built.
           </li>
           <li>
             You can also control cookies globally in your browser settings;

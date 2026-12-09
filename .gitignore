@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files — only the example file is committed
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,6 +40,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# QA screenshots and local artifacts (never shipped as site assets)
+/screenshots/
+/qa-artifacts/
+test-results/
+playwright-report/
+.next-fixtures/
 
 # local tooling caches (sandbox)
 /.npm/

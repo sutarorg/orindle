@@ -1,64 +1,84 @@
-import type { AdPlacementKind } from "@/lib/types";
+import Link from "next/link";
+import type { AdPlacementKind, AdServeResponse } from "@/lib/types";
+import AdImpressionTracker from "./AdImpressionTracker";
 
-interface AdSlotShellProps {
+interface AdSlotProps {
   kind: "rail" | "inline";
   placement: AdPlacementKind;
   index?: number;
+  serve?: AdServeResponse | null;
 }
 
 /**
- * Structural advertising shell used until Stage 4 connects real inventory.
- * Quiet, clearly labeled, never disguised as editorial, never a dummy creative.
+ * Advertising shell for one 16:9 placement (rails and in-article).
+ *
+ * - Eligible paid creative: the approved creative, clearly labelled
+ *   “Advertisement”. The server records a served impression when it selected the
+ *   creative; the browser records viewability once (50% visible for 1s) and
+ *   clicks go through /api/ads/click so only the approved destination is used.
+ * - No inventory: a real, restrained house creative linking to /advertise.
+ *   House creative never counts as paid delivery.
+ *
+ * The 16:9 box is reserved by CSS before the image loads, so the slot never
+ * shifts layout.
  */
-export default function AdSlotShell({ kind, placement, index }: AdSlotShellProps) {
-  const slotLabel =
-    typeof index === "number" ? `${placement} slot ${index + 1}` : placement;
-
-  if (kind === "rail") {
-    return (
-      <div
-        className="rail-slot relative flex flex-col items-center justify-center rounded-[6px] border border-dashed border-line bg-[#FAFAFA] px-3 py-2"
-        role="complementary"
-        aria-label={`Advertisement, ${slotLabel} — not yet connected`}
-      >
-        <span className="absolute left-2 top-1.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-ink-muted">
-          Advertisement
-        </span>
-        <p className="mt-3 text-center text-[11px] leading-snug text-ink-muted">
-          Reserved for approved
-          <br />
-          advertising
-        </p>
-      </div>
-    );
-  }
+export default function AdSlotShell({
+  kind,
+  placement,
+  index = 0,
+  serve = null,
+}: AdSlotProps) {
+  const slotLabel = `${placement} slot ${index + 1}`;
+  const creative = serve?.creative ?? null;
 
   return (
     <div
-      className="relative flex min-h-[90px] w-full flex-col items-center justify-center rounded-[6px] border border-dashed border-line bg-[#FAFAFA] px-4 py-6"
+      className={`rail-slot relative flex flex-col items-center justify-center rounded-[6px] border ${
+        creative ? "border-line bg-surface" : "border-dashed border-line bg-[#FAFAFA]"
+      }`}
       role="complementary"
-      aria-label={`Advertisement, ${slotLabel} — not yet connected`}
+      aria-label={`Advertisement, ${slotLabel}`}
+      data-ad-slot={slotLabel}
+      data-ad-kind={kind}
     >
-      <span className="absolute left-3 top-2 text-[10px] font-semibold uppercase tracking-[0.07em] text-ink-muted">
-        Advertisement
-      </span>
-      <p className="mt-3 text-center text-xs leading-snug text-ink-muted">
-        This placement will display advertising once campaigns are live.
-      </p>
-    </div>
-  );
-}
-
-interface InlineAdOpportunityProps {
-  id: string;
-  index?: number;
-}
-
-/** In-article opportunity (structural). Stage 4 comfort engine may omit it. */
-export function InlineAdOpportunity({ id, index = 0 }: InlineAdOpportunityProps) {
-  return (
-    <div id={id} className="my-8">
-      <AdSlotShell kind="inline" placement="inline-article" index={index} />
+      {creative ? (
+        <>
+          <span className="rail-slot__paid">Advertisement</span>
+          <a
+            href={`/api/ads/click?i=${encodeURIComponent(serve?.impressionId ?? "")}`}
+            rel="sponsored noopener"
+            className="rail-slot__link"
+            aria-label={`Advertisement: ${creative.altText}`}
+          >
+            <span className="rail-slot__media">
+              {/*
+                Advertiser creative bytes are served straight from Supabase
+                Storage: they must not be re-encoded or proxied through the
+                Next.js image optimizer (third-party content, moderation-bound
+                bytes, and no benefit at a fixed 16:9 size). Intrinsic width and
+                height reserve the box before decode, so there is no CLS.
+              */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={creative.imageUrl}
+                alt={creative.altText}
+                width={creative.width}
+                height={creative.height}
+                decoding="async"
+              />
+            </span>
+          </a>
+          {serve?.impressionId ? (
+            <AdImpressionTracker impressionId={serve.impressionId} />
+          ) : null}
+        </>
+      ) : (
+        <Link href="/advertise" className="rail-slot__house">
+          <span className="rail-slot__house-eyebrow">Reach Orindle readers</span>
+          <span className="rail-slot__house-title">Advertise with Orindle</span>
+          <span className="rail-slot__house-body">$99/month · shared pool</span>
+        </Link>
+      )}
     </div>
   );
 }
