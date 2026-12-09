@@ -184,6 +184,8 @@ export type AuthResult =
   | { status: "ok"; redirectTo?: string }
   | { status: "validation_error"; fieldErrors: Record<string, string> }
   | { status: "invalid_credentials" }
+  | { status: "rate_limited"; retryAfterSeconds: number }
+  | { status: "confirm_email" }
   | { status: "not_connected" };
 
 /* ---------- Repository ---------- */

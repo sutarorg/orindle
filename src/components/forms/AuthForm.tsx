@@ -65,14 +65,32 @@ export default function AuthForm({ mode }: AuthFormProps) {
       return;
     }
     setFieldErrors({});
-    if (result.status === "not_connected") {
+
+    if (result.status === "ok") {
+      window.location.assign(result.redirectTo ?? "/advertiser");
+      return;
+    }
+    if (result.status === "invalid_credentials") {
+      setNotice("That email and password combination was not accepted. Check both and try again.");
+      return;
+    }
+    if (result.status === "confirm_email") {
       setNotice(
-        "Account services aren't connected on this build yet — sign-in and sign-up go live with our launch stage (Supabase Auth). No credentials were sent or stored.",
+        mode === "forgot-password"
+          ? "If an account exists for that address, a password-reset link is on its way."
+          : "Check your inbox to confirm your email address, then sign in. Nothing else is needed.",
       );
       return;
     }
-    // "ok" becomes reachable only after Stage 4 authentication is real.
-    setNotice(null);
+    if (result.status === "rate_limited") {
+      setNotice(
+        `Too many attempts. Try again in ${Math.ceil(result.retryAfterSeconds / 60)} minute(s).`,
+      );
+      return;
+    }
+    setNotice(
+      "Account services are not configured on this deployment yet. No credentials were sent or stored — email us and we will set you up manually.",
+    );
   }
 
   return (
