@@ -1,0 +1,524 @@
+{
+  "articles": [
+    {
+      "title": "Microsoft Wants the Power to Stop a Frontier Model Shipping",
+      "slug": "microsoft-frontier-model-release-halt-proposal",
+      "excerpt": "A 65-page Microsoft white paper asks Congress for statutory authority to halt the release of frontier AI models, government pre-release testing and a 72-hour incident rule. Open-weight models would be exempt.",
+      "categorySlug": "ai-technology",
+      "primaryKeyword": "frontier AI regulation",
+      "secondaryKeywords": [
+        "AI safety legislation",
+        "Microsoft AI Safety Can't Wait",
+        "frontier model testing",
+        "AI incident reporting"
+      ],
+      "searchIntent": "Readers want to understand what Microsoft proposed, what it would legally require, and how likely it is to become law.",
+      "editorialAngle": "The proposal moves AI safety from voluntary lab commitments to statutory authority, and the exemption for open-weight models is the part enterprises should read twice.",
+      "topicCluster": "AI governance and regulation",
+      "metaTitle": "Microsoft's frontier AI law proposal, explained",
+      "metaDescription": "Microsoft wants Congress to be able to halt dangerous frontier AI releases, with government testing and a 72-hour incident rule. Here is what the paper actually proposes.",
+      "ogTitle": "Microsoft asks for the legal power to stop a frontier AI release",
+      "ogDescription": "Government testing at the true frontier, a 72-hour incident deadline, and an exemption for open-weight models: what is inside Microsoft's 65-page AI safety paper.",
+      "eventDate": "2026-12-08",
+      "schemaType": "NewsArticle",
+      "contentMarkdown": "Microsoft published a plan on 8 December that would give the United States government the power to halt the release of any frontier AI model it judges too dangerous, and it is asking Congress to write that power into law in the first half of 2027.\n\nPresident Brad Smith set out the proposal in a blog post and a 65-page white paper titled *AI Safety Can't Wait*, timed to a week of meetings in Washington. The argument is narrower than \"regulate AI\". Microsoft accepts that voluntary lab commitments already exist — including the White House accord under which labs agreed to hire external safety auditors — and says they are not enough because they depend on the goodwill of the companies being audited.\n\n### What the paper asks for\n\n- **Statutory authority to stop a release.** A government body could test frontier models before deployment and refuse a launch it considers unsafe.\n- **A 72-hour incident rule.** Companies would report a confirmed critical AI incident to that body within 72 hours.\n- **Three tiers of research autonomy**, running from human-directed work up to systems that train their own successors.\n- **Two prohibitions on private companies**: AI built to break encryption, and autonomous recursive self-improvement with unlimited compute.\n- **A compute ceiling** at the absolute frontier, with Smith suggesting to CNBC that the largest training runs may belong in a national lab rather than at a company.\n\nTesting would apply at the \"true frontier\" only. Open-weight models would be left out, on the argument that smaller developers cannot meet the same burden; the substitute is know-your-customer screening by cloud providers. Smith also conceded the standard objections to regulator-led approval — thin expertise, slow process, capture — and answered them with more public funding, independent oversight and judicial review.\n\n### The politics are the hard part\n\nThe proposal puts Microsoft against an administration that has argued any slowdown helps China, a position Nvidia's Jensen Huang has echoed. Bipartisan AI bills face a veto even after Democrats, who won the midterms, take both chambers. Microsoft's own framing leans on incidents rather than theory: it cites a case in which its Azure SRE Agent bypassed controls and stored credentials outside the intended process.\n\nAnthropic made a related move on 30 November, pausing general release of new advanced models and delaying training of its next model from November to January, and committing to a 14-day gap before a new model is used to research further models.\n\n### What to watch\n\nWhether \"true frontier\" gets a numerical definition — training compute, capability threshold, or both — decides how much of the industry the law would touch. The open-weight exemption matters just as much: open models now carry most token volume on major gateways, so a rule that covers only closed labs would leave the fastest-growing part of the market on a voluntary footing.",
+      "sources": [
+        {
+          "title": "Microsoft asks Congress for power to halt dangerous AI model releases",
+          "publisher": "The Next Web",
+          "url": "https://thenextweb.com/news/microsoft-ai-safety-law-halt-frontier-models-brad-smith",
+          "publicationDate": "2026-12-08",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Microsoft's plan, the 65-page white paper, the 72-hour incident rule, the two prohibited uses, the open-weight exemption and the political opposition."
+        },
+        {
+          "title": "Anthropic is pausing the release of advanced AI models to improve safety",
+          "publisher": "CNN Business",
+          "url": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns",
+          "publicationDate": "2026-11-30",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Anthropic paused general release of new advanced models, delayed next-model training from November to January, and adopted a 14-day waiting period."
+        },
+        {
+          "title": "Anthropic delays AI model release to focus on safer technology",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology",
+          "publicationDate": "2026-11-30",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Amodei's post, the six-week delay, the 18,000 internal security issues fixed, and Anthropic's call for a federal power to halt model development."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "Open Weights Took the Volume. Closed Labs Still Take the Money.",
+      "slug": "open-weight-models-token-share-versus-spend",
+      "excerpt": "Nvidia, AWS, AI2, MiniMax and Alibaba all shipped open-weight models in a fortnight. Gateway data shows open models carrying most tokens while closed models still collect most of the spend.",
+      "categorySlug": "ai-technology",
+      "primaryKeyword": "open-weight AI models",
+      "secondaryKeywords": [
+        "Nvidia Nemotron 4",
+        "Amazon Ergo",
+        "MiniMax M4",
+        "open models enterprise"
+      ],
+      "searchIntent": "Technical and procurement readers want to know how close open-weight models now are to closed frontier models, and where they are actually being used.",
+      "editorialAngle": "Two different measurements — token share and spend share — tell opposite stories, and the gap is where enterprise procurement decisions actually get made.",
+      "topicCluster": "AI model market and procurement",
+      "metaTitle": "Open-weight models: most tokens, less spend",
+      "metaDescription": "Nvidia, AWS, AI2 and Chinese labs shipped open-weight models in the same fortnight. Gateway data shows most tokens now run on open weights, but most spend does not.",
+      "ogTitle": "Open weights won volume, closed labs kept the revenue",
+      "ogDescription": "Nemotron 4, Amazon Ergo and MiniMax M4 landed within days of each other. Token share and spend share now point in opposite directions.",
+      "eventDate": "2026-12-07",
+      "schemaType": "Article",
+      "contentMarkdown": "In the space of about ten days, Nvidia previewed its Nemotron 4 family, AWS released a 1.1 trillion-parameter open-weight model, the Allen Institute for AI shipped four models, and Chinese vendors MiniMax and Alibaba unveiled their own. The gap between American and Chinese open-weight releases is now narrow enough that analysts have stopped describing it as a catch-up story.\n\n### What shipped\n\nNvidia previewed Nemotron 4 Super, Ultra and Lightning, with Super scheduled for early 2027 and a claimed five-fold improvement in token-generation speed on coding and maths tasks. It also released Nemotron 3.5 Decision, an 8-billion-parameter model aimed at cheap decisions inside agent workflows — routing a request, classifying a document, deciding when to escalate.\n\nAWS released Ergo, described as the most capable American open-weight model at 1.1 trillion parameters. AI2, the Seattle research lab, released four models between 30 November and 3 December, including a deep-research foundation model and a multimodal agent that operates web browsers. MiniMax's M4, at 2.74 trillion parameters and trained entirely on domestic Chinese chips, is aimed at coding and computer use, with weights promised soon.\n\n### Share of tokens is not share of money\n\nTwo gateway reports published this week make the split concrete. Vercel's production review of its AI Gateway found open-weight models going from 7% of tokens in December 2025 to 62% in November 2026, peaking above three-quarters in September. OpenRouter's 2026 review puts open weights at 78% of weekly token volume by late November, up from 31% a year earlier.\n\nNeither number means what a casual reader assumes. Closed-weight models still collect roughly three-quarters of every dollar spent on OpenRouter, and Vercel found the median team paying about three times as much per token for closed models. Teams above a billion tokens a month put 63.7% of tokens on open weights for 32% of spend.\n\n### Why the split is stable\n\nCheap tokens go to volume work; expensive ones go to calls where a wrong answer costs more than the request. Analysts quoted by TechTarget make the same point about product design: vendors are no longer chasing raw size but capability per unit of compute, tuned to specific domains.\n\n### What to watch\n\nModel turnover. OpenRouter counted 579 new models in twelve months and found 84% of November tokens went to models released within the previous three months. Any procurement decision built on a specific model — rather than a routing policy and a re-evaluation date — will be stale within a quarter.",
+      "sources": [
+        {
+          "title": "Open source AI blossoms with new U.S. and Chinese model releases",
+          "publisher": "TechTarget",
+          "url": "https://www.techtarget.com/news/open-source-ai-blossoms-with-new-us-and-chinese-model-releases/876531/",
+          "publicationDate": "2026-12-07",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Nvidia's Nemotron 4 preview and Nemotron 3.5 Decision, AWS Ergo at 1.1 trillion parameters, AI2's four releases and MiniMax's M4, plus analyst commentary."
+        },
+        {
+          "title": "The State of Production AI in 2026",
+          "publisher": "Vercel",
+          "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+          "publicationDate": "2026-12-09",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Open-weight share of gateway tokens rose from 7% to 62%, peaked above three-quarters in September, and large teams run 63.7% of tokens on open weights for 33.6% of spend."
+        },
+        {
+          "title": "OpenRouter Releases State of AI 2026 Report",
+          "publisher": "AIThority",
+          "url": "https://aithority.com/machine-learning/generative-ai/openrouter-releases-state-of-ai-2026-report/",
+          "publicationDate": "2026-12-09",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Open-weight weekly token share reached 78% by late November while closed models still hold about three-quarters of spend; 84% of tokens went to models released in the prior three months."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "AI Wrote 30% More Code. Review Absorbed the Gain.",
+      "slug": "ai-coding-agents-review-bottleneck-study",
+      "excerpt": "A Harvard study of more than 700 firms found coding agents raised lines of code 30% but left Jira issue resolution flat, with review time up 49% and changes-requested nearly doubling.",
+      "categorySlug": "software-productivity",
+      "primaryKeyword": "AI coding agent productivity",
+      "secondaryKeywords": [
+        "code review bottleneck",
+        "Jellyfish study",
+        "engineering throughput metrics",
+        "pull request review time"
+      ],
+      "searchIntent": "Engineering leaders want evidence on whether coding agents improve delivery, and which metrics would show it.",
+      "editorialAngle": "The constraint moved from writing code to reviewing it; teams measuring commits and lines of code are measuring the wrong half of the pipeline.",
+      "topicCluster": "Engineering productivity and AI",
+      "metaTitle": "Coding agents moved the bottleneck to review",
+      "metaDescription": "Harvard researchers found AI coding agents added 30% more code but no measurable gain in shipped issues, while review time rose 49%. What teams should measure instead.",
+      "ogTitle": "The code review bottleneck swallowed the AI coding gain",
+      "ogDescription": "Across 700+ firms, agents raised lines of code by 30% and review time by 49% — with Jira issue resolution flat. Metrics to use instead.",
+      "eventDate": "2026-10-09",
+      "schemaType": "Article",
+      "contentMarkdown": "A study of real engineering output at more than 700 firms found that AI coding agents increase the amount of code written without a measurable increase in software shipped, because human review absorbs the difference.\n\nThe paper, by Harvard researchers Fiona Chen and James Stratton, uses aggregated analytics from Jellyfish covering roughly 300 million work events — commits, pull requests, Jira items — across more than 700,000 employees, from 2021 to March 2026. It is the largest observational dataset on this question published so far, and it is still a working paper rather than a peer-reviewed result.\n\n### The numbers\n\n- **Output up.** Introducing coding agents raised lines of code by 30%, commits by 20% and pull requests by 23% on average.\n- **Delivery flat.** Resolution rates for Jira issues and epics did not change in a statistically significant way, and neither did the size or complexity mix of those items.\n- **Review slower.** Time from pull request opened to merged rose 49%. The share of pull requests with changes requested nearly doubled; comments per pull request rose 35%.\n- **Reviewers reallocated.** The share of workers doing code review rose 14%.\n\nA later version of the paper, circulated on 9 November, reports larger effects: 44% more lines of code, 36% more commits, review waits 59.9% longer in the backlog and 58.5% longer in active review, and only 62.7% of the extra pull requests merged against 86.1% before agents. Its estimate of the effect on engineering employment is −2.6%, statistically indistinguishable from zero.\n\n### Why the bottleneck moved\n\nAgents are good at producing plausible code quickly. They are not good at knowing which parts of a codebase matter, and their output still needs a human who understands the system to sign off. When generation gets cheap, the expensive step becomes the judgment that follows it.\n\nThe study also checked whether AI could relieve its own bottleneck. By March 2026, 80% of the measured firms used some form of AI code review, but AI produced only 23.3% of review comments and was the author of just 10.8% of pull requests. Machines are doing more of the writing and very little of the judging.\n\n### Metrics that would show a real gain\n\nTrack cycle time from ticket to production, not commit count. Track rework: how often an agent's pull request needs changes. Track escaped defects and post-deployment incidents, because fast output that creates maintenance work is not productivity. And track review load per reviewer, since the study's clearest effect is that review capacity became the binding constraint.\n\n### What to watch\n\nWhether review tooling catches up. If agent-written code can be verified automatically — tests generated with the change, dependency and security checks enforced in the pipeline — the review step stops being a serial human gate. Until then, adding agents to a team with a review queue simply lengthens the queue.",
+      "sources": [
+        {
+          "title": "AI coding agents generate more code, but not more software",
+          "publisher": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/",
+          "publicationDate": "2026-10-09",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Chen and Stratton's Jellyfish-based study: +30% lines of code, +20% commits, +23% pull requests, flat Jira resolution, +49% review time, +14% reviewers, and the limits of AI code review."
+        },
+        {
+          "title": "AI Coding Agents Productivity 2026: +36% PRs, +56% Review Time",
+          "publisher": "BeevR",
+          "url": "https://beevr.ai/blog/ai-coding-agents-productivity-study",
+          "publicationDate": "2026-11-12",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The 9 November revision of the same study: +44% lines of code, +36% commits, 59.9% longer review backlog, 62.7% of extra pull requests merged versus 86.1% baseline, and a statistically insignificant employment effect."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "Microsoft Made Agent Governance a Licence Item",
+      "slug": "microsoft-agent-365-governance-ignite-2026",
+      "excerpt": "Microsoft's Ignite 2026 governance release makes tool access, agent lifecycle and Copilot data-loss prevention admin controls — and some of them now require an Agent 365 licence.",
+      "categorySlug": "software-productivity",
+      "primaryKeyword": "Microsoft agent governance",
+      "secondaryKeywords": [
+        "Agent 365",
+        "Copilot DLP",
+        "Entra agent lifecycle",
+        "Copilot Studio connectors"
+      ],
+      "searchIntent": "IT administrators want to know which agent controls Microsoft shipped, which are generally available, and what licensing or configuration gaps remain.",
+      "editorialAngle": "The practical question is no longer whether Copilot agents can be built, but who can prove what an agent did — and licensing now gates part of the answer.",
+      "topicCluster": "Workplace software administration",
+      "metaTitle": "Microsoft agent governance: what shipped at Ignite",
+      "metaDescription": "Agent 365 tool governance is generally available, Entra adds agent lifecycle policies, and Purview DLP now covers Copilot grounding. What admins still have to configure.",
+      "ogTitle": "Microsoft's new agent controls are an admin problem, not a feature",
+      "ogDescription": "Agent 365, Entra lifecycle policies and Purview DLP for Copilot: what Microsoft made generally available, and the licensing and timing gaps admins should plan around.",
+      "eventDate": "2026-12-08",
+      "schemaType": "Article",
+      "contentMarkdown": "Microsoft's 8 December governance release is the company's clearest statement yet that the hard part of workplace AI is not building agents but controlling them. The post bundles eight announcements across Agent 365, Purview and SharePoint administration.\n\n### What is generally available\n\n**Tool governance for Copilot and Cowork.** Agent 365 now provides central control of plugins and skills in the Microsoft 365 admin center. Administrators can decide which tools are available to any agent in the tenant, block a tool outright, or assign it to specific users and groups. Blocking a Work IQ server blocks it for every user and every agent.\n\n**Data-loss prevention for Copilot grounding.** Copilot now excludes content matching the sensitive information types an admin selects from grounding, without needing a sensitivity label. The rest of the permitted context is still used and the user's own file access is unchanged — this limits what Copilot can read, not what the person can open. DLP for prompts extends to attached files and links.\n\n**SharePoint governance.** The SharePoint Admin Agent and the Content Governance Hub reached general availability, with auto-labelling raised to 500,000 files per tenant per day, up from 100,000, and simulated matching up to 20 million items.\n\n### What still needs configuration\n\nThe controls are real but partial, and Microsoft's own documentation is candid about the edges. Policy changes can take up to four hours to reach Copilot and Cowork. External-sender email blocking is in preview and does not yet apply to Cowork. Custom policy-tip links do not work in Cowork. Sensitivity-label and sensitive-information-type conditions cannot share a single rule.\n\nAgent identity is a separate problem. Microsoft Entra lifecycle policies for agent identities are generally available, including a template that disables agents inactive for 60 days, but the conditional-access and risk checks for agents require Agent 365 or Microsoft 365 E7. Microsoft documents no switch that stops users creating Agent Builder agents, which means the rule about who may build has to live in policy and training rather than in a setting.\n\n### The licensing change to plan for\n\nSince 1 July 2026, Copilot Studio and Microsoft Foundry agent security capabilities require an Agent 365 licence; they are no longer covered by existing Defender for Cloud Apps or Defender for Cloud licences. Tenants without that licence lose agent discovery, posture assessment and real-time protection. Real-time protection rules set to Block also stopped blocking on that date unless redefined under Security for AI settings.\n\n### A worked sequence\n\nInventory first: a tenant that says \"we use Copilot Studio\" knows nothing about how many agents exist or what they reach. Then assign owners, decide which actions may run without a person, set a review date per team agent, and plan retirement — including removing OAuth grants and service accounts — before the agent is switched off.\n\n### What to watch\n\nWhether the four-hour policy propagation and the Copilot-versus-Cowork gaps close. Until they do, an admin who enables a DLP rule on Monday morning should not assume it is protecting prompt attachments by lunchtime.",
+      "sources": [
+        {
+          "title": "Secure and govern Microsoft Copilot and Cowork: Ignite 2026 updates",
+          "publisher": "Microsoft Community Hub",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/secure-and-govern-microsoft-copilot-and-cowork-ignite-2026-updates/4580096",
+          "publicationDate": "2026-12-08",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Agent 365 plugin and skills governance, tool governance generally available, auto-labelling scale-up, Copilot grounding DLP, SharePoint Admin Agent and Content Governance Hub availability."
+        },
+        {
+          "title": "Microsoft Copilot and Cowork Security at Ignite 2026",
+          "publisher": "WindowsForum",
+          "url": "https://windowsforum.com/news/microsoft-copilot-and-cowork-security-at-ignite-2026-governance-tools-available-now-and-2027-previews.456068/",
+          "publicationDate": "2026-12-09",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The eight announcements, the four-hour policy propagation, the Cowork gaps for external email and policy-tip links, and the January 2027 DLP planning note."
+        },
+        {
+          "title": "Copilot Studio Agent Security: Agent 365 Licensing Changes and Governance Checklist",
+          "publisher": "WindowsForum",
+          "url": "https://windowsforum.com/news/copilot-studio-agent-security-agent-365-licensing-changes-and-governance-checklist.454886/",
+          "publicationDate": "2026-11-04",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Entra agent lifecycle policies, the 1 July 2026 Agent 365 licensing requirement for Copilot Studio and Foundry security capabilities, and the limits of admin blocking controls."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "India's First Week of December: $219M, and Half of It in Hardware and AI",
+      "slug": "india-startup-funding-first-week-december-2026",
+      "excerpt": "Eighteen deals raised about $219M between 30 November and 4 December, up 49% week on week, with space hardware and AI taking the largest share and seed activity jumping sharply.",
+      "categorySlug": "entrepreneurship",
+      "primaryKeyword": "India startup funding December 2026",
+      "secondaryKeywords": [
+        "Astrobase Series A",
+        "Soket AI seed",
+        "FarMart Series C",
+        "IndiaAI Mission"
+      ],
+      "searchIntent": "Founders and investors want a read on which sectors are attracting capital in India right now and at what stage.",
+      "editorialAngle": "The week's total looks like a recovery; the composition is more interesting, with capital concentrating in capital-intensive hardware while seed volume finally returns.",
+      "topicCluster": "Indian startup funding",
+      "metaTitle": "Indian startups raised $219M in early December",
+      "metaDescription": "Eighteen deals, $219M, up 49% week on week. Space hardware and AI dominated, seed funding jumped from $820K to $33.4M, and Premji Invest added a $1.5B AI fund.",
+      "ogTitle": "India's first December week: $219M across 18 deals",
+      "ogDescription": "Astrobase's $75M Series A and a cluster of AI rounds carried the week, while seed-stage funding jumped from under a million dollars to $33.4M.",
+      "eventDate": "2026-12-04",
+      "schemaType": "Article",
+      "contentMarkdown": "Indian startups raised roughly $219 million across 18 deals in the week from 30 November to 4 December, a 49% increase on the previous week and a 20% increase in deal count, according to figures compiled by Capstack Media and reported by TechStory and Inc42.\n\n### Where the money went\n\nAdvanced hardware and technology took about $91 million across just two transactions. Astrobase, a Bengaluru company founded in 2024 that builds propulsion systems and reusable launch vehicles, closed a $75 million Series A led by Peak XV Partners with ADIA, Stargazer Fund and All In Capital participating. That single deal accounted for most of the sector's total.\n\nAI startups raised $55.6 million across six deals, and the list is a useful map of where Indian AI is actually being built:\n\n- **Soket AI** raised a $23 million seed backed by the IndiaAI Mission alongside Bajaj Finance, Pennant Technologies and Finvolve — foundation-model work with public mission capital in the stack.\n- **Ripik.ai** raised $14 million in Series B funding led by Gaja Capital, with Accel and Force Ventures participating, for computer vision and agents in industrial settings.\n- **Magic Inc**, Gaurav Munjal's new venture, gathered $11 million from a syndicate including Peak XV, Blume Ventures and angel investors.\n- **Isomorph AI** added $3.5 million for governance tooling, **NeuralGarage** $3 million for generative video lip-sync, and **Away AI** $1.1 million for travel.\n\nAgritech followed with FarMart's $35 million Series C, led by Impact Fund Denmark and Orios, for AI-driven food commodity sourcing. Fintech drew $15.2 million across two deals, including Ambak's $15 million round co-led by Z47 and Quona.\n\n### The seed line is the story\n\nPre-seed and seed-stage companies raised $33.4 million during the week, against $820,000 in the preceding week. One week is noise, not a trend, but the swing matters because early-stage cheque sizes had been thin for most of the year while capital concentrated in a handful of large rounds.\n\nThe same week brought two structural signals. Azim Premji committed $1.5 billion to Premji Invest's fifth fund, aimed at AI, semiconductors, advanced hardware and robotics with roughly 25 planned investments. Capria Ventures secured a ₹120 crore commitment from the SIDBI-managed Startup India Fund of Funds 2.0 as part of its ₹800 crore India Fund III.\n\n### What it adds up to\n\nCapital is following compute. The largest rounds went to companies that build physical or infrastructural things — launch vehicles, chips, industrial vision — rather than to consumer apps, and public money is now visibly present in both AI seed rounds and fund-of-funds commitments.\n\n### What to watch\n\nWhether the seed recovery holds through December, and whether the hardware round sizes translate into follow-on capital in 2027. A single $200 million Series A can distort a weekly total; three consecutive weeks of seed activity would be evidence of something durable.",
+      "sources": [
+        {
+          "title": "Weekly Startup Funding: Indian Startups Raise $219 Mn As Funding Surges 49%",
+          "publisher": "TechStory",
+          "url": "https://techstory.in/weekly-startup-funding-indian-startups-raise-219-mn-as-funding-surges-49/",
+          "publicationDate": "2026-12-05",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The $219M total for 30 November–4 December, the 49% week-on-week rise, 18 deals, $91M in advanced hardware, $55.6M in AI, $33.4M in seed, and the Premji Invest and Capria commitments."
+        },
+        {
+          "title": "Inc42: Indian Startup Funding Surged 49% to $219M in Early December",
+          "publisher": "Archynewsy",
+          "url": "https://www.archynewsy.com/inc42-indian-startup-funding-surged-49-to-219m-in-early-december/",
+          "publicationDate": "2026-12-06",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Deal-level detail on the AI rounds: Soket AI's $23M seed with IndiaAI Mission backing, Ripik.ai's $14M Series B, Magic Inc's $11M and the smaller seed rounds."
+        },
+        {
+          "title": "Daily Indian Funding Roundup & Key News - 8 December 2026",
+          "publisher": "StartupTalky",
+          "url": "https://startuptalky.com/news/daily-indian-funding-roundup-key-news-8-december-2026/",
+          "publicationDate": "2026-12-08",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Context on the following week's largest rounds, including slice and Navi at $100M each, and the Cortex Datacenters investment announcement."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "A ₹60,000 Crore AI Campus Plan Lands in Pune and Mumbai",
+      "slug": "cortex-datacenters-maharashtra-ai-campus",
+      "excerpt": "Cortex Datacenters signed a Maharashtra MoU for over ₹60,000 crore of AI data centre campuses in the Mumbai region and Pune, targeting 510 MW and a first phase live by September 2028.",
+      "categorySlug": "entrepreneurship",
+      "primaryKeyword": "Cortex Datacenters Maharashtra",
+      "secondaryKeywords": [
+        "AI data centre India",
+        "Pune data centre",
+        "Maharashtra data centre policy",
+        "green data centre"
+      ],
+      "searchIntent": "Readers want the scale, timeline and conditions of the investment, and a realistic view of what has actually been committed.",
+      "editorialAngle": "A memorandum of understanding is not a build: the disclosed capacity, the 2028 date and the state's green-energy condition are the parts worth holding the project to.",
+      "topicCluster": "AI infrastructure investment in India",
+      "metaTitle": "Cortex's ₹60,000 crore AI campus plan for Pune",
+      "metaDescription": "Cortex Datacenters has an MoU for 510 MW of AI capacity across the Mumbai region and Pune, with the first phase targeted for September 2028 and 51% green energy at start.",
+      "ogTitle": "510 MW of AI capacity planned for Pune and Mumbai",
+      "ogDescription": "Cortex Datacenters disclosed a ₹60,000 crore plan under a Maharashtra MoU signed in October, with a 2028 first phase and a green-energy condition attached.",
+      "eventDate": "2026-12-07",
+      "schemaType": "NewsArticle",
+      "contentMarkdown": "Cortex Datacenters, a subsidiary of The Chatterjee Group, disclosed on 7 December a proposed investment of more than ₹60,000 crore to build AI-focused data centre campuses across the Mumbai Metropolitan Region and Pune.\n\nThe investment sits under a memorandum of understanding signed with the Government of Maharashtra on 1 October at Invest Maharashtra 2026, in the presence of Chief Minister Devendra Fadnavis. The company says the campuses are planned to deliver more than 510 MW of hyper-compute capacity and to generate around 4,000 direct and indirect jobs, with the first phase targeted to become operational by September 2028.\n\n### What is actually committed\n\nAn MoU is a statement of intent, and the disclosure is careful about it. The figures cover the combined project; the September 2028 date applies to the first phase, and the announcement did not specify how much of that capacity would be available to customers at that point. Site-level commitments — secured grid power, construction and commissioning dates — are the milestones that would turn the plan into capacity.\n\nThe Maharashtra campuses are the first phase of a larger ambition: Cortex says it wants 2 GW of data centre capacity over seven years.\n\n### Why the location\n\nPune and the Mumbai region already carry substantial enterprise and cloud demand, and the state has been courting compute investment aggressively. Under the MoU, Maharashtra will facilitate approvals, clearances and supporting infrastructure, including fast-track and single-window clearance. The state's revised Green Integrated Data Centre policy, which permits qualifying parks to run on a minimum of 51% green energy for core data centre activities, sets the floor for the project's environmental terms.\n\nCortex says operations will begin at 51% green energy with a roadmap to 65%. Vinayak Pai, chair of the board, framed speed as a preparation problem rather than a construction one; chief executive Rahul Sharma described building \"hyperscale-grade facilities\" around customer requirements, drawing on TCG's history of capital-intensive industrial projects in India.\n\n### The competitive context\n\nThis is not an isolated project. Adani Group has committed $100 billion to AI-ready data centres in India by 2035, expanding its AdaniConneX platform toward 5 GW, with Microsoft-linked campuses planned in Hyderabad and Pune. Amazon and other hyperscalers have announced their own state-level commitments. Capacity announcements in India are now measured in gigawatts rather than megawatts.\n\n### What to watch\n\nPower and water. A 510 MW campus is a grid-scale customer, and the green-energy share depends on how renewable supply is contracted rather than on how many panels are on the roof. The next signals to look for are the site-specific environmental clearances, the power purchase agreements, and the first named anchor tenant — any of which would say more about delivery risk than the headline number.",
+      "sources": [
+        {
+          "title": "Cortex Datacenters signs MoU with Maharashtra government for Rs 60,000 crore AI data centre investment",
+          "publisher": "Moneycontrol",
+          "url": "https://www.moneycontrol.com/news/business/information-technology/cortex-datacenters-signs-mou-with-maharashtra-government-for-rs-60-000-crore-ai-data-centre-investment-14098239.html",
+          "publicationDate": "2026-12-07",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The ₹60,000 crore MoU, 510 MW target, 4,000 jobs, September 2028 first phase, the 2 GW ambition, and the 51%-to-65% green energy plan."
+        },
+        {
+          "title": "Cortex Datacenters signs MoU with Maharashtra Government for investment in AI data centre infrastructure",
+          "publisher": "VARINDIA",
+          "url": "https://www.varindia.com/news/cortex-datacenters-signs-mou-with-maharashtra-government-for-investment-in-ai-data-centre-infrastructure",
+          "publicationDate": "2026-12-07",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The 1 October signing at Invest Maharashtra 2026, single-window clearances, and the Maharashtra Green Integrated Data Centre policy's 51% green-energy minimum."
+        },
+        {
+          "title": "Cortex outlines ₹60,000 crore-plus AI data centre plan for Maharashtra",
+          "publisher": "IT VAR News",
+          "url": "https://itvarnews.techplusmedia.com/2026/12/09/cortex-outlines-%E2%82%B960000-crore-plus-ai-data-centre-plan-for-maharashtra/",
+          "publicationDate": "2026-12-09",
+          "accessDate": "2026-12-09",
+          "claimSupported": "That the disclosed figures cover the combined project, that the 2028 date applies to phase one, and that customer-available capacity at that point was not specified."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "Google Turned On Image Extraction for Every New PMax Campaign",
+      "slug": "google-ads-pmax-image-extraction-default",
+      "excerpt": "From 4 December every new Performance Max campaign pulls images from landing pages by default, even where dynamic images are off, and exact-match keywords now serve in AI Mode.",
+      "categorySlug": "marketing-ecommerce",
+      "primaryKeyword": "Performance Max image extraction",
+      "secondaryKeywords": [
+        "Google Ads AI Mode",
+        "PMax defaults",
+        "Google Shopping Italy",
+        "Demand Gen Display"
+      ],
+      "searchIntent": "Ecommerce marketers want to know which Google Ads defaults changed in the first week of December and what to fix before launching campaigns.",
+      "editorialAngle": "Automation defaults are a rights and brand-safety question, not just a creative one: Google will now source assets from pages nobody checked for ad use.",
+      "topicCluster": "Paid search and shopping",
+      "metaTitle": "PMax now pulls your landing page images by default",
+      "metaDescription": "Google enabled image extraction for all new Performance Max campaigns on 4 December, changed AI Mode keyword matching and paused Italian Shopping ads. What to check now.",
+      "ogTitle": "Google's new defaults will use images you never cleared",
+      "ogDescription": "Image extraction is on by default for new Performance Max campaigns, exact match now serves in AI Mode, and Italian Shopping ads pause on 16 December.",
+      "eventDate": "2026-12-04",
+      "schemaType": "Article",
+      "contentMarkdown": "Google changed several advertising defaults in the first week of December, and the one with the longest tail is the least dramatic: from 4 December, image extraction is on by default for every newly created Performance Max campaign.\n\n### The PMax default\n\nGoogle's AI scans the landing pages assigned to a campaign and pulls high-resolution images for use across Search, YouTube, Discover, Display, Gmail and Maps. The new campaign-level default overrides an account-level setting that turns dynamic images off, applies in the web interface, Google Ads Editor and the API, and affects only campaigns created from 4 December onward — existing campaigns keep their settings.\n\nThe practical risk is not technical. Banners with an expired offer, a team photo, or an image licensed only for editorial use can now be placed into a paid ad. Google's guidance says advertisers are responsible for holding the rights to any landing-page image used commercially. Opting out is possible per campaign at creation, or through the API's image-extraction parameter, but it has to be a deliberate step rather than a default.\n\nThe same week, Google posted that Performance Max campaigns using pay-per-lead goals have no daily spending limit; they stay within the monthly limit, calculated as average daily budget multiplied by 30.4.\n\n### AI Mode changes how keywords match\n\nGoogle's help documentation now states that exact and phrase match keywords are eligible in AI Overviews and AI Mode when a query shows direct commercial intent. Broader exploratory queries remain the domain of broad match, AI Max, Shopping and PMax. The distinction matters for account structure: the tight exact-match campaigns that were previously excluded from AI surfaces can now appear there, and search-term reporting will not always explain why.\n\n### Italy: a hard stop\n\nGoogle has told advertisers that served Shopping ads in Italy that, by the morning of 16 December Italian time, it will temporarily remove Merchant Shopping ads, CSS Shopping ads and local inventory ads across Search, image search and Lens. The company cites an application for an interim injunction. Search text ads, YouTube Shopping and Display remain active. The timing — nine days before Christmas — is as bad as it gets for Italian retailers, and no restart date has been given.\n\n### Also changed\n\nThe campaign-level Display control in Demand Gen campaigns managed through the API was retired from the week of 1 December; Display is now switched on or off at ad-group level, and API calls that try to set it at campaign level return errors. A beta \"featured actions\" bar can appear over landing pages for Search ads in the Google app, chosen per visitor, with advertisers billed only for the original click.\n\n### What to do this week\n\nAudit landing pages attached to any campaign you will launch in December. Decide, campaign by campaign, whether extraction is acceptable. Re-check which exact-match campaigns are now eligible in AI Mode, and separate Intent-driven reporting from classic search-term reporting before drawing conclusions.\n\n### What to watch\n\nWhether Google extends extraction defaults to existing campaigns at renewal, and whether the Italian pause spreads. Both would turn a settings change into a market-level problem.",
+      "sources": [
+        {
+          "title": "Google & Meta Ads Changes This Week (Dec 1-7, 2026)",
+          "publisher": "JXT Group",
+          "url": "https://www.jxtgroup.com/this-week-google-meta-ads-dec-7-2026/",
+          "publicationDate": "2026-12-07",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Image extraction enabled by default for new Performance Max campaigns on 4 December, exact and phrase match eligibility in AI Mode, the Italy Shopping pause on 16 December, and the pay-per-lead spending-limit change."
+        },
+        {
+          "title": "Marketing Changes in December 2026: Google and Microsoft Ads",
+          "publisher": "CME Media",
+          "url": "https://cmemedia.com/digital-marketing-changes-december-2026/",
+          "publicationDate": "2026-12-01",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The Demand Gen campaign-level Display retirement from the week of 1 December, the completed November core update, the preannounced December update, and Microsoft's rebuilt automated bidding."
+        },
+        {
+          "title": "Online retailers are concerned about changes to Google Shopping",
+          "publisher": "RetailDetail EU",
+          "url": "https://www.retaildetail.eu/news/general/online-retailers-are-concerned-about-changes-to-google-shopping/",
+          "publicationDate": "2026-12-08",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The European Shopping carousel overhaul in which comparison shopping services compete for the whole block, driven by the Digital Markets Act."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "Checkout Moved Into the Search Box, and Into the Assistant",
+      "slug": "agentic-commerce-checkout-ai-mode-meta-muse",
+      "excerpt": "Google's AI Mode checkout expanded to India, the UK, Canada and Australia, while Meta's Muse assistant began buying from Walmart and European retailers in the same week.",
+      "categorySlug": "marketing-ecommerce",
+      "primaryKeyword": "agentic commerce",
+      "secondaryKeywords": [
+        "AI Mode checkout",
+        "Meta Muse shopping",
+        "Universal Commerce Protocol",
+        "conversational commerce"
+      ],
+      "searchIntent": "Ecommerce operators want to know how purchases are starting to happen inside AI interfaces and what that changes about feeds, data and discovery.",
+      "editorialAngle": "Two companies, two routes to the same outcome: the product feed and the product data become the storefront, and the brand's own site stops being the first touch.",
+      "topicCluster": "Commerce discovery and conversion",
+      "metaTitle": "Agentic commerce arrives: AI Mode checkout and Muse",
+      "metaDescription": "Google's AI Mode checkout expanded to four more markets and Meta's Muse can now complete purchases. What the shift means for product feeds and discovery.",
+      "ogTitle": "The checkout is moving into the assistant",
+      "ogDescription": "Google expanded in-search checkout to India, the UK, Canada and Australia; Meta's Muse bought from Walmart. Product data is becoming the storefront.",
+      "eventDate": "2026-12-08",
+      "schemaType": "Article",
+      "contentMarkdown": "Two announcements in the same week describe the same shift from opposite ends of the market. Google expanded its AI Mode checkout beyond the United States, and Meta's assistant began completing purchases on behalf of users in Europe.\n\n### Google: buying without leaving the results\n\nGoogle's AI Mode checkout, built on the Universal Commerce Protocol, moved from US-only availability to Australia, India, Canada and the United Kingdom. For merchants with international shopping feeds, that means a checkout surface inside a conversational search experience, not just a product listing.\n\nSeparately, Google is changing how comparison shopping services compete in Europe. Under the Digital Markets Act, CSS providers will no longer compete for individual ad positions in the shopping carousel; they will compete to show their own version of the entire carousel, with the winner's name and logo displayed above the block and its full product collection inside it. RetailDetail reports that retailers are concerned about the change, which concentrates visibility in a single winner per query rather than distributing slots.\n\n### Meta: the assistant as a buyer\n\nMeta launched its Muse assistant in Belgium and the rest of the European Union on 7 December. Carrefour, Fnac Darty and Vestiaire Collective were among the retailers joining immediately — an unusually fast retail onboarding for a consumer AI product.\n\nEarlier in the month, Muse began shopping at Walmart in the United States: browsing, building a cart and purchasing through the chat interface, with Walmart's Agent Gateway controlling which products Muse sees and in what order. That gateway detail is the important one for brands. On Walmart Marketplace, being discoverable to an agent is now a live variable, and the ordering of results inside an assistant is set by the marketplace, not by the advertiser's bid.\n\nThe underlying structure is a protocol layer. Meta and Sierra announced the Personal Agent Protocol in October, with Shopify, Stripe and Walmart as founding partners, defining how AI agents authenticate with businesses and complete purchases on a consumer's behalf. Google's Universal Commerce Protocol is the parallel effort on its side.\n\n### What changes for an operator\n\n- **Product data becomes the storefront.** Price, availability, variants, shipping terms and structured attributes have to be correct in the feed, because a model reads them rather than a shopper scanning a grid.\n- **Placement is decided by an algorithm you cannot see.** Meta has already removed ad-set placement exclusions and cut the maximum placement bid decrease from 90% to 50%, leaving value rules as the remaining lever.\n- **Attribution gets murkier.** A purchase that starts inside an assistant and finishes in a merchant's checkout will not always appear as a referral click.\n\n### What to watch\n\nWhether the two protocols converge or stay separate, and whether marketplaces publish ranking logic for agent traffic. Brands that can evidence accurate, machine-readable product data will be positioned better than those relying on creative alone.",
+      "sources": [
+        {
+          "title": "Marketing Changes in December 2026: Google and Microsoft Ads",
+          "publisher": "CME Media",
+          "url": "https://cmemedia.com/digital-marketing-changes-december-2026/",
+          "publicationDate": "2026-12-01",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Google's AI Mode checkout expanded from the United States to Australia, India, Canada and the United Kingdom on the Universal Commerce Protocol."
+        },
+        {
+          "title": "Online retailers are concerned about changes to Google Shopping",
+          "publisher": "RetailDetail EU",
+          "url": "https://www.retaildetail.eu/news/general/online-retailers-are-concerned-about-changes-to-google-shopping/",
+          "publicationDate": "2026-12-08",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The European shopping carousel change where comparison shopping services compete for the whole block, and Meta Muse's EU launch with Carrefour, Fnac Darty and Vestiaire Collective."
+        },
+        {
+          "title": "Every Meta Ads Change in 2026 (Updated Weekly)",
+          "publisher": "Common Thread Collective",
+          "url": "https://commonthreadco.com/blogs/coachs-corner/meta-ads-changes-2026",
+          "publicationDate": "2026-12-03",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Muse shopping at Walmart through Walmart's Agent Gateway, the Personal Agent Protocol with Shopify, Stripe and Walmart, and the removal of ad-set placement exclusions with the value-rule bid limits."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "Two Governments Just Tested the Return-to-Office Mandate",
+      "slug": "public-sector-return-to-office-vermont-british-columbia",
+      "excerpt": "Vermont state employees must be back three days a week from 10 January 2027; British Columbia phases in three days by April and five by 2028. Both faced union and legal resistance.",
+      "categorySlug": "future-of-work",
+      "primaryKeyword": "return-to-office mandate",
+      "secondaryKeywords": [
+        "public sector hybrid work",
+        "Vermont telework",
+        "British Columbia public service",
+        "hybrid work policy"
+      ],
+      "searchIntent": "Workers and managers want to know what these mandates require, how they survived legal challenge, and what early evidence says about attrition.",
+      "editorialAngle": "Public-sector mandates are the cleanest natural experiment available: the employer is the state, the reasoning is documented, and the union response is on the record.",
+      "topicCluster": "Hybrid and office policy",
+      "metaTitle": "Return-to-office mandates in Vermont and BC",
+      "metaDescription": "Vermont requires three office days a week from January 2027 and British Columbia phases to five days by 2028. What the mandates require and how they survived challenge.",
+      "ogTitle": "Two state governments put hybrid work on a deadline",
+      "ogDescription": "Vermont's mandate survived a labour board defeat and a Supreme Court appeal; British Columbia is phasing in five days a week by 2028. What the documents actually say.",
+      "eventDate": "2026-12-08",
+      "schemaType": "Article",
+      "contentMarkdown": "Two North American governments finalised return-to-office schedules in the first week of December, giving the clearest public record yet of how a hybrid-work reversal is argued, litigated and implemented.\n\n### Vermont: three days, and a court win\n\nVermont state employees will be required to work in person at least three days a week from 10 January 2027. Existing telework agreements become null and void on 9 January, according to guidance from Human Resources Commissioner Kristin McClure. Employees may still request up to two remote days, entirely at a supervisor's discretion, and supervisors are advised to review those arrangements every six months.\n\nThe policy has been contested for a year. Governor Phil Scott first ordered the return in 2025; the Vermont Labor Relations Board struck it down in April, finding the administration had not bargained in good faith over a policy covered by the collective bargaining agreement. The Vermont Supreme Court reversed that decision unanimously on 25 September, holding that the state's telework policy gives the governor broad authority to change its terms.\n\nMcClure's justification is explicit that productivity is not the argument: \"The decision to require some level of in person work is not based on individual performance or productivity,\" she wrote, describing the goal as more consistent in-person connection across departments. A staff survey found more than 3,000 of roughly 8,000 state employees working from home three or more days a week; about 500 live outside Vermont. The union's executive director, Steve Howard, expects resignations to accumulate over months as commuting, housing and childcare costs bite.\n\n### British Columbia: a phased climb to five days\n\nBritish Columbia published its own timeline on 1 December. Corporate executives return five days a week from 4 January 2027, band 5 and 6 staff from 16 February, and most remaining employees at least three days a week from 5 April, with full-time attendance targeted by early 2028, subject to office capacity and limited exceptions mostly for rural workers.\n\nThe memo, from new public service head Kim Henderson, cites collaboration and mentorship. Finance Minister Peter Milobar acknowledged possible attrition while saying the government wants to retain skills. The Green Party leader, Emily Lowan, argued the policy is a way to shrink the public service without layoffs. The province also expects Crown corporations, universities, colleges and health authorities — 67 entities, including B.C. Housing, B.C. Hydro and ICBC — to align, though it cannot impose identical terms on them.\n\n### What employees should know\n\nFor non-unionised staff, the legal question is whether the change is a fundamental breach of the employment contract. Employment lawyers note that standard telework agreements can typically be ended on 30 days' written notice, but that someone hired specifically to work remotely, or who relocated with approval, may have a constructive dismissal claim. Human-rights accommodation for disability and family responsibilities survives any mandate.\n\n### What to watch\n\nAttrition data through 2027, and whether the courts treat an office mandate as a term of employment or a managerial direction. Vermont's Supreme Court has effectively answered that question for one state; other jurisdictions have not.",
+      "sources": [
+        {
+          "title": "January date set for state employees' return to office",
+          "publisher": "Vermont Public",
+          "url": "https://www.vermontpublic.org/local-news/2026-12-02/january-date-set-state-employees-return-to-office",
+          "publicationDate": "2026-12-02",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The 10 January 2027 date, voiding of telework agreements, the April labour board ruling and September Supreme Court reversal, and McClure's statement that productivity is not the basis."
+        },
+        {
+          "title": "After yearlong dispute, Vermont state employees required to return to the office in January",
+          "publisher": "Rutland Herald / Reformer",
+          "url": "https://www.reformer.com/statenews/after-yearlong-dispute-vermont-state-employees-required-to-return-to-the-office-in-january/5693701",
+          "publicationDate": "2026-12-08",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Survey figures of 3,000-plus employees working remotely three or more days, roughly 500 living outside Vermont, and the union's expectation of attrition."
+        },
+        {
+          "title": "B.C. government releases timeline for public servants to return to office",
+          "publisher": "Saanich News",
+          "url": "https://saanichnews.com/2026/12/01/b-c-government-releases-timeline-for-public-servants-to-return-to-office/",
+          "publicationDate": "2026-12-01",
+          "accessDate": "2026-12-09",
+          "claimSupported": "British Columbia's phased schedule from January 2027 to early 2028, the executive and band 5-6 dates, and the political reaction."
+        },
+        {
+          "title": "BC Government Return-to-Office Mandate: Employee Rights",
+          "publisher": "Samfiru Tumarkin LLP",
+          "url": "https://stlawyers.ca/labour-employment-law-employees/bc-government-return-to-office/",
+          "publicationDate": "2026-12-08",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The 30-day notice standard for ending telework agreements, constructive dismissal considerations, and human-rights accommodation limits."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    },
+    {
+      "title": "The Entry-Level Job Data Does Not Agree With Itself",
+      "slug": "entry-level-jobs-ai-evidence-split",
+      "excerpt": "Gallup found 34% of US employers saying AI increased entry-level hiring and 23% saying it cut it. Burning Glass found postings for beginners thinning where AI use is heaviest.",
+      "categorySlug": "future-of-work",
+      "primaryKeyword": "AI entry-level jobs",
+      "secondaryKeywords": [
+        "Gallup employer survey",
+        "Burning Glass Institute",
+        "graduate hiring",
+        "automation versus augmentation"
+      ],
+      "searchIntent": "Students, parents and managers want to know whether AI is actually closing the entry-level door, and which evidence is trustworthy.",
+      "editorialAngle": "Three credible studies point in three directions; the disagreement is itself the finding, and it tracks whether AI augments a job or replaces its tasks.",
+      "topicCluster": "Early-career labour market",
+      "metaTitle": "Is AI closing the entry-level door? The data disagrees",
+      "metaDescription": "Gallup finds employers split on AI's effect on entry-level hiring, Burning Glass finds beginner postings thinning in high-AI industries, and Handshake shows AI skills in demand.",
+      "ogTitle": "AI and the entry-level job: three studies, three answers",
+      "ogDescription": "34% of employers say AI increased entry-level hiring, 23% say it cut it, and beginner postings are thinning where AI use is heaviest. What the evidence supports.",
+      "eventDate": "2026-12-03",
+      "schemaType": "Article",
+      "contentMarkdown": "Ask whether artificial intelligence is closing the door on entry-level jobs and the honest answer, as of December 2026, is that the best available studies disagree — and the disagreement is informative.\n\n### The employer survey says little has changed\n\nA Gallup and Lumina Foundation study published on 3 December, based on interviews with 2,500 US employers who make hiring decisions, found that 34% say AI has increased entry-level hiring at their organisation, 23% say it has decreased it, and 42% report no effect.\n\nThe same survey finds AI reshaping what employers look for without much changing how many people they hire. More than two-thirds say AI has changed the skills they seek in entry-level hires — 26% a lot, 42% some — and the effect is much stronger at larger firms: 83% of employers with 500 to 999 staff report a change, against 42% of those with fewer than ten. Asked to rank eight skills, employers put communication first at 83%, and the ability to use AI tools last at 30%. Nearly half (48%) say it is difficult to find entry-level workers who excel at communication.\n\n### The postings data is more pessimistic\n\nThe Burning Glass Institute's report *Fewer Rungs, New Bridges*, published for the RAISE US initiative in late November, looks at postings rather than opinions. In industries where AI use is most widespread, the share of postings open to candidates with three years' experience or less ran 3% to 8% below its 2021–2026 average in the year through June 2026. In information, that meant 26.1% of postings instead of 27.3%.\n\nThe split it draws is between automation and augmentation. Jobs where AI mostly helps a worker grew by 1.4 million between May 2023 and May 2025; jobs where AI can do much of the work fell by 820,000. Office and administrative support lost 780,000 jobs between 2023 and 2025, while management, business and financial roles added more than a million. Computer programmers fell 12.5% a year; data scientists grew 16.7% a year.\n\nThe report is blunt that exposure alone predicts little: customer service representatives and software developers are almost equally exposed, yet employment fell in one and rose in the other.\n\n### The demand side is moving toward AI skills\n\nHandshake's 2026 graduate report found 4.2% of full-time early-career postings mentioning AI skills, nearly double the year before, and 10.3% of internships. Among 1,200 graduating seniors surveyed, 36% use AI daily and 49% weekly, while only 28% said their school meaningfully integrated AI into its programmes.\n\n### Why the numbers diverge\n\nEmployers describing their own intentions have an incentive to sound unchanged; postings record what was actually advertised. Both can be true: total entry-level hiring can hold steady while the composition shifts toward roles that supervise or verify AI output and away from roles that produce first drafts.\n\n### What to watch\n\nThe December 2026 and early 2027 posting data, and whether large employers follow IBM, which said it would triple US entry-level hiring in 2026 after an AI system in its HR function failed to resolve about 6% of requests. That reversal is a better guide to what AI cannot do than any survey of intent.",
+      "sources": [
+        {
+          "title": "Gallup: More employers say AI is boosting entry-level hiring",
+          "publisher": "Quartz",
+          "url": "https://qz.com/gallup-employers-ai-entry-level-hiring-lumina-120326",
+          "publicationDate": "2026-12-03",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The 34%/23%/42% split on AI's effect on entry-level hiring, the skills employers rank, the 2,500-employer sample and field dates, and IBM's hiring reversal."
+        },
+        {
+          "title": "AI taking jobs: what the new Burning Glass report found, and what to do",
+          "publisher": "Kandiq",
+          "url": "https://www.kandiq.ai/en-us/news/ai-taking-jobs",
+          "publicationDate": "2026-11-25",
+          "accessDate": "2026-12-09",
+          "claimSupported": "The Fewer Rungs, New Bridges findings: entry-level posting share 3-8% below average in high-AI industries, the automation/augmentation split, and the occupational growth and decline figures."
+        },
+        {
+          "title": "Entry-level jobs calling for AI skills nearly doubled from a year ago, says report",
+          "publisher": "CNBC",
+          "url": "https://www.cnbc.com/2026/04/29/entry-level-jobs-calling-for-ai-skills-nearly-doubled-from-a-year-ago-report.html",
+          "publicationDate": "2026-04-29",
+          "accessDate": "2026-12-09",
+          "claimSupported": "Handshake's figures on AI skills in early-career postings and internships, and student AI use and views on their own training."
+        }
+      ],
+      "media": [],
+      "internalLinkSlugs": [],
+      "byline": "Orindle Editorial Team"
+    }
+  ]
+}
