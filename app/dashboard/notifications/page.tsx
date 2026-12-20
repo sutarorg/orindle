@@ -1,0 +1,2 @@
+import { DashboardPage, DashboardUnavailable } from '@/components/dashboard-shell';
+export default function Page(){return <DashboardPage title="Notifications" description="Updates about account activity, listings, and billing where supported."><DashboardUnavailable iconName="notifications" title="Notification history is unavailable" description="Notification delivery and account preferences are not connected. No alerts, unread count, or delivery status can be confirmed."/></DashboardPage>}

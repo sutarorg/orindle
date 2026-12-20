@@ -1,0 +1,3 @@
+import Link from 'next/link';
+import { DashboardPage, DashboardUnavailable } from '@/components/dashboard-shell';
+export default async function Page({ params }: { params: Promise<{ id: string }> }) { await params; return <DashboardPage title="Edit listing" description="Only the listing owner can edit a listing." action={<Link className="button button-outline" href="/dashboard/listings">Back to listings</Link>}><DashboardUnavailable title="Listing details could not be loaded" description="This preview has no authenticated listing lookup. We cannot confirm that a listing exists or that you own it. No edit action is available." actionHref="/dashboard/listings" actionLabel="Return to My listings"/></DashboardPage>; }

@@ -1,0 +1,2 @@
+import { DashboardPage, DashboardUnavailable } from '@/components/dashboard-shell';
+export default function Page(){return <DashboardPage title="Billing history" description="Receipts and payment records, when securely connected."><DashboardUnavailable iconName="billing" title="Payment history is unavailable" description="No payment provider or billing history service is connected. This page does not indicate that no payments occurred, and no payment method or receipt is shown."/></DashboardPage>}
