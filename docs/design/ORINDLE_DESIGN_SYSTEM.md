@@ -1,0 +1,60 @@
+# ORINDLE Design System
+
+Operational implementation of the supplied **Orindal-Inspired Universal UI Design Skill**. The full source is preserved verbatim at [`ORINDAL_DESIGN_SKILL_SOURCE.md`](./ORINDAL_DESIGN_SKILL_SOURCE.md); that skill governs this system. Brand: **ORINDLE**. Brand line: **Buy. Sell. Simplified.** This document operationalizes the source without changing its visual DNA.
+
+## Foundations
+
+### Color tokens
+| Token | Value | Use |
+|---|---|---|
+| Forest 950 | `#032D23` | Hero and deepest dark panels |
+| Forest 900 | `#063B2D` | Header and primary dark surfaces |
+| Forest 850 | `#084735` | Secondary dark panels and interactive treatments |
+| Forest 800 | `#0B523C` | Supporting accents |
+| Lime 500 | `#8AED4F` | Selective primary action and highlight |
+| Lime 600 | `#75DA3E` | Hover/pressed action |
+| Lime 100 | `#E8F9E6` | Soft selected/action surface |
+| White | `#FFFFFF` | Content surface |
+| Neutral 50 | `#F8FAF8` | Main page background |
+| Neutral 100 | `#F0F3F1` | Quiet sections/disabled surface |
+| Neutral 200 | `#E3E9E5` | Borders/dividers |
+| Text 900 | `#111B16` | Primary text |
+| Text 700 | `#3C4942` | Body text |
+| Text 600 | `#5E6B63` | Secondary text |
+| Text 500 | `#78847D` | Muted metadata |
+| Success | `#23834B` | Positive status with text/icon |
+| Warning | `#B7791F` | Caution status with text/icon |
+| Danger | `#C2413B` | Error/destructive status with text/icon |
+| Info | `#3177A8` | Informational status with text/icon |
+
+Lime must never be small body text on white. On lime use dark forest/text foregrounds. Pair status color with text or an icon. Where exact supplied values do not attain WCAG contrast in a specific pairing, retain the forest/lime identity and use a documented darker semantic foreground or alternate neutral treatment.
+
+### Typography
+Primary family: Plus Jakarta Sans (self-hosted variable font), then Inter and a neutral sans-serif fallback. Match the uploaded Orindal homepage reference’s rounded geometric sans; use one family. Use one family. Labels/metadata 12–14px; body 15–17px; H1 40–62px responsive; H2 26–40px; H3 18–22px; long-form 16–18px with generous leading. Headings should be concise and scan-friendly.
+
+### Spacing, layout, shape
+4px spacing base; prefer consistent increments. Content max width approximately 1240px. Desktop gutters approximately 32px; mobile 18px. Section rhythm starts around 64px desktop / 40px mobile, tuned to density. Radii 8/12/16/20/24/28–32px and pill. Fine neutral borders; restrained shadows. Transition 160–220ms; honor reduced motion.
+
+## Component rules
+- **Public header:** forest surface on interior routes and a translucent inset pill over the homepage hero; original ORINDLE symbol/wordmark; concise category navigation; location/search entry where appropriate; account entry and one sell action. No Help link in the header. At small widths, use an accessible compact navigation.
+- **Buttons:** one dominant lime action per region, dark foreground; secondary neutral/outlined/text styles; minimum practical target 44×44px; visible hover/focus/disabled.
+- **Forms/search:** visible associated labels, comfortable hit areas, helper/error text adjacent to fields, preserve entered values, explicit loading/result states. Never use placeholder as sole label.
+- **Cards:** only meaningful entities; stable hierarchy; white/soft neutral, fine border, rounded corners, restrained elevation. Use the forest/lime process band for multi-step flows; avoid generic grids of feature cards where sequencing matters.
+- **Interior page introductions:** reuse the forest hero gradient, rounded geometric typography, restrained ring/light accents and high-contrast breadcrumbs; keep titles/content legible and ensure decorative imagery is clearly not live inventory.
+- **Listing cards:** actual listing photo, truthful title/details, price and location/date when supplied; save control accessible. Never use mock inventory.
+- **Menus/drawers/dialogs:** viewport-aware, keyboard accessible, clear dismissal, managed focus for modal surfaces.
+- **Feedback:** loading skeletons match geometry; calm factual empty/error states and safe recovery; no false success.
+- **Icons:** Lucide or supplied assets, consistent stroke; decorative icons hidden from AT; icon-only controls named.
+
+## Page archetypes
+- Marketing: airy, one primary job and CTA; only real proof/inventory.
+- Discovery/results: search context, a desktop left-side filter rail, sorting beside the results heading, URL-preserved filters, and a recoverable no-results state. At tablet/mobile widths, stack the filter card above results with full-width controls.
+- Detail: evaluation information first, direct contact and safety context, factual seller/listing data.
+- Editorial: readable measure, semantic outline, genuine author/date/citations only.
+- Help/legal: predictable navigation, legible long-form, truthful support/privacy details.
+
+## Accessibility and responsive governance
+Target WCAG 2.2 AA. Use landmarks, heading sequence, visible focus, keyboard operation, associated labels/errors, accessible names, contrast, non-color status, 44px preferred touch targets (never below applicable WCAG target-size minimum without exception), reduced motion and screen-reader announcements. Design at 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800. Avoid horizontal overflow, overlap, clipped copy, and desktop shrink-only adaptations.
+
+## Content and trust constraints
+Do not invent users, listing counts, reviews, seller verification, local coverage, success states, guarantees or popularity. Premium is exactly ₹499/month and Free is ₹0 with the contract benefits. Buyers browse/contact for free; ORINDLE charges no commission on completed buyer/seller sales. It is website-only: no app badges. Direct transaction; do not imply escrow/payment protection. Use real inventory/content only; absent integration must be represented with truthful empty/loading/error states. Hero artwork must retain an actual transparent alpha channel; category photography is illustrative taxonomy art, never inventory.
