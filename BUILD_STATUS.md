@@ -1,3 +1,40 @@
+# ORINDLE Build Status — Stage 4: Admin Frontend Preview
+
+Date: 2026-12-20 (UTC)
+
+## Stage 4 implementation and scope
+
+Stage 4 is an **unconnected frontend preview**, not a secure admin console or launch-ready operations system. It preserves public/auth/seller dashboard routes.
+
+- [x] Implemented all 20 requested admin routes and a shared responsive ORINDLE staff shell, separate from `/dashboard`; public chrome is suppressed on `/admin`.
+- [x] Added 21 separate 18-part page specs: shared shell plus all 20 requested routes. Research citations and applied decisions are recorded per spec and in the research index.
+- [x] Added proposed typed capability, list query, resource/action state and record contracts in `lib/admin-contracts.ts`, plus route presentation metadata in `lib/admin-pages.ts`. Neither defines a connected API or authorization implementation.
+- [x] Each page presents explicit staff/data unavailability; unavailable is distinguished from authorized empty. No fake user, listing, counts, payment, support message, audit event, successful action or healthy probe is shown.
+- [x] All admin mutations are absent or disabled with an adjacent reason. Payment, moderation, user and configuration changes cannot be submitted.
+- [x] Added noindex/nofollow/noarchive/nosnippet metadata; sitemap remains public-only. `noindex` is not authorization. Shell explicitly says client navigation visibility is not authorization.
+- [x] Preserved ORINDLE forest/lime/neutral system with compact operations density and mobile disclosure navigation.
+- [x] Updated design research index, design system, page manifest, component catalog, MEMORY, DECISIONS, ROUTE_INVENTORY and README.
+- [x] Added `docs/design/PROMPT_6_ADMIN_HANDOFF.md` covering proposed contracts, capabilities, server authorization, privacy/RLS options, audit, moderation/payment/support/content/SEO/health dependencies, tests and launch gates.
+- [ ] No real staff identity/session, admin API, roles, audit store, CMS, payment provider or health probes exist. Prompt 6 must build/verify these before any operational data or mutation is connected.
+
+## Validation status
+
+- [x] `npm ci` completed; 0 vulnerabilities reported.
+- [x] `npm run typecheck` passed.
+- [x] `npm run lint` passed with no warnings after cleanup.
+- [x] `npm run build` passed; Next.js generated all 20 admin routes (including both dynamic detail routes).
+- [x] Production HTTP smoke checks returned 200 for all 20 admin route patterns, verified `noindex`, access-unavailable notice, no public navigation/footer, and no admin URLs in `/sitemap.xml`.
+- [x] All 21 admin page specifications contain the required 18 numbered sections; `git diff --check` passed.
+- [ ] Browser visual/responsive review at 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800.
+- [ ] Automated accessibility, screen-reader/keyboard, zoom/reflow and end-to-end review.
+- Overall product launch readiness: **not claimed**.
+
+## Prompt 6 blockers
+
+Use `docs/design/PROMPT_6_ADMIN_HANDOFF.md`. Blockers include staff identity/provisioning, server authorization/capability matrix, minimal server-only data access, database grants/RLS if selected, moderation policy/notice/appeal, verified billing/provider/webhooks, support/contact persistence/delivery, CMS and SEO source, append-only audit/retention, real health probes, security/authorization tests and browser/accessibility validation. Frontend visibility, disabled buttons and noindex are not security controls.
+
+---
+
 # ORINDLE Build Status — Stage 3: Dashboard Frontend Preview
 
 Date: 2026-12-20 (UTC)

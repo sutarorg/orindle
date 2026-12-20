@@ -45,3 +45,30 @@
 | `/dashboard/support` | Help links work; case history unavailable | `DASHBOARD_SUPPORT_DESIGN.md` | Help/safety links | No support case service or SLA |
 
 Shared shell: `DASHBOARD_SHELL_DESIGN.md`. Deactivation state: `DASHBOARD_DEACTIVATION_STATE_DESIGN.md` (within settings, no route). Dashboard metadata is noindex/nofollow/noarchive and routes are excluded from sitemap; this does not authorize or protect access. The routes remain previewable without a session; Prompt 6 must add server-side auth, authorization and RLS before private data is connected. Handoff: `docs/design/PROMPT_6_DASHBOARD_HANDOFF.md`.
+
+## Stage 4 — staff admin frontend preview (not authorization)
+
+| Route | Status | Page/document | Shared pieces | Data contract / dependency |
+|---|---|---|---|---|
+| `/admin` | Implemented unavailable preview | `ADMIN_OVERVIEW_DESIGN.md` | AdminShell, no-data boundary, route shortcuts | No overview API/session; no counts |
+| `/admin/listings` | Implemented unavailable preview | `ADMIN_LISTINGS_DESIGN.md` | AdminShell, search placeholder | No staff authorization or listing query |
+| `/admin/listings/[id]` | Implemented unavailable preview | `ADMIN_LISTING_DETAIL_DESIGN.md` | AdminShell, record state | No ID lookup, role, or moderation API |
+| `/admin/listings/pending` | Implemented unavailable preview | `ADMIN_PENDING_LISTINGS_DESIGN.md` | AdminShell, moderation boundary | No queue/SLA/policy source |
+| `/admin/listings/reported` | Implemented unavailable preview | `ADMIN_REPORTED_LISTINGS_DESIGN.md` | AdminShell, allegation boundary | No report/listing source |
+| `/admin/listings/removed` | Implemented unavailable preview | `ADMIN_REMOVED_LISTINGS_DESIGN.md` | AdminShell, decision/appeal boundary | No decision history or restore API |
+| `/admin/users` | Implemented unavailable preview | `ADMIN_USERS_DESIGN.md` | AdminShell, privacy boundary | No user directory/auth scope |
+| `/admin/users/[id]` | Implemented unavailable preview | `ADMIN_USER_DETAIL_DESIGN.md` | AdminShell, minimum-data boundary | No user record lookup |
+| `/admin/categories` | Implemented unavailable preview | `ADMIN_CATEGORIES_DESIGN.md` | AdminShell, category section | No persistent admin taxonomy mutation |
+| `/admin/subscriptions` | Implemented unavailable preview | `ADMIN_SUBSCRIPTIONS_DESIGN.md` | AdminShell, exact product terms | No provider-confirmed subscription ledger |
+| `/admin/payments` | Implemented unavailable preview | `ADMIN_PAYMENTS_DESIGN.md` | AdminShell, financial privacy | No payment provider/ledger/refund capability |
+| `/admin/featured` | Implemented unavailable preview | `ADMIN_FEATURED_DESIGN.md` | AdminShell, entitlement boundary | No verified Premium or placement state |
+| `/admin/reports` | Implemented unavailable preview | `ADMIN_REPORTS_DESIGN.md` | AdminShell, reports/appeals | No reports service/policy |
+| `/admin/support` | Implemented unavailable preview | `ADMIN_SUPPORT_DESIGN.md` | AdminShell, support queue | No case/messaging integration |
+| `/admin/contact-messages` | Implemented unavailable preview | `ADMIN_CONTACT_MESSAGES_DESIGN.md` | AdminShell, separate persistence/delivery states | No durable contact records or email outcome query |
+| `/admin/content` | Implemented unavailable preview | `ADMIN_CONTENT_DESIGN.md` | AdminShell, CMS boundary | No CMS or publish service |
+| `/admin/seo-pages` | Implemented unavailable preview | `ADMIN_SEO_PAGES_DESIGN.md` | AdminShell, SEO/inventory quality boundary | No live inventory/freshness source |
+| `/admin/settings` | Implemented unavailable preview | `ADMIN_SETTINGS_DESIGN.md` | AdminShell, secrets never shown | No settings service |
+| `/admin/audit-logs` | Implemented unavailable preview | `ADMIN_AUDIT_LOGS_DESIGN.md` | AdminShell, read-only audit proposal | No audit store |
+| `/admin/system-health` | Implemented unavailable preview | `ADMIN_SYSTEM_HEALTH_DESIGN.md` | AdminShell, unknown/no probes | No health integrations |
+
+Shell spec: `docs/design/pages/ADMIN_SHELL_DESIGN.md`. Typed proposals: `lib/admin-contracts.ts`, `lib/admin-pages.ts`. Prompt 6 handoff: `docs/design/PROMPT_6_ADMIN_HANDOFF.md`. Every admin route is noindex and absent from public sitemap, but frontend navigation and metadata are not authorization. No route has a connected staff identity, API, real query or working operational mutation.

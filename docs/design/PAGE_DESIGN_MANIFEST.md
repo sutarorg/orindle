@@ -67,3 +67,33 @@ There are **13 requested dashboard route surfaces**, plus one shared shell speci
 - [`PAGE_DESIGN_TEMPLATE.md`](PAGE_DESIGN_TEMPLATE.md) is the required 18-section format.
 
 - `pages/NOT_FOUND_DESIGN.md` — shared unknown-route recovery view (`app/not-found.tsx`), an additional system page outside the 17 user-facing route families.
+
+## Stage 4 — Admin operations frontend only
+
+The requested scope comprises **20 route pages plus a shared shell = 21 separate 18-part specifications**. No staff identity/session, admin API, role system or operational data source exists. Pages show unavailable rather than fake data; this is not a secure/launch-ready admin console. All admin routes use noindex metadata and remain excluded from the public sitemap; this is not authorization.
+
+| File | Route | Page | Current state |
+|---|---|---|---|
+| [ADMIN_SHELL_DESIGN.md](pages/ADMIN_SHELL_DESIGN.md) | Shared `/admin/*` | Staff operations shell | Implemented; no auth boundary |
+| [ADMIN_OVERVIEW_DESIGN.md](pages/ADMIN_OVERVIEW_DESIGN.md) | `/admin` | Operations overview | Implemented; no metrics/data |
+| [ADMIN_LISTINGS_DESIGN.md](pages/ADMIN_LISTINGS_DESIGN.md) | `/admin/listings` | All listings | Implemented; unavailable |
+| [ADMIN_LISTING_DETAIL_DESIGN.md](pages/ADMIN_LISTING_DETAIL_DESIGN.md) | `/admin/listings/[id]` | Listing detail | Implemented; unavailable |
+| [ADMIN_PENDING_LISTINGS_DESIGN.md](pages/ADMIN_PENDING_LISTINGS_DESIGN.md) | `/admin/listings/pending` | Pending moderation | Implemented; unavailable |
+| [ADMIN_REPORTED_LISTINGS_DESIGN.md](pages/ADMIN_REPORTED_LISTINGS_DESIGN.md) | `/admin/listings/reported` | Reported listings | Implemented; unavailable |
+| [ADMIN_REMOVED_LISTINGS_DESIGN.md](pages/ADMIN_REMOVED_LISTINGS_DESIGN.md) | `/admin/listings/removed` | Removed/rejected listings | Implemented; unavailable |
+| [ADMIN_USERS_DESIGN.md](pages/ADMIN_USERS_DESIGN.md) | `/admin/users` | Users | Implemented; unavailable |
+| [ADMIN_USER_DETAIL_DESIGN.md](pages/ADMIN_USER_DETAIL_DESIGN.md) | `/admin/users/[id]` | User detail | Implemented; unavailable |
+| [ADMIN_CATEGORIES_DESIGN.md](pages/ADMIN_CATEGORIES_DESIGN.md) | `/admin/categories` | Categories | Implemented; unavailable |
+| [ADMIN_SUBSCRIPTIONS_DESIGN.md](pages/ADMIN_SUBSCRIPTIONS_DESIGN.md) | `/admin/subscriptions` | Subscriptions | Implemented; verified billing absent |
+| [ADMIN_PAYMENTS_DESIGN.md](pages/ADMIN_PAYMENTS_DESIGN.md) | `/admin/payments` | Payments | Implemented; no ledger/provider |
+| [ADMIN_FEATURED_DESIGN.md](pages/ADMIN_FEATURED_DESIGN.md) | `/admin/featured` | Featured listings | Implemented; entitlement service absent |
+| [ADMIN_REPORTS_DESIGN.md](pages/ADMIN_REPORTS_DESIGN.md) | `/admin/reports` | Reports/complaints | Implemented; unavailable |
+| [ADMIN_SUPPORT_DESIGN.md](pages/ADMIN_SUPPORT_DESIGN.md) | `/admin/support` | Support inbox | Implemented; no cases/provider |
+| [ADMIN_CONTACT_MESSAGES_DESIGN.md](pages/ADMIN_CONTACT_MESSAGES_DESIGN.md) | `/admin/contact-messages` | Contact messages | Implemented; no persistence/delivery source |
+| [ADMIN_CONTENT_DESIGN.md](pages/ADMIN_CONTENT_DESIGN.md) | `/admin/content` | Content management | Implemented; no CMS |
+| [ADMIN_SEO_PAGES_DESIGN.md](pages/ADMIN_SEO_PAGES_DESIGN.md) | `/admin/seo-pages` | SEO pages | Implemented; no live inventory |
+| [ADMIN_SETTINGS_DESIGN.md](pages/ADMIN_SETTINGS_DESIGN.md) | `/admin/settings` | Settings | Implemented; no config service |
+| [ADMIN_AUDIT_LOGS_DESIGN.md](pages/ADMIN_AUDIT_LOGS_DESIGN.md) | `/admin/audit-logs` | Audit logs | Implemented; no audit store |
+| [ADMIN_SYSTEM_HEALTH_DESIGN.md](pages/ADMIN_SYSTEM_HEALTH_DESIGN.md) | `/admin/system-health` | System health | Implemented; no probes, health unknown |
+
+Implementation boundary and typed proposal: `lib/admin-contracts.ts`, `lib/admin-pages.ts`. Prompt 6 security/API/data/audit integration handoff: [`PROMPT_6_ADMIN_HANDOFF.md`](PROMPT_6_ADMIN_HANDOFF.md). Client nav visibility and noindex metadata are not authorization.

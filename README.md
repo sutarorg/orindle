@@ -18,3 +18,5 @@ npm run dev
 - Product decisions: `DECISIONS.md`
 
 Do not add fake listings or secrets. Environment keys belong in the secure environment manager; `.env.example` is documentation only.
+
+Admin frontend preview: the `/admin` routes are an unconnected staff-operations UI only. They are not authenticated or authorized and must not receive private data until Prompt 6 adds server-side identity, role checks, data access and audit. See `docs/design/PROMPT_6_ADMIN_HANDOFF.md`.
