@@ -26,6 +26,13 @@ The current public components use centralized design tokens in `app/globals.css`
 | AuthForm | Email/password capture and local validation only | Login/register/forgot/reset; invalid, mismatch, reveal, unavailable | Associated labels, autocomplete, paste, native validity, retained values, polite status; no network submission |
 | AuthLinks / AuthSimpleState | Safe cross-route exits and explanatory callback/error/verification state | Static state; safe reason enum | Semantic links, no echoed token/error values, no extra session route |
 
+| DashboardShell | Private-intent workspace shell with forest navigation, account topbar, preview marker and public-marketplace exit | Wide persistent sidebar; ≤820px keyboard-operated drawer; active route state | `aria-current=page`, named landmarks, expanded state, visible focus; preview label explicitly disclaims auth/session |
+| DashboardPage | Consistent operational title, description and optional action | Overview, list, form and state pages | One page H1, responsive title/action stack |
+| DashboardUnavailable | Honest missing integration/data state, with useful next route when appropriate | Service unavailable (not empty); safe lookup unavailable; no-record state only when confirmed by a future API | Clear text/icon, never numeric zero; descriptive linked recovery |
+| Dashboard listing composer | Labeled frontend-only listing field preview | New form; edit unavailable | Values are transient in-page; save and upload disabled, no POST or file transfer |
+| Dashboard plan summary | Contract-backed plan terms and billing disclosure | Free ₹0, Premium ₹499/month | Exact caps/benefits; checkout/activation/cancel unavailable; policy dependency visible |
+| Deactivation notice | Sensitive account lifecycle state in settings | Disabled preview; future separately confirmed request flow | No route or mutation; future action needs identity, consequences, confirmation, safe status and recovery policy |
+
 ## Cross-component standards
 - Motion uses the system transition scale and respects `prefers-reduced-motion`.
 - Color is not the sole state cue. Use text and semantics.

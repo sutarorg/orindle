@@ -37,6 +37,28 @@ Seven frontend routes and one session-state specification. Authentication is pre
 | [AUTH_ERROR_DESIGN.md](pages/AUTH_ERROR_DESIGN.md) | `/auth/error` | Auth/error/permission recovery | Safe static reason allowlist; not an authorization control |
 | [SESSION_STATE_DESIGN.md](pages/SESSION_STATE_DESIGN.md) | No new route; `/auth/error?reason=...` | Sign-out/expired/revoked session states | Documented only; no session or sign-out implementation |
 
+## Stage 3 — Authenticated dashboard frontend only
+
+There are **13 requested dashboard route surfaces**, plus one shared shell specification and one deactivation-state specification that is explicitly not a route: 15 separate 18-part documents. This reconciles the checklist count: shell + deactivation + all 13 routes = 15; no requested surface is omitted.
+
+| File | Route/state | Page | Current state |
+|---|---|---|---|
+| [DASHBOARD_OVERVIEW_DESIGN.md](pages/DASHBOARD_OVERVIEW_DESIGN.md) | `/dashboard` | Overview | Implemented; all metrics truthfully unavailable |
+| [DASHBOARD_LISTINGS_DESIGN.md](pages/DASHBOARD_LISTINGS_DESIGN.md) | `/dashboard/listings` | My listings | Implemented; no records or owner actions fabricated |
+| [DASHBOARD_LISTING_NEW_DESIGN.md](pages/DASHBOARD_LISTING_NEW_DESIGN.md) | `/dashboard/listings/new` | Create listing | Local-only form preview; save/upload disabled |
+| [DASHBOARD_LISTING_EDIT_DESIGN.md](pages/DASHBOARD_LISTING_EDIT_DESIGN.md) | `/dashboard/listings/[id]/edit` | Edit listing | Implemented; lookup/ownership unavailable |
+| [DASHBOARD_FAVOURITES_DESIGN.md](pages/DASHBOARD_FAVOURITES_DESIGN.md) | `/dashboard/favourites` | Favourites | Implemented; no saved records asserted |
+| [DASHBOARD_ENQUIRIES_DESIGN.md](pages/DASHBOARD_ENQUIRIES_DESIGN.md) | `/dashboard/enquiries` | Enquiries | Implemented; no message history/actions |
+| [DASHBOARD_ANALYTICS_DESIGN.md](pages/DASHBOARD_ANALYTICS_DESIGN.md) | `/dashboard/analytics` | Analytics | Implemented; no fabricated zero metrics |
+| [DASHBOARD_SUBSCRIPTION_DESIGN.md](pages/DASHBOARD_SUBSCRIPTION_DESIGN.md) | `/dashboard/subscription` | Subscription | Exact plan terms; state/checkout unavailable |
+| [DASHBOARD_BILLING_DESIGN.md](pages/DASHBOARD_BILLING_DESIGN.md) | `/dashboard/billing` | Billing history | Implemented; no transaction rows asserted |
+| [DASHBOARD_PROFILE_DESIGN.md](pages/DASHBOARD_PROFILE_DESIGN.md) | `/dashboard/profile` | Profile | Implemented; no identity/verification asserted |
+| [DASHBOARD_SETTINGS_DESIGN.md](pages/DASHBOARD_SETTINGS_DESIGN.md) | `/dashboard/settings` | Settings | Implemented; preference/deactivation unavailable |
+| [DASHBOARD_NOTIFICATIONS_DESIGN.md](pages/DASHBOARD_NOTIFICATIONS_DESIGN.md) | `/dashboard/notifications` | Notifications | Implemented; no unread count/history asserted |
+| [DASHBOARD_SUPPORT_DESIGN.md](pages/DASHBOARD_SUPPORT_DESIGN.md) | `/dashboard/support` | Support | Help links work; ticket state unavailable |
+| [DASHBOARD_SHELL_DESIGN.md](pages/DASHBOARD_SHELL_DESIGN.md) | Shared across `/dashboard/*` | Account shell | Implemented preview shell; not an auth boundary |
+| [DASHBOARD_DEACTIVATION_STATE_DESIGN.md](pages/DASHBOARD_DEACTIVATION_STATE_DESIGN.md) | State within `/dashboard/settings`, no new route | Deactivation | Documented; disabled, no account mutation |
+
 ## Included design governance
 - [`ORINDLE_DESIGN_SYSTEM.md`](ORINDLE_DESIGN_SYSTEM.md) operationalizes the supplied skill.
 - [`ORINDAL_DESIGN_SKILL_SOURCE.md`](ORINDAL_DESIGN_SKILL_SOURCE.md) preserves the original attached source.

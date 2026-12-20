@@ -6,6 +6,6 @@ import { Footer, Header } from '@/components/site';
 export function SiteChrome() {
   const pathname = usePathname() || '/';
   const isAuthUtility = /^\/(login|register|forgot-password|reset-password|verify-email)$/.test(pathname) || pathname.startsWith('/auth/');
-  if (isAuthUtility) return null;
+  if (isAuthUtility || pathname.startsWith('/dashboard')) return null;
   return <><Header /><Footer /></>;
 }

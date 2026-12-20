@@ -1,0 +1,2 @@
+import { DashboardPage, DashboardUnavailable } from '@/components/dashboard-shell';
+export default function Page(){return <DashboardPage title="Enquiries" description="Conversations and responses about your listings."><DashboardUnavailable iconName="messages" title="Enquiries are not connected" description="No conversation service is available in this preview. We do not have enquiry records, message history, or send/reply actions."/></DashboardPage>}

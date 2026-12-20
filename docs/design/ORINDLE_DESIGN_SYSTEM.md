@@ -62,6 +62,13 @@ Primary family: Plus Jakarta Sans (self-hosted variable font), then Inter and a 
 - Account utility and callback pages are `noindex,nofollow` via page metadata; omit them from sitemap. Indexing policy is not access control.
 - Supabase SSR, cookie/session lifecycle, provider redirects, email delivery and server authorization are deferred to Prompt 6; no provider SDK or alternate auth path in this stage.
 
+## Authenticated dashboard workspace (Stage 3)
+- Preserve the public forest/lime/neutral system in a denser operational workspace; do not create a parallel dashboard brand. Use 252px forest sidebar on wide screens, 72px white account topbar, and a 1240px content measure. At 820px and below, sidebar becomes a keyboard-operable disclosure drawer; at 600px and below, panels/forms stack and actions become full-width where useful.
+- Shared shell contains account navigation, current-page context, a conspicuous “Preview only” marker and an exit back to the marketplace. Dashboard routes suppress public marketing header/footer while retaining root skip-link and main landmark. The preview marker is not an authentication claim.
+- Dashboard tables/cards must show only server-backed records. Unavailable service is explicitly distinct from an authorized empty result; never show invented metric zeros, names, listings, conversations, payment rows, unread counts, or “verified” states. Shell visualizations are not product metrics.
+- Listing status labels are Draft, Pending review, Active, Paused, Rejected, Expired and Removed. Free/Premium caps remain informational (10/30 active) until server enforcement; five photos per listing, Free ₹0, Premium ₹499/month remain exact.
+- Listing composition has visible fields and safety context but save, publish, upload, billing, cancel, account deletion/deactivation, send/reply, and owner actions remain unavailable until secure integration. State the missing capability adjacent to the action; disabled is not success.
+
 ## Accessibility and responsive governance
 Target WCAG 2.2 AA. Use landmarks, heading sequence, visible focus, keyboard operation, associated labels/errors, accessible names, contrast, non-color status, 44px preferred touch targets (never below applicable WCAG target-size minimum without exception), reduced motion and screen-reader announcements. Design at 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800. Avoid horizontal overflow, overlap, clipped copy, and desktop shrink-only adaptations.
 
