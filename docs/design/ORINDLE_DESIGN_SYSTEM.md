@@ -53,6 +53,15 @@ Primary family: Plus Jakarta Sans (self-hosted variable font), then Inter and a 
 - Editorial: readable measure, semantic outline, genuine author/date/citations only.
 - Help/legal: predictable navigation, legible long-form, truthful support/privacy details.
 
+## Authentication and session utility archetype (Stage 2)
+- Authentication screens use a focused single-column card, compact ORINDLE brand/back link, and no full public marketing header/footer. Keep the existing forest/lime/neutral palette and Plus Jakarta Sans; avoid generic identity-provider chrome.
+- Use clear visible field labels, email/current-password/new-password autocomplete semantics, password-manager and paste support, accessible show/hide controls, native validation and explicit associated errors. Never add arbitrary password complexity, CAPTCHA, or puzzle requirements without a confirmed provider/product policy.
+- In frontend-only Stage 2, disclose before interaction that auth is unconnected. Submitting may run local validation only and must state that no request/data change occurred; never fabricate sign-in, account creation, email send, verification, reset, sign-out, permission or session success.
+- Keep login, registration and recovery exits obvious. Preserve entered values after recoverable local errors. `next` is a same-origin relative path only; reject absolute/protocol-relative/backslash/malformed destinations. Server integration must revalidate it.
+- Callback/error/session surfaces never echo tokens, codes, provider error strings, stack traces, account existence, roles, or permissions. Do not add separate route solely for sign-out/expired/revoked; reuse `/auth/error` safe reason states.
+- Account utility and callback pages are `noindex,nofollow` via page metadata; omit them from sitemap. Indexing policy is not access control.
+- Supabase SSR, cookie/session lifecycle, provider redirects, email delivery and server authorization are deferred to Prompt 6; no provider SDK or alternate auth path in this stage.
+
 ## Accessibility and responsive governance
 Target WCAG 2.2 AA. Use landmarks, heading sequence, visible focus, keyboard operation, associated labels/errors, accessible names, contrast, non-color status, 44px preferred touch targets (never below applicable WCAG target-size minimum without exception), reduced motion and screen-reader announcements. Design at 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800. Avoid horizontal overflow, overlap, clipped copy, and desktop shrink-only adaptations.
 

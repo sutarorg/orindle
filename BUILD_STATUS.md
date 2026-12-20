@@ -2,6 +2,22 @@
 
 Date: 2026-12-20 (UTC)
 
+## Stage 2 update — Authentication frontend only (2026-12-20)
+
+Stage 2 auth presentation and documentation have been added on top of Stage 1. This is **not real authentication and not launch readiness**.
+
+- [x] `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`, `/auth/callback`, `/auth/error` route surfaces.
+- [x] Separate 18-part design documents for each route and a session-state spec covering sign-out/expired/revoked without a new route.
+- [x] Focused responsive auth shell, accessible fields/autocomplete/password reveal, local required/email/password-match checks, explicit unavailable/no-request states, and recoverable value retention.
+- [x] Header sign-in links to login; seller posting remains unavailable.
+- [x] Safe same-origin relative return-path handling; callback/error UI does not expose query tokens or provider error text.
+- [x] Auth utility metadata is noindex,nofollow; no auth routes added to sitemap.
+- [x] Updated design system, research index, manifest, component catalog, MEMORY, DECISIONS and ROUTE_INVENTORY.
+- [ ] No provider, backend, email, session, sign-in/up, recovery, verification, sign-out or authorization behavior is integrated. Prompt 6 owns this.
+- [x] `npm ci` installed lockfile dependencies and reported 0 vulnerabilities. Sequential `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed after implementation.
+- [x] Production HTTP smoke checks returned 200 for all seven auth routes; confirmed noindex metadata, public chrome omitted on auth pages, secret/error query stripping on `/auth/error`, safe return-path handling, and the public header sign-in link. Callback token-shaped query was not reflected in HTML.
+- [ ] Responsive/browser visual QA still outstanding; no browser screenshot tooling was confirmed. No launch-readiness claim.
+
 ## Summary
 Stage 1 public-route foundation implemented in a previously empty repository. It is a frontend-only scaffold, **not end-to-end marketplace or launch-ready**. No fake listings/data have been created. Every inventory-dependent route has an honest empty/unavailable state.
 

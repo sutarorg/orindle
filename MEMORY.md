@@ -27,6 +27,16 @@
 - Latest checks passed: `npm run typecheck`, `npm run lint`, `npm run build`, `git diff --check`, `npm audit --omit=dev` (zero vulnerabilities), plus HTTP smoke checks for search/category pages and hero asset.
 - Browser/viewport visual QA remains outstanding; no browser executable is installed. Do not claim launch readiness.
 
+## Stage 2 authentication frontend (2026-12-20)
+- Added `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`, `/auth/callback`, and `/auth/error`; sign-out/expired/revoked session experiences are documented in `docs/design/pages/SESSION_STATE_DESIGN.md` without adding another route.
+- Added one separate, 18-part design spec for each of the seven routes plus the session-state spec. Design research is recorded first in `docs/design/DESIGN_RESEARCH_INDEX.md` and these documents.
+- Auth UI is strictly frontend-only: no provider, no Server Actions/API, no session, no email send, no account creation, no password update, no successful authentication. Forms only run local validation and explicitly report no request/data mutation. Password values are transient component state; not stored or sent.
+- Auth utility pages hide the public marketing header/footer, use focused ORINDLE styling, and emit noindex/nofollow metadata. Header Sign in now links to `/login`; Post an ad stays unavailable until seller tools integrate.
+- `next` is constrained to same-origin relative paths in `lib/auth.ts` and untrusted query parameters are sanitized by `middleware.ts` before page/RSC rendering. `/auth/error` maps only fixed safe `reason` strings and never renders raw provider error/token values. No client role/account-status/authorization decision is made.
+- Prompt 6 must implement provider-backed Supabase SSR only after project configuration is available, server-side validation/authorization, cookies/session refresh/revalidation, safe callback exchange/redirect allowlist, SMTP/recovery, account enumeration protections, sign-out/expiry/revocation, and security/rate-limit policy. Supabase connector is off in this workspace.
+- Auth research includes current Next.js, Supabase SSR/password/OTP, WCAG 2.2 accessible authentication, NN/G usability, Baymard account UX, and Google noindex guidance. Sources and their limitations are indexed in `docs/design/DESIGN_RESEARCH_INDEX.md`.
+- Stage 2 must not be described as launch readiness. `npm ci`, typecheck, lint, production build, diff check, and HTTP security smoke checks passed. Browser screenshot/visual QA remains unverified because browser tooling was not available. Run dependency install and sequential validation before handoff.
+
 ## Handoff constraints
 - Read `BUILD_STATUS.md`, `DECISIONS.md`, `ROUTE_INVENTORY.md`, this memory, design docs and source skill before later work.
 - Prompt 6 remains integration authority; define real API contracts, RLS, payment eligibility/approval, contact persistence + Resend outcomes, state models and launch readiness.
