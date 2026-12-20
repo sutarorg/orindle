@@ -1,0 +1,30 @@
+# ORINDLE Public Component Catalog
+
+The current public components use centralized design tokens in `app/globals.css`. Functional states remain honest when data/integrations are not connected.
+
+| Component | Purpose / content | Variants and states | Responsive / accessibility |
+|---|---|---|---|
+| Brand / BrandMark | Original ORINDLE wordmark and geometric mark | Light/dark wordmark | Accessible home link name; mark decorative |
+| SiteHeader | Brand, compact navigation, account entry, sell action | Desktop nav; compact disclosure; integration-pending disabled actions | Native `details/summary` mobile nav, keyboard, names; no Help header link |
+| SiteFooter | Real public route groups, no app downloads | Desktop grouped columns; mobile grid | Landmarks; real links only |
+| Button | Primary/secondary action | Lime primary; neutral outline; light; small; disabled | 44px minimum height except small compact contexts; visible focus; disabled actions annotated |
+| SearchBox | Keyword + location GET search | Default / prefilled query and city | Form labels; select/input; Enter submits; 2-row mobile layout |
+| CategoryGrid / Tile | Configured category discovery | Compact homepage / directory | 6/4/2 column responsive grid; visible category name is accessible link name |
+| ListingEmpty | Honest no-inventory state | Compact / full | Does not render fake product cards; next useful route |
+| SellerBanner | Seller plan intro with decorative phone illustration and concise benefit callouts | Main / summary variant | Dark forest surface; phone UI is illustrative only, contains no live listing; simplified/hidden on narrow layouts |
+| ProcessSteps | Buyer/seller process explanation | Four numbered cards | Text conveys sequence; icons never carry sole meaning |
+| PageIntro / Breadcrumbs | Route context and parent navigation | Deep-green intro; contextual crumbs | Semantic nav label, current location text |
+| FilterForm | Search/category filter query | Category, condition, min/max, sort | Labelled native controls; query state in URL; mobile wraps |
+| PlanCard / ComparisonTable | Exact Free/Premium plan details | Free/Premium; responsive table wrapper | Plan table has caption and scoped headers; no false checkout success |
+| FAQAccordion | Search help answers | Native disclosure entries | Keyboard support via native `details/summary` |
+| ContactForm | Contact fields and submission status | Idle/loading/error | Client fetch boundary; 503 error rendered, no success; labels/autocomplete/live region |
+| ContentPanel / InfoCard | Meaningful content groups | Prose / information card | Not every paragraph is a card; flexible stacking |
+| Notice / TrustNote | Context and safety disclosures | Lime-neutral notice, icon+copy | Text remains clear if icon/color unavailable |
+| NotFound | Unknown route recovery | 404 | Go home and search links |
+
+## Cross-component standards
+- Motion uses the system transition scale and respects `prefers-reduced-motion`.
+- Color is not the sole state cue. Use text and semantics.
+- Icon-only controls must have an accessible name. Current public screens favor text-labelled links/actions.
+- No fabricated listings, listing metrics, sellers, guide authors, user counts or reviews are included.
+- Future listings must use the listing contract and stable image dimensions; current empty states avoid layout placeholders that could be mistaken for content.
