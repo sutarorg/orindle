@@ -39,3 +39,21 @@ The current public components use centralized design tokens in `app/globals.css`
 - Icon-only controls must have an accessible name. Current public screens favor text-labelled links/actions.
 - No fabricated listings, listing metrics, sellers, guide authors, user counts or reviews are included.
 - Future listings must use the listing contract and stable image dimensions; current empty states avoid layout placeholders that could be mistaken for content.
+
+## Stage 4 — Admin operations frontend primitives
+
+| Component | Purpose / content | Variants and states | Responsive / accessibility |
+|---|---|---|---|
+| AdminShell | ORINDLE staff-workspace identity, grouped navigation, breadcrumbs, main slot and private footer | Wide rail / tablet-mobile disclosure; explicit access-unavailable marker | Named landmarks, skip link, `aria-current`, menu button with `aria-expanded`/`aria-controls`; not an auth boundary |
+| AdminPage | Page-specific task hierarchy, private route title/summary and task grouping | Overview, directory/queue, record detail, settings/configuration, audit and health | One H1, fluid density, narrow-screen stacked content |
+| AdminUnavailablePanel | Truthful unavailable/access boundary; says absence of integration is not an empty result | No session/API; no health probes; no confirmed data | Concise heading/body, non-color information icon, no fake zero/green status |
+| AdminShortcutCard | Overview link to a real requested route | Text destination and task summary | Reflow 4/3/2 columns; full accessible link name and visible focus |
+| AdminActionUnavailable | Explains a future operation but disables submission | Per-route placeholder action label with reason | Native disabled button plus adjacent explanatory text; no action handler, network request or fake result |
+| Admin contracts and page registry | Proposed typed DTO/result/capability and route display metadata | Ready/empty/unavailable/forbidden/partial and action result union types | Types only; explicitly not deployed API or authorization; server must enforce all access |
+
+## Admin cross-component safeguards
+- Do not render operational metrics, record rows, identities, messages, audit events, service probes or successful actions without verified authorized service data.
+- Distinguish unavailable, forbidden, unauthenticated, not-configured, error, stale, partial and confirmed empty.
+- Hidden client navigation is not authorization; noindex is not authorization. No admin route or API is protected by this Stage 4 preview.
+- No payment secrets, credentials, tokens or unnecessary personal data. Pricing contract stays Free ₹0, Premium ₹499/month, no sale commission, Premium only after verified payment.
+- Future tables/actions require accessible labels, server-side capability enforcement, safe DTOs, reasons/confirmation, optimistic concurrency, idempotency where appropriate and audit outcomes.

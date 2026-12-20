@@ -74,3 +74,16 @@ Target WCAG 2.2 AA. Use landmarks, heading sequence, visible focus, keyboard ope
 
 ## Content and trust constraints
 Do not invent users, listing counts, reviews, seller verification, local coverage, success states, guarantees or popularity. Premium is exactly ₹499/month and Free is ₹0 with the contract benefits. Buyers browse/contact for free; ORINDLE charges no commission on completed buyer/seller sales. It is website-only: no app badges. Direct transaction; do not imply escrow/payment protection. Use real inventory/content only; absent integration must be represented with truthful empty/loading/error states. Hero artwork must retain an actual transparent alpha channel; category photography is illustrative taxonomy art, never inventory.
+
+## Stage 4 — staff operations workspace
+
+- Admin is a distinct internal operations archetype, not the public marketing site or seller account dashboard. Reuse the same ORINDLE wordmark, Plus Jakarta Sans, forest/lime/white/neutral tokens, radii and focus language. Keep operational density compact, with grouped persistent navigation and readable work queues rather than oversized promotional hero sections.
+- Shell: sticky forest topbar; white grouped left rail at wide widths; neutral fluid workspace; clear page title, breadcrumb and access status. At tablet/mobile, use a visible keyboard-operable disclosure nav; content reflows rather than shrinking desktop tables into an unreadable strip.
+- State copy distinguishes `loading`, authorized `empty`, `partial`, `unavailable`, `unauthenticated`, `forbidden`, `not found`, stale and conflict. Unavailable service/session is not a zero record count. Show freshness/source only from verified API responses.
+- Do not present sample staff, operational totals, green health badges, rows, notifications, message history, approved moderation, subscription/payment/refund outcomes or success. No actual API/session/probe exists in Stage 4.
+- All mutation affordances are absent or disabled with a reason. Prompt 6 must implement server authorization, capability scoping, confirmation/reason, idempotency/concurrency, real result feedback and audit before enabling them.
+- Financial truth stays exact: no sale commission, Free ₹0, Premium ₹499/month, Premium only following verified payment. A payment provider and subscription lifecycle are not inferred.
+- User content, reporter identity, payment references and messages are minimized by default; never expose credentials, provider secrets or unnecessary personal data. Moderation design includes reason, notice, appeal and history proposals, not a claim that policy or enforcement exists.
+- Admin metadata is noindex/nofollow/noarchive/nosnippet and routes are absent from public sitemap. Search-engine exclusion is never described as security or authorization.
+- Route-specific layout, states, interactions, accessibility, risks and proposed contracts are specified in `docs/design/pages/ADMIN_*.md`; shell spec is `ADMIN_SHELL_DESIGN.md`; integration dependencies are in `PROMPT_6_ADMIN_HANDOFF.md`.
+- Accessibility and responsive testing target WCAG 2.2 AA and sizes 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 360×800. These are requirements, not verified conformance; browser/a11y QA remains outstanding.

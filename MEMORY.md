@@ -50,3 +50,14 @@
 - New-listing inputs are a local layout preview only; save and upload are disabled. Edit route does not reveal an arbitrary ID record. Deactivation is a disabled state within `/dashboard/settings`, not a route or account mutation.
 - Prompt 6 integration proposal and dependencies: `docs/design/PROMPT_6_DASHBOARD_HANDOFF.md`; research findings and source limits: `docs/design/DESIGN_RESEARCH_INDEX.md`; route-by-route specs: `docs/design/pages/DASHBOARD_*_DESIGN.md`.
 - Stage 3 checks passed: `npm ci` (0 reported vulnerabilities), sequential typecheck, lint, production build, `git diff --check`, and HTTP 200/noindex/shell/sitemap smoke checks for all 13 dashboard routes. Required responsive viewport and browser visual QA remain undone; do not claim browser accessibility or visual conformance or launch readiness.
+
+## Stage 4 Admin operations frontend (2026-12-20)
+- Added 20 requested `/admin` route surfaces plus a responsive shared admin shell; public SiteChrome is suppressed on `/admin`. The staff workspace remains distinct from seller `/dashboard`.
+- Created 21 separate mandatory 18-part specs: shell + all 20 routes in `docs/design/pages/ADMIN_*.md`; route manifest, component catalog, operational design system, research index, route inventory and project decisions updated.
+- Added `lib/admin-contracts.ts` and `lib/admin-pages.ts` as typed **proposals only**: capability identifiers, discriminated resource/action states, privacy-conscious record shapes and page scopes. They do not call a service or authorize anything.
+- No known staff identity/session, admin API/data, actual roles, audit service, CMS, payment provider or system probes. Every route explicitly reports access/data unavailable, not empty. No metrics, records, success, healthy signals or real staff capabilities are fabricated. Actions are absent or disabled.
+- Shell explicitly states navigation visibility is not authorization. Admin metadata is noindex and public sitemap excludes admin URLs, but neither is a security boundary. Middleware does not enforce admin access.
+- Product terms remain exact: India-first direct classifieds, no sale commission, Free ₹0, Premium ₹499/month, Premium only after verified payment. No billing/provider claims introduced.
+- Prompt 6 integration handoff: `docs/design/PROMPT_6_ADMIN_HANDOFF.md`; it specifies typed contracts, staff capabilities, server-side authorization, privacy/RLS options, audit, data states, moderation notice/appeal, financial/support/content/system dependencies, tests and launch gates.
+- Stage 4 validation passed: `npm ci` (0 vulnerabilities), typecheck, lint (no warnings), production build, `git diff --check`, 18-section count for 21 specs, and production HTTP smoke checks for all 20 admin route patterns (200, noindex/access notice/no public chrome; admin absent from sitemap).
+- Browser visual/responsive/accessibility QA has not been performed; do not claim conformance or launch readiness.
