@@ -22,6 +22,21 @@ This stage covers 17 public routes. Each listed route has a separate design spec
 | [CITY_LANDING_DESIGN.md](pages/CITY_LANDING_DESIGN.md) | `/locations/[city]` | City landing | Implemented; no inventory/noindex |
 | [CITY_CATEGORY_LANDING_DESIGN.md](pages/CITY_CATEGORY_LANDING_DESIGN.md) | `/locations/[city]/[category]` | City/category landing | Implemented; no inventory/noindex |
 
+## Stage 2 — Authentication frontend and states
+
+Seven frontend routes and one session-state specification. Authentication is presentation and local validation only; no provider request or successful session/account mutation is implemented. Every page design follows the mandatory 18-part template.
+
+| File | Route/state | Page | Current state |
+|---|---|---|---|
+| [LOGIN_DESIGN.md](pages/LOGIN_DESIGN.md) | `/login` | Sign in | Frontend-only; no credentials sent |
+| [REGISTER_DESIGN.md](pages/REGISTER_DESIGN.md) | `/register` | Create account | Frontend-only; no account/email created |
+| [FORGOT_PASSWORD_DESIGN.md](pages/FORGOT_PASSWORD_DESIGN.md) | `/forgot-password` | Password recovery request | Frontend-only; no email sent; no account lookup |
+| [RESET_PASSWORD_DESIGN.md](pages/RESET_PASSWORD_DESIGN.md) | `/reset-password` | Set new password | Frontend-only; no token/session validation or password update |
+| [VERIFY_EMAIL_DESIGN.md](pages/VERIFY_EMAIL_DESIGN.md) | `/verify-email` | Verification status | Explanatory state; no email/account confirmation |
+| [AUTH_CALLBACK_DESIGN.md](pages/AUTH_CALLBACK_DESIGN.md) | `/auth/callback` | Provider callback boundary | Does not exchange or expose callback parameters |
+| [AUTH_ERROR_DESIGN.md](pages/AUTH_ERROR_DESIGN.md) | `/auth/error` | Auth/error/permission recovery | Safe static reason allowlist; not an authorization control |
+| [SESSION_STATE_DESIGN.md](pages/SESSION_STATE_DESIGN.md) | No new route; `/auth/error?reason=...` | Sign-out/expired/revoked session states | Documented only; no session or sign-out implementation |
+
 ## Included design governance
 - [`ORINDLE_DESIGN_SYSTEM.md`](ORINDLE_DESIGN_SYSTEM.md) operationalizes the supplied skill.
 - [`ORINDAL_DESIGN_SKILL_SOURCE.md`](ORINDAL_DESIGN_SKILL_SOURCE.md) preserves the original attached source.

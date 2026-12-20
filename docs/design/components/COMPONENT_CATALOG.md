@@ -22,6 +22,10 @@ The current public components use centralized design tokens in `app/globals.css`
 | Notice / TrustNote | Context and safety disclosures | Lime-neutral notice, icon+copy | Text remains clear if icon/color unavailable |
 | NotFound | Unknown route recovery | 404 | Go home and search links |
 
+| AuthFrame | Focused brand + centered account form/state card, omitted public marketing chrome | Login/register/recovery/reset; state pages; info notice | Single-column responsive card; one H1; compact home exit; no full public nav |
+| AuthForm | Email/password capture and local validation only | Login/register/forgot/reset; invalid, mismatch, reveal, unavailable | Associated labels, autocomplete, paste, native validity, retained values, polite status; no network submission |
+| AuthLinks / AuthSimpleState | Safe cross-route exits and explanatory callback/error/verification state | Static state; safe reason enum | Semantic links, no echoed token/error values, no extra session route |
+
 ## Cross-component standards
 - Motion uses the system transition scale and respects `prefers-reduced-motion`.
 - Color is not the sole state cue. Use text and semantics.
