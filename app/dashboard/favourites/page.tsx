@@ -1,2 +1,0 @@
-import { DashboardPage, DashboardUnavailable } from '@/components/dashboard-shell';
-export default function Page(){return <DashboardPage title="Favourites" description="Listings you choose to save for later."><DashboardUnavailable iconName="heart" title="Saved items are unavailable" description="Saved-item storage and authenticated account data are not connected. We cannot confirm whether you have saved listings." actionHref="/saved" actionLabel="Visit saved items page"/></DashboardPage>}

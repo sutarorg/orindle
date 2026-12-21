@@ -1,6 +1,6 @@
 # ORINDLE
 
-ORINDLE is an India-first, all-category direct classifieds marketplace. The existing public site, auth, dashboard, admin and legal surfaces are primarily frontend previews; backend data, protected auth, seller tools and payment flows are not connected. Stage 6 adds documented architecture/security contracts and a tested integer-paise money boundary, but does not claim launch readiness.
+ORINDLE is an India-first, all-category direct classifieds marketplace. The seller `/dashboard/**` preview has been retired in favor of marketplace-first routes (`/post-ad`, `/my-listings`, `/favourites`, `/enquiries`, `/profile`, `/subscription`, `/billing`, `/analytics`, `/settings`) and permanent legacy redirects. Authentication and seller pages remain unavailable previews because backend data, protected sessions, listings, storage and payment services are not connected. The separate `/admin/**` staff preview is unchanged. Stage 6 groundwork and launch blockers are recorded in `BUILD_STATUS.md`.
 
 ## Run locally
 
@@ -22,6 +22,7 @@ npm test
 - Stage 6 research and applied decisions: `docs/design/STAGE_6_RESEARCH_AND_DECISIONS.md`
 - Backend architecture and proposed API contracts: `docs/design/STAGE_6_ARCHITECTURE_AND_API.md`
 - Deployment, rollback and launch gates: `docs/design/STAGE_6_DEPLOYMENT_AND_LAUNCH_GATES.md`
+- Seller route migration and backend capability audit: `docs/design/SELLER_DASHBOARD_RETIREMENT_PLAN.md`
 
 Do not add fake listings or secrets. Environment keys belong in the secure environment manager; `.env.example` is documentation only.
 
