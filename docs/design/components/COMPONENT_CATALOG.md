@@ -57,3 +57,14 @@ The current public components use centralized design tokens in `app/globals.css`
 - Hidden client navigation is not authorization; noindex is not authorization. No admin route or API is protected by this Stage 4 preview.
 - No payment secrets, credentials, tokens or unnecessary personal data. Pricing contract stays Free ₹0, Premium ₹499/month, no sale commission, Premium only after verified payment.
 - Future tables/actions require accessible labels, server-side capability enforcement, safe DTOs, reasons/confirmation, optimistic concurrency, idempotency where appropriate and audit outcomes.
+
+## Prompt 5 additions — legal and system states
+
+| Component | Role | Truth/safety constraint | Spec/source |
+|---|---|---|---|
+| `LegalUnavailablePage` | Shared status layout for seven legal/policy routes | Shows no placeholder clauses; makes no identity, jurisdiction, data-processing, cookie, refund, moderation or grievance claims; noindex until approved. | `components/legal/legal-unavailable-page.tsx`; `LEGAL_PUBLICATION_BLOCKERS.md` |
+| `SystemStatePage` | Reusable safe recovery/status surface for unavailable/unknown states | Static copy only; does not query or mutate authentication, payment, email, listing, rate-limit or service health. | `components/system-state-page.tsx`; relevant per-page 18-part specs |
+| `app/error.tsx` / `app/global-error.tsx` | Route/root recovery boundary | Avoid raw exception/token detail; retry is explicit; no transaction or mutation success implied. | `ERROR_*` / `GLOBAL_ERROR_DESIGN.md` |
+| Legal related-links rail | Links available policy and help destinations | Links do not imply documents are adopted; contact note states current endpoint failure. | `LegalUnavailablePage` |
+
+These are frontend components only. No policy CMS, auth, email provider, payment provider, operational health API or grievance intake is connected.

@@ -87,3 +87,13 @@ Do not invent users, listing counts, reviews, seller verification, local coverag
 - Admin metadata is noindex/nofollow/noarchive/nosnippet and routes are absent from public sitemap. Search-engine exclusion is never described as security or authorization.
 - Route-specific layout, states, interactions, accessibility, risks and proposed contracts are specified in `docs/design/pages/ADMIN_*.md`; shell spec is `ADMIN_SHELL_DESIGN.md`; integration dependencies are in `PROMPT_6_ADMIN_HANDOFF.md`.
 - Accessibility and responsive testing target WCAG 2.2 AA and sizes 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 360×800. These are requirements, not verified conformance; browser/a11y QA remains outstanding.
+
+## Stage 5 — legal, policy and system status surfaces
+
+- Legal routes reuse public ORINDLE typography, forest/lime status treatment and calm reading surfaces. Lead with an explicit unavailability notice when policy facts are missing; do not use placeholder clauses, acceptance checkboxes, cookie toggles, refund controls or decorative shields that suggest an approved policy or verified trust program.
+- Long-form legal documents, when later approved, use descriptive headings, meaningful hierarchy, readable line lengths and direct cross-links. Current seven route shells are noindex and absent from sitemap until owner-supplied facts and qualified counsel approve the exact text.
+- System/recovery surfaces are concise and state-specific. Distinguish “unknown/unavailable” from confirmed not-found, unauthorized, expired, pending, failed or success. No provider return URL, client state, timeout or static route can prove payment, email delivery, account/session state, service health, listing availability or rate limiting.
+- Use neutral status text and safe next actions. Never imply action completion, transaction receipt, policy acceptance, grievance delivery or a guaranteed response. Avoid progress/countdown/timer UI unless sourced from authoritative server data.
+- Root error fallback must stay readable without the normal app shell, offer explicit retry/navigation, and omit raw exception, token, provider details and private data.
+- Required viewport sizes are 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800. These are QA acceptance targets only; no Stage 5 browser, responsive or accessibility conformance review is claimed.
+- Research limitations, owner facts and legal publication gates are in `DESIGN_RESEARCH_INDEX.md` and `LEGAL_PUBLICATION_BLOCKERS.md`; backend and legal integration dependencies are handed to Prompt 6 in `PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.

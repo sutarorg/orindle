@@ -66,3 +66,8 @@ Do not index or canonicalize an unknown path. Emit no structured data. Preserve 
 
 ## 18. Assumptions, unresolved dependencies and status
 Known: `app/not-found.tsx` supplies the fallback and the public routes are defined in `ROUTE_INVENTORY.md`. Assumption: Next.js preserves an HTTP 404 for unmatched paths. Status: frontend recovery is implemented; route-level verification remains part of the current build/smoke-test pass.
+
+## Prompt 5 extension — recovery routes
+- The 404 continues to describe only an unknown route; do not conflate it with a confirmed removed listing, unauthorized access, expired session, maintenance event or payment/email result.
+- New static states are specified individually in `UNAUTHORIZED_DESIGN.md`, `SESSION_EXPIRED_DESIGN.md`, `MAINTENANCE_DESIGN.md`, `LISTING_UNAVAILABLE_DESIGN.md`, `RATE_LIMITED_DESIGN.md`, checkout/email specs and `GLOBAL_ERROR_DESIGN.md`.
+- These pages are noindex and do not read backend lifecycle state. Not-found/browser QA remains outstanding.

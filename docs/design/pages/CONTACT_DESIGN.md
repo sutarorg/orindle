@@ -96,3 +96,9 @@ No false success. Future handler persists and sends through Resend to tejassutar
 - **Assumptions:** the supplied ORINDLE design skill is the visual source of truth; responsive rules are implemented from the system tokens.
 - **Open dependencies:** live taxonomy/listing APIs, authentication, user privacy settings, CMS content and production SEO policy as applicable.
 - **Status:** public frontend scaffold implemented with honest empty/unavailable states; data-backed behavior remains blocked on Prompt 6 integrations. Visual QA and browser accessibility audit must be performed after running the app; no claim of launch readiness.
+
+## Prompt 5 extension — actual service boundary
+- `/api/contact` is confirmed to return 503/unavailable. The form must present failure and must not suggest a message, legal notice, complaint or grievance was accepted or delivered.
+- No verified public alternate email/address/phone, grievance officer or response timeline is supplied. Do not add `mailto:` links or statutory time promises by convention.
+- `/grievance` is therefore an unavailable, noindex page pending owner/counsel inputs. Prompt 6 must implement persistence and email delivery as separate outcomes, plus a verified formal channel before claiming receipt.
+- System state pages link to Contact only as service-status context, not a working escalation route.

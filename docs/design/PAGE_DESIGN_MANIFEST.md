@@ -97,3 +97,34 @@ The requested scope comprises **20 route pages plus a shared shell = 21 separate
 | [ADMIN_SYSTEM_HEALTH_DESIGN.md](pages/ADMIN_SYSTEM_HEALTH_DESIGN.md) | `/admin/system-health` | System health | Implemented; no probes, health unknown |
 
 Implementation boundary and typed proposal: `lib/admin-contracts.ts`, `lib/admin-pages.ts`. Prompt 6 security/API/data/audit integration handoff: [`PROMPT_6_ADMIN_HANDOFF.md`](PROMPT_6_ADMIN_HANDOFF.md). Client nav visibility and noindex metadata are not authorization.
+
+## Stage 5 — Legal and system frontend (20 separate 18-part specifications)
+
+New policy routes contain unavailable notices only and are noindex/omitted from sitemap pending operator facts and qualified counsel review. Recovery states are static informational frontends, not backend outcomes.
+
+| File | Route/state | Page | Current state |
+|---|---|---|---|
+| [TERMS_DESIGN.md](pages/TERMS_DESIGN.md) | `/terms` | Terms of Service | Policy text blocked; noindex |
+| [PRIVACY_DESIGN.md](pages/PRIVACY_DESIGN.md) | `/privacy` | Privacy Policy | Data map/counsel blocked; noindex |
+| [COOKIES_DESIGN.md](pages/COOKIES_DESIGN.md) | `/cookies` | Cookie Policy | Runtime vendor inventory blocked; noindex |
+| [REFUND_POLICY_DESIGN.md](pages/REFUND_POLICY_DESIGN.md) | `/refund-policy` | Refund and Cancellation | Provider lifecycle/counsel blocked; noindex |
+| [PROHIBITED_ITEMS_DESIGN.md](pages/PROHIBITED_ITEMS_DESIGN.md) | `/prohibited-items` | Prohibited Items | Owner-approved rules/counsel blocked; noindex |
+| [COMMUNITY_GUIDELINES_DESIGN.md](pages/COMMUNITY_GUIDELINES_DESIGN.md) | `/community-guidelines` | Community Guidelines | Owner policy/enforcement workflow blocked; noindex |
+| [GRIEVANCE_DESIGN.md](pages/GRIEVANCE_DESIGN.md) | `/grievance` | Grievance Redressal | Contact/identity/process/timelines blocked; noindex |
+| [UNAUTHORIZED_DESIGN.md](pages/UNAUTHORIZED_DESIGN.md) | `/unauthorized` | Access cannot be verified | Static status; no authz |
+| [SESSION_EXPIRED_DESIGN.md](pages/SESSION_EXPIRED_DESIGN.md) | `/session-expired` | Session state unavailable | Static status; no session |
+| [MAINTENANCE_DESIGN.md](pages/MAINTENANCE_DESIGN.md) | `/maintenance` | Service status unavailable | Static status; no health probe |
+| [LISTING_UNAVAILABLE_DESIGN.md](pages/LISTING_UNAVAILABLE_DESIGN.md) | `/listing-unavailable` | Listing status unconfirmed | Static status; no listing lookup |
+| [RATE_LIMITED_DESIGN.md](pages/RATE_LIMITED_DESIGN.md) | `/rate-limited` | Request limit unconfirmed | Static status; no limiter |
+| [GLOBAL_ERROR_DESIGN.md](pages/GLOBAL_ERROR_DESIGN.md) | Root `app/error.tsx`, `app/global-error.tsx` | Global error recovery | Error boundary; no result claims |
+| [CHECKOUT_SUCCESS_DESIGN.md](pages/CHECKOUT_SUCCESS_DESIGN.md) | `/checkout/success` | Payment success unverified | No verified charge/activation/receipt |
+| [CHECKOUT_PENDING_DESIGN.md](pages/CHECKOUT_PENDING_DESIGN.md) | `/checkout/pending` | Payment status pending/unknown | No provider/webhook |
+| [CHECKOUT_FAILED_DESIGN.md](pages/CHECKOUT_FAILED_DESIGN.md) | `/checkout/failed` | Payment failure unverified | No provider/webhook |
+| [EMAIL_SENT_DESIGN.md](pages/EMAIL_SENT_DESIGN.md) | `/email/verification-sent` | Email send status unconfirmed | No delivery claim |
+| [EMAIL_VERIFIED_DESIGN.md](pages/EMAIL_VERIFIED_DESIGN.md) | `/email/verified` | Email verification unconfirmed | No token/account mutation |
+| [EMAIL_EXPIRED_DESIGN.md](pages/EMAIL_EXPIRED_DESIGN.md) | `/email/expired` | Email expiry unconfirmed | No token validation |
+| [EMAIL_FAILED_DESIGN.md](pages/EMAIL_FAILED_DESIGN.md) | `/email/failed` | Email result unavailable | No delivery claim |
+
+Existing specs extended in place: `HELP_DESIGN.md`, `SAFETY_TIPS_DESIGN.md`, `CONTACT_DESIGN.md`, `NOT_FOUND_DESIGN.md`, `AUTH_ERROR_DESIGN.md`, and `SESSION_STATE_DESIGN.md`. Publication gate: [`LEGAL_PUBLICATION_BLOCKERS.md`](LEGAL_PUBLICATION_BLOCKERS.md). Prompt 6 dependencies: [`PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`](PROMPT_6_LEGAL_SYSTEM_HANDOFF.md).
+
+**Stage 5 scope note:** Stage 1’s “17 public routes” count above remains the original public content scope. Stage 5 adds the 20 routes/states listed in its own section and extends selected existing specifications; it does not replace or remove prior route families.
