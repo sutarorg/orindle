@@ -1,3 +1,41 @@
+# ORINDLE Build Status — Stage 6: Backend, APIs and Launch Readiness (in progress)
+
+Date: 2026-12-20 (UTC)
+
+## Implemented in this continuation
+
+- [x] Re-inspected repository state, app route inventory, dependencies, existing frontend/API boundaries and project governance docs. Existing ORINDLE app remains intact.
+- [x] Reviewed current official Next.js authentication/data security/BFF guidance; Supabase SSR, RLS/grants, Storage and migrations; Resend send/webhook/idempotency; provider docs; Google sitemap/noindex/structured data; W3C WCAG 2.2; and MeitY official listing. Dated sources, applied decisions and limitations: `docs/design/STAGE_6_RESEARCH_AND_DECISIONS.md`.
+- [x] Added proposed modular-monolith architecture, route contract inventory and security/state rules: `docs/design/STAGE_6_ARCHITECTURE_AND_API.md`.
+- [x] Added INR paise-only domain money utilities (`lib/billing/money.ts`) using `bigint`, strict decimal parsing, safe display formatting and JSON serialization; exact Premium monthly contract is represented as 49,900 paise.
+- [x] Added a provider-independent billing interface with explicit fail-closed unavailable outcomes (`lib/billing/provider.ts`). No provider implementation is active and no redirect can imply a verified payment.
+- [x] Added focused billing money tests and `npm test` script; installed `tsx` for running them.
+- [x] Expanded `.env.example` to document safe public vs server-only settings and leave payment-provider credentials deliberately unconfigured.
+- [x] Added staging, deployment, migration and rollback runbook with explicit evidence matrix: `docs/design/STAGE_6_DEPLOYMENT_AND_LAUNCH_GATES.md`.
+
+## Not implemented / blocked
+
+- [ ] No Supabase project or configured credentials; no migrations/schema/RLS have been authored/applied in this continuation, and no backend auth/API/data path has been enabled.
+- [ ] Contact API remains 503. No durable message persistence, Resend send/webhook/retry, real mailbox delivery or admin audit integration.
+- [ ] No provider-eligible payment adapter, verified webhooks, subscription ledger, refund/cancel lifecycle or Premium activation. Dodo stays disabled.
+- [ ] Dashboard/admin remain frontend previews with no server authorization. No listing CRUD/moderation, concurrent quota enforcement, image storage, favourites, support, staff roles or audit persistence.
+- [ ] No Supabase, Resend, payment, Vercel, database or staging credentials/connections; no Docker, psql, Supabase CLI or browser automation executable was found. Staging launch gate cannot be executed.
+- [ ] Full official-source/legal review and all route-level design updates required by final scope need reconciliation against existing manifest; research doc records sources reviewed and gaps, not complete legal review.
+
+## Stage 6 validation state
+
+- [x] `npm test`: 4 billing/money tests passed (exact paise parse, invalid-input rejection, exact formatting/JSON serialization).
+- [x] `npm run typecheck`, `npm run lint`, `npm run build` (73 routes generated), `git diff --check`, full `npm audit` (0 vulnerabilities) passed.
+- [x] Production HTTP smoke check: `/`, `/pricing`, `/dashboard`, `/admin`, `/contact` returned 200; `POST /api/contact` returned its intentional 503; robots.txt was served. This verifies only the existing frontend and explicit unavailable boundary.
+- [ ] No database policy, two-user privacy, auth, listing/quota concurrency, actual upload, admin capability/audit, sandbox webhook/refund/cancel, mailbox delivery, responsive browser or accessibility checks have run.
+- Overall launch readiness: **blocked and not claimed**. Do not call this task complete until user-requested staging evidence exists and all design/page requirements are reconciled.
+
+## Exact access needed to continue toward launch evidence
+
+Enable the Supabase connector or provide an isolated staging Supabase project and secure environment configuration through the deployment secret facility. Enable Vercel (currently off) or provide the configured preview/staging deployment access. Provide an approved Resend account/domain, webhook endpoint configuration, and a designated test mailbox. For billing, first obtain written eligibility confirmation for ORINDLE's exact ₹499/month seller-plan model from the selected provider; only then configure sandbox credentials. No secrets should be sent in chat or committed in Git. Provider/counsel owner decisions and the final product legal facts also remain prerequisites.
+
+---
+
 # ORINDLE Build Status — Stage 4: Admin Frontend Preview
 
 Date: 2026-12-20 (UTC)

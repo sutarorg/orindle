@@ -73,6 +73,10 @@ Shared shell: `DASHBOARD_SHELL_DESIGN.md`. Deactivation state: `DASHBOARD_DEACTI
 
 Shell spec: `docs/design/pages/ADMIN_SHELL_DESIGN.md`. Typed proposals: `lib/admin-contracts.ts`, `lib/admin-pages.ts`. Prompt 6 handoff: `docs/design/PROMPT_6_ADMIN_HANDOFF.md`. Every admin route is noindex and absent from public sitemap, but frontend navigation and metadata are not authorization. No route has a connected staff identity, API, real query or working operational mutation.
 
+## Stage 6 — backend integration status (2026-12-20)
+
+No new `/api` endpoint has been enabled. `/api/contact` remains an explicit 503 boundary; auth, dashboard and admin pages remain frontend-only. Proposed same-origin endpoint contracts and security/error semantics are documented in `docs/design/STAGE_6_ARCHITECTURE_AND_API.md`, but proposed paths are not live routes or a deployed API specification. The implemented `lib/billing/money.ts` utility and `lib/billing/provider.ts` interface do not connect to a database or payment provider. No Supabase migrations, RLS policies, storage bucket, Resend integration, provider webhook, listing lifecycle, atomic quota, staff capability authorization or audit endpoint is implemented. Staging credentials/tooling are unavailable; launch gate evidence and blockers are in `docs/design/STAGE_6_DEPLOYMENT_AND_LAUNCH_GATES.md`.
+
 ## Stage 5 — legal, policy and system/recovery frontend (2026-12-20)
 
 | Route | Page | State / constraint | Design spec |
