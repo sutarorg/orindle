@@ -1,3 +1,28 @@
+# ORINDLE Build Status — Seller Dashboard Retirement & Unified Marketplace UX (in progress)
+
+Date: 2026-12-20 (UTC)
+
+## Implemented migration
+- [x] Removed seller `/dashboard/**` pages, layout, dashboard CSS and seller dashboard shell; 15 old design specs carry a superseded/retired banner.
+- [x] Added canonical routes `/post-ad`, `/my-listings`, `/my-listings/[id]/edit`, `/favourites`, `/enquiries`, `/profile`, `/subscription`, `/billing`, `/analytics`, `/settings` with shared marketplace chrome.
+- [x] Added permanent 308 route mappings for all listed legacy seller paths, dynamic edit IDs and a seller-only catch-all; query preservation verified. `/admin` is not matched.
+- [x] Updated public header to Categories, Browse ads, search, Login, Register and Post an Ad. Because no verified auth session exists, only the public/signed-out state is rendered; no fake seller shortcuts/avatar/logout.
+- [x] Post an Ad opens registration with a safe `/post-ad` return path. The four-stage composer uses the shared canonical taxonomy and local thumbnails. It is explicitly local-only; photos are browser previews, and publish is disabled.
+- [x] Added per-route 18-part design specs, route plan, manifest/route/docs updates.
+- [x] No files under `app/admin/**`, `components/admin/**`, `lib/admin*`, or admin design specs/contracts were changed.
+
+## Known blocked requirements
+- [ ] No verified auth/session, so signed-in navigation, private route gating and logout are not implemented.
+- [ ] No listing backend, subcategory/condition schema, supported state/city dataset, Storage, quotas, moderation or draft persistence. Wizard cannot upload/save/publish.
+- [ ] My Listings, Favourites, Enquiries, Profile, Billing, Analytics and Settings are truthful unavailable states; Subscription shows only configured plan terms with account/provider status unavailable.
+- [ ] Browser visual/accessibility review is unavailable in this environment; tests do not establish responsive or WCAG conformance.
+- [ ] Staging access and end-to-end two-user/RLS/provider evidence remain absent.
+
+## Baseline before edits
+On the pre-existing worktree (including the prior footer-order fix): `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` (73 routes), `npm audit` (0 vulnerabilities), and `git diff --check` passed. After migration, the first typecheck reported stale generated `.next/types` referring to the removed routes; a fresh `npm run build` regenerated types and passed, followed by clean typecheck/lint.
+
+---
+
 # ORINDLE Build Status — Stage 6: Backend, APIs and Launch Readiness (in progress)
 
 Date: 2026-12-20 (UTC)
@@ -73,7 +98,9 @@ Use `docs/design/PROMPT_6_ADMIN_HANDOFF.md`. Blockers include staff identity/pro
 
 ---
 
-# ORINDLE Build Status — Stage 3: Dashboard Frontend Preview
+# ORINDLE Build Status — Stage 3: Seller Dashboard Frontend Preview (retired)
+
+Historical Stage 3 record only. Seller `/dashboard/**` pages and shell were removed by the marketplace UX migration documented at the top of this file. The old validation below predates that removal and does not validate current seller routes. `/admin/**` remains separate and unchanged.
 
 Date: 2026-12-20 (UTC)
 

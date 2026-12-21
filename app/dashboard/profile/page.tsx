@@ -1,2 +1,0 @@
-import { DashboardPage, DashboardUnavailable } from '@/components/dashboard-shell';
-export default function Page(){return <DashboardPage title="Profile" description="Manage the seller profile information shown on ORINDLE."><DashboardUnavailable iconName="profile" title="Profile data is not connected" description="No authenticated profile source is available. Name, contact details, public profile visibility, and verification state cannot be confirmed or edited here."/></DashboardPage>}

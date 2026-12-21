@@ -1,3 +1,5 @@
+> **Retired / superseded:** Seller dashboard route and shell were removed in the Seller Dashboard Removal & Unified Marketplace UX migration. This document is historical design trace only; use the current canonical routes in `ROUTE_INVENTORY.md`. The protected `/admin` experience is separate and unchanged.
+
 # Subscription — Page Design Specification
 
 ## 1. Route and page archetype

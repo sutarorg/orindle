@@ -5,7 +5,7 @@ The current public components use centralized design tokens in `app/globals.css`
 | Component | Purpose / content | Variants and states | Responsive / accessibility |
 |---|---|---|---|
 | Brand / BrandMark | Original ORINDLE wordmark and geometric mark | Light/dark wordmark | Accessible home link name; mark decorative |
-| SiteHeader | Brand, compact navigation, account entry, sell action | Desktop nav; compact disclosure; integration-pending disabled actions | Native `details/summary` mobile nav, keyboard, names; no Help header link |
+| SiteHeader | Shared marketplace brand, Categories/Browse Ads/search, public account entry and Post an Ad | Desktop navigation/search; compact public disclosure; signed-out state until a verified session exists | Preferred 44px targets; visible focus; no fake authenticated avatar/shortcuts; Post an Ad retains safe `/post-ad` return path |
 | SiteFooter | Real public route groups, no app downloads | Desktop grouped columns; mobile grid | Landmarks; real links only |
 | Button | Primary/secondary action | Lime primary; neutral outline; light; small; disabled | 44px minimum height except small compact contexts; visible focus; disabled actions annotated |
 | SearchBox | Keyword + location GET search | Default / prefilled query and city | Form labels; select/input; Enter submits; 2-row mobile layout |
@@ -26,24 +26,10 @@ The current public components use centralized design tokens in `app/globals.css`
 | AuthForm | Email/password capture and local validation only | Login/register/forgot/reset; invalid, mismatch, reveal, unavailable | Associated labels, autocomplete, paste, native validity, retained values, polite status; no network submission |
 | AuthLinks / AuthSimpleState | Safe cross-route exits and explanatory callback/error/verification state | Static state; safe reason enum | Semantic links, no echoed token/error values, no extra session route |
 
-| DashboardShell | Private-intent workspace shell with forest navigation, account topbar, preview marker and public-marketplace exit | Wide persistent sidebar; ≤820px keyboard-operated drawer; active route state | `aria-current=page`, named landmarks, expanded state, visible focus; preview label explicitly disclaims auth/session |
-| DashboardPage | Consistent operational title, description and optional action | Overview, list, form and state pages | One page H1, responsive title/action stack |
-| DashboardUnavailable | Honest missing integration/data state, with useful next route when appropriate | Service unavailable (not empty); safe lookup unavailable; no-record state only when confirmed by a future API | Clear text/icon, never numeric zero; descriptive linked recovery |
-| Dashboard listing composer | Labeled frontend-only listing field preview | New form; edit unavailable | Values are transient in-page; save and upload disabled, no POST or file transfer |
-| Dashboard plan summary | Contract-backed plan terms and billing disclosure | Free ₹0, Premium ₹499/month | Exact caps/benefits; checkout/activation/cancel unavailable; policy dependency visible |
-| Deactivation notice | Sensitive account lifecycle state in settings | Disabled preview; future separately confirmed request flow | No route or mutation; future action needs identity, consequences, confirmation, safe status and recovery policy |
+| AccountUnavailablePage | Focused seller/account route status with safe sign-in/help exits | Explicit unavailable, not empty | Shared marketplace chrome; no account details or mutation states |
+| PostAdWizard | Four-stage category/details/local-photo-preview/location composer | Local-only values, validation and local preview; publish/upload unavailable | Shared taxonomy thumbnails; radio-like category buttons; labeled inputs; mobile step count; accessible photo reorder/remove names |
+| Retired DashboardShell (historical) | Former seller `/dashboard/**` workspace | Removed; specs retained with superseded banners | Not used by current application. Do not confuse with AdminShell. |
 
-## Cross-component standards
-- Motion uses the system transition scale and respects `prefers-reduced-motion`.
-- Color is not the sole state cue. Use text and semantics.
-- Icon-only controls must have an accessible name. Current public screens favor text-labelled links/actions.
-- No fabricated listings, listing metrics, sellers, guide authors, user counts or reviews are included.
-- Future listings must use the listing contract and stable image dimensions; current empty states avoid layout placeholders that could be mistaken for content.
-
-## Stage 4 — Admin operations frontend primitives
-
-| Component | Purpose / content | Variants and states | Responsive / accessibility |
-|---|---|---|---|
 | AdminShell | ORINDLE staff-workspace identity, grouped navigation, breadcrumbs, main slot and private footer | Wide rail / tablet-mobile disclosure; explicit access-unavailable marker | Named landmarks, skip link, `aria-current`, menu button with `aria-expanded`/`aria-controls`; not an auth boundary |
 | AdminPage | Page-specific task hierarchy, private route title/summary and task grouping | Overview, directory/queue, record detail, settings/configuration, audit and health | One H1, fluid density, narrow-screen stacked content |
 | AdminUnavailablePanel | Truthful unavailable/access boundary; says absence of integration is not an empty result | No session/API; no health probes; no confirmed data | Concise heading/body, non-color information icon, no fake zero/green status |
