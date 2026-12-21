@@ -74,3 +74,32 @@ Use `docs/design/PROMPT_6_DASHBOARD_HANDOFF.md`. Key blocking work: real session
 ## Stage 1 and 2 history
 
 Earlier validation outcomes for public routes and auth UI are historical and do not validate Stage 3. Stage 1 public pages and Stage 2 auth routes remain frontend-focused; auth forms do not authenticate or create sessions. Consult `MEMORY.md`, `DECISIONS.md`, `ROUTE_INVENTORY.md`, page specs, and the full binding design skill source before the next stage.
+
+## Stage 5 — Legal and System Frontend (2026-12-20)
+
+### Completed in this stage
+- Added seven requested legal/policy routes: `/terms`, `/privacy`, `/cookies`, `/refund-policy`, `/prohibited-items`, `/community-guidelines`, `/grievance`. They display an explicit unavailable notice (not placeholder policy text), are `noindex,nofollow`, and are not added to the sitemap.
+- Added static system/recovery routes for unauthorized/access unverified, session status, maintenance/service status, listing unavailable, rate-limit unconfirmed, checkout success/pending/failed status, and email send/verified/expired/failed states. Root and route App Router error boundaries provide recovery UI. No status is asserted without a source of truth.
+- Extended Help, Safety Tips, Contact, Not Found, Auth Error and Session State design specs in place. Created one separate 18-part design spec per each of 20 new legal/system routes or states.
+- Added design research sources/limitations, component catalog entries, legal-route inventory, publication blockers, owner fact checklist and detailed Prompt 6 handoff.
+- Contact API remains explicit 503. No user-visible message delivery or grievance acceptance is claimed.
+
+### Blocked / not implemented
+- Seven policy texts are not published. Entity identity/jurisdiction, counsel-approved terms, privacy/data map and retention, cookie/vendor inventory, refund/subscription lifecycle, prohibited-item/community rules, grievance officer/contact/process/timelines all require owner facts and qualified counsel. See `docs/design/LEGAL_PUBLICATION_BLOCKERS.md`.
+- No auth/session/authorization, listing state, email provider/token verification, payment provider/webhook, rate limiter, service health source, contact persistence/delivery or grievance intake is connected. Checkout success page expressly does not confirm payment, activation or receipt.
+- Complete DPDP Rules/corrigendum/current law and applicability review remain incomplete. Consumer Affairs e-commerce rules PDF retrieval returned HTTP 500; underlying text and applicability are unverified. No legal applicability conclusion or grievance deadline appears in product UI.
+
+### Validation state for Stage 5
+- At the time of this status entry, typecheck/lint/build, route smoke tests and `git diff --check` are **not yet run** for Stage 5.
+- Required viewport review at 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800, keyboard/screen-reader audit, accessibility conformance and legal counsel review are not performed. Do not claim responsive/accessibility conformance or launch readiness.
+- Prompt 6 handoff: `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.
+
+### Stage 5 post-implementation validation update (2026-12-20)
+- `npm ci`: passed; 342 packages audited, zero vulnerabilities reported.
+- `npm run typecheck`: passed.
+- `npm run lint`: passed.
+- `npm run build`: passed on Next.js 15.5.31; all 73 static pages generated and new routes compiled.
+- All 20 new Stage 5 specifications checked for exactly 18 numbered sections.
+- Production-server HTTP smoke checks: legal/system routes returned expected 200; unknown route returned 404; routes rendered their H1 and noindex metadata; all seven legal routes were absent from sitemap; `/api/contact` POST returned 503.
+- `git diff --check`: passed.
+- **Still unverified:** Browser visual review, six viewport checks, keyboard/screen reader audit, accessibility conformance, legal counsel review, legal applicability, owner facts, backend/provider integrations, production runtime/cookie inventory, and launch readiness.

@@ -84,3 +84,8 @@ No session data or sign-out endpoint currently exists. Prompt 6 owns Supabase co
 Known: no auth provider, session, protected data, sign-out implementation, or roles. Assumptions: Supabase SSR may be integrated at Prompt 6 after provider project is enabled/configured. Open: absolute/idle expiry, refresh strategy, revocation guarantees, role model, cache invalidation, simultaneous tabs and support procedure. Status: documentation and generic presentation only; no session handling or route has been added.
 
 **Research limitations:** guidance is not substitute for task-specific user testing. Supabase/Vercel connectors are off in this workspace; no provider project was inspected or changed.
+
+## Prompt 5 extension — dedicated expiry state route
+- `/session-expired` is a separate stable informational route, but it does not observe, terminate, refresh or verify a session. It says the session state is unavailable.
+- `/unauthorized` similarly does not grant or deny actual access. Prompt 6 must implement every authorization check on the server and map only safe, non-enumerating states to these pages.
+- The dedicated design document is `SESSION_EXPIRED_DESIGN.md`.

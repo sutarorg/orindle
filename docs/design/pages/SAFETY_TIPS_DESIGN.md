@@ -96,3 +96,8 @@ No claim ORINDLE guarantees or verifies transaction/seller; no legal or financia
 - **Assumptions:** the supplied ORINDLE design skill is the visual source of truth; responsive rules are implemented from the system tokens.
 - **Open dependencies:** live taxonomy/listing APIs, authentication, user privacy settings, CMS content and production SEO policy as applicable.
 - **Status:** public frontend scaffold implemented with honest empty/unavailable states; data-backed behavior remains blocked on Prompt 6 integrations. Visual QA and browser accessibility audit must be performed after running the app; no claim of launch readiness.
+
+## Prompt 5 extension — policy and reporting limits
+- Cross-link `/prohibited-items`, `/community-guidelines` and `/grievance` only as pages whose policy/process text is currently unavailable; do not summarize unapproved rules or promise reporting, moderation, escalation or response timelines.
+- Existing safety advice remains general guidance, not an ORINDLE enforcement feature or guarantee. Listing/report states must not imply the platform has reviewed a case.
+- Contact submission currently fails with 503; no complaint or report delivery is confirmed. See the legal publication blockers and Prompt 6 handoff.

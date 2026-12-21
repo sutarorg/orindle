@@ -84,3 +84,8 @@ No auth API or trusted session state. Only a fixed `reason` enum selects static 
 Known: no session or permission service exists. Assumptions: query enum is UX routing only and untrusted. Open: exact error classes, support workflow, lockout policy and revocation events. Status: implemented safe presentation; permission/access enforcement remains Prompt 6/backend.
 
 **Research limitations:** guidance is not substitute for task-specific user testing. Supabase/Vercel connectors are off in this workspace; no provider project was inspected or changed.
+
+## Prompt 5 extension — session and authorization language
+- `/unauthorized` and `/session-expired` do not perform authorization or confirm a live session expiry. Preserve non-enumerating language and no raw provider/token values.
+- Email verification states `/email/verification-sent`, `/email/verified`, `/email/expired`, `/email/failed` never claim delivery, validity or account mutation. Auth provider, email sender and callback remain unconnected.
+- See individual 18-part specs and `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.

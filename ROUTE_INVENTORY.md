@@ -72,3 +72,30 @@ Shared shell: `DASHBOARD_SHELL_DESIGN.md`. Deactivation state: `DASHBOARD_DEACTI
 | `/admin/system-health` | Implemented unavailable preview | `ADMIN_SYSTEM_HEALTH_DESIGN.md` | AdminShell, unknown/no probes | No health integrations |
 
 Shell spec: `docs/design/pages/ADMIN_SHELL_DESIGN.md`. Typed proposals: `lib/admin-contracts.ts`, `lib/admin-pages.ts`. Prompt 6 handoff: `docs/design/PROMPT_6_ADMIN_HANDOFF.md`. Every admin route is noindex and absent from public sitemap, but frontend navigation and metadata are not authorization. No route has a connected staff identity, API, real query or working operational mutation.
+
+## Stage 5 — legal, policy and system/recovery frontend (2026-12-20)
+
+| Route | Page | State / constraint | Design spec |
+|---|---|---|---|
+| `/terms` | Terms of Service | Unavailable; noindex; publication blocked | `TERMS_DESIGN.md` |
+| `/privacy` | Privacy Policy | Unavailable; noindex; data map/counsel blocked | `PRIVACY_DESIGN.md` |
+| `/cookies` | Cookie Policy | Unavailable; noindex; runtime inventory blocked | `COOKIES_DESIGN.md` |
+| `/refund-policy` | Refund/cancellation | Unavailable; noindex; provider/owner/counsel blockers | `REFUND_POLICY_DESIGN.md` |
+| `/prohibited-items` | Prohibited items | Unavailable; noindex; approved policy blocked | `PROHIBITED_ITEMS_DESIGN.md` |
+| `/community-guidelines` | Community guidelines | Unavailable; noindex; moderation policy blocked | `COMMUNITY_GUIDELINES_DESIGN.md` |
+| `/grievance` | Grievance redressal | Unavailable; noindex; verified contact/process/counsel blocked | `GRIEVANCE_DESIGN.md` |
+| `/unauthorized` | Access status | Cannot verify access; UI is not authorization | `UNAUTHORIZED_DESIGN.md` |
+| `/session-expired` | Session status | Cannot verify expiry or mutate session | `SESSION_EXPIRED_DESIGN.md` |
+| `/maintenance` | Service status | No live monitoring connection | `MAINTENANCE_DESIGN.md` |
+| `/listing-unavailable` | Listing status | No listing lookup or removal/sold claim | `LISTING_UNAVAILABLE_DESIGN.md` |
+| `/rate-limited` | Rate-limit status | No limiter/countdown/retry-after contract | `RATE_LIMITED_DESIGN.md` |
+| `/checkout/success` | Payment return | Explicitly does not verify payment/activation | `CHECKOUT_SUCCESS_DESIGN.md` |
+| `/checkout/pending` | Payment return | No provider/webhook status | `CHECKOUT_PENDING_DESIGN.md` |
+| `/checkout/failed` | Payment return | No provider result/charge assertion | `CHECKOUT_FAILED_DESIGN.md` |
+| `/email/verification-sent` | Email state | No delivery confirmation | `EMAIL_SENT_DESIGN.md` |
+| `/email/verified` | Email state | No token validation/account mutation | `EMAIL_VERIFIED_DESIGN.md` |
+| `/email/expired` | Email state | No token validity/expiry check | `EMAIL_EXPIRED_DESIGN.md` |
+| `/email/failed` | Email state | No delivery result | `EMAIL_FAILED_DESIGN.md` |
+| `app/error.tsx`, `app/global-error.tsx` | Route/root error boundaries | Safe fallback, no operation result asserted | `GLOBAL_ERROR_DESIGN.md` |
+
+Seven legal routes remain noindex and excluded from `app/sitemap.ts`. The `/api/contact` route remains 503. Policy routes do not publish boilerplate or legal conclusions. System routes are static informational states; Prompt 6 must provide server-authoritative auth, payment, email, listing, service health, rate limiting and contact/grievance integrations. Source limitations and publication gate: `docs/design/LEGAL_PUBLICATION_BLOCKERS.md`; integration work: `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.

@@ -95,3 +95,9 @@ No unsupported response-time/SLA/policy promises; avoid saying unsupported featu
 - **Assumptions:** the supplied ORINDLE design skill is the visual source of truth; responsive rules are implemented from the system tokens.
 - **Open dependencies:** live taxonomy/listing APIs, authentication, user privacy settings, CMS content and production SEO policy as applicable.
 - **Status:** public frontend scaffold implemented with honest empty/unavailable states; data-backed behavior remains blocked on Prompt 6 integrations. Visual QA and browser accessibility audit must be performed after running the app; no claim of launch readiness.
+
+## Prompt 5 extension — legal and system recovery coverage
+- Keep Help answers aligned with `/terms`, `/privacy`, `/cookies`, `/refund-policy`, `/prohibited-items`, `/community-guidelines` and `/grievance`; each is currently an explicit unavailable notice, not an adopted policy.
+- Distinguish `/unauthorized`, `/session-expired`, `/maintenance`, `/listing-unavailable`, `/rate-limited`, payment and email state pages as frontend uncertainty only. Do not represent them as live backend determinations.
+- Contact form still reaches an endpoint that returns HTTP 503; no submission success or grievance receipt may be promised. See `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.
+- New research and legal publication blockers: `docs/design/DESIGN_RESEARCH_INDEX.md` and `docs/design/LEGAL_PUBLICATION_BLOCKERS.md`.
