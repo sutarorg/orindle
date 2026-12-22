@@ -1,5 +1,8 @@
 # ORINDLE Public Stage — Page Design Manifest
 
+> 2026-12-22: routes are now server-backed. Per-page design notes describe layout intent; their "unavailable/preview" statements are historical. Current behaviour: `docs/repair/ROUTE_BY_ROUTE_AUDIT.md`.
+
+
 This stage covers 17 public routes. Each listed route has a separate design specification following the 18-part template. Dynamic routes have explicit empty/unavailable behavior until a real data source exists.
 
 | File | Route | Page | Current state |

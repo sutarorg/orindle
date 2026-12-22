@@ -1,5 +1,8 @@
 # Legal/policy publication blockers — Prompt 5
 
+> 2026-12-22: the app now has accounts, listings, uploads, enquiries, support records, view counts (keyed IP/UA hashes) and essential session cookies. Policy text was updated factually and is still an unapproved draft, `noindex`. Statements below that nothing is connected are historical; the required facts and publication gate still apply.
+
+
 **Status:** User-facing policy summaries are now present on the seven routes, using repository facts and the owner-provided no-refunds rule and 1–4 hour support-response target. They remain noindex and excluded from the sitemap. This checklist is still an owner/counsel intake document, not legal advice or a conclusion about which laws apply; do not represent the current summaries as counsel-approved or fully adopted legal terms until missing facts are supplied, validated and reviewed.
 
 ## Facts required from the product owner

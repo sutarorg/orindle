@@ -1,0 +1,21 @@
+# Owner actions
+
+Enter secrets only in the hosting and provider dashboards, never in chat or Git.
+
+## To get a staging site
+1. **Supabase**: create a staging project; apply `supabase/migrations/` in order (`supabase db push`); confirm bucket `listing-media` is private.
+2. Supabase Auth: require email confirmation; minimum password length 10; set Site URL and allow `<SITE_URL>/auth/callback`; configure your own SMTP (for Resend). Recommended templates link to `<SITE_URL>/auth/confirm?token_hash={{ .TokenHash }}&type=email` (recovery: `type=recovery`), which also works across devices.
+3. **Vercel** (or any Node host): set the variables in `.env.example` (`APP_ENV=staging`).
+4. Schedule `GET /api/cron/outbox` every few minutes with `Authorization: Bearer <CRON_SECRET>`. Without it, failed email is not retried and listings do not expire.
+5. **Resend**: verify the sending domain; add a webhook to `/api/webhooks/resend`.
+6. Register your account, verify it, then run `supabase/scripts/grant-staff.sql`.
+7. In `/admin/settings` set listing duration and grievance timings.
+8. Run the smoke checks: register, verify, post, approve, enquire, contact, reset; repeat the two-user access checks.
+
+## Decisions
+- Legal entity, addresses, customer care and grievance officer (env variables).
+- Counsel approval of all policy text; statutory classification; E-Commerce Amendment Rules 2026 (in force **1 January 2027**).
+- GST display, renewal/cancel/downgrade/expiry rules; written payment-provider approval for this model.
+- Whether 3 listings is the right threshold for indexing city/category pages.
+- Retention periods and account-erasure procedure.
+- Confirm ownership of orindle.com.

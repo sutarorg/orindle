@@ -16,3 +16,10 @@ Risk priority: authorization/data exposure > data loss > false success > functio
 
 ## Constraints
 No hosted Supabase (connector off), no Docker, no GoTrue/PostgREST binaries. Local verification uses real PostgreSQL plus a **test double** for the Supabase Auth and Storage HTTP APIs (`tests/support/`). Anything that depends on the real services stays BLOCKED.
+
+## Outcome (2026-12-22)
+Implemented: schema/RLS, auth, profiles, listings and uploads, search, favourites, enquiries, support, email outbox, staff console, SEO basics, headers/CSP, tests, CI.
+Not done: payments, MFA, change-email, avatars, staging, backup/restore, before screenshots. See `KNOWN_LIMITATIONS.md`.
+
+## Architecture
+Next.js server rendering and Server Actions -> `lib/server` -> PostgreSQL (direct connection, `SET LOCAL ROLE` for RLS) plus Supabase Auth and private Storage. Contracts are the SQL functions in `supabase/migrations/`; errors are `ORD:<code>`, mapped in `lib/errors.ts`.

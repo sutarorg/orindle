@@ -1,5 +1,9 @@
 # ORINDLE Shared Project Memory
 
+## Current state (2026-12-22) — read first; older sections are history
+Server-backed app on `arena/c8297d56-orindle`. Writes go only through SQL functions in `supabase/migrations/` (edit by new forward migration once applied anywhere). Tests: `npm test`, `test:db`, `test:e2e`. No hosted services verified. Gaps: `docs/repair/KNOWN_LIMITATIONS.md`. Font priority is Manrope, Inter, Plus Jakarta Sans.
+
+
 ## Product
 - ORINDLE is an India-first all-category classifieds marketplace, direct buyer/seller transaction model; it is not cart/checkout commerce.
 - Buyers browse/contact free; ORINDLE takes no commission on completed sales.

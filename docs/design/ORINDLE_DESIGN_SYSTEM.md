@@ -30,7 +30,7 @@ Operational implementation of the supplied **Orindal-Inspired Universal UI Desig
 Lime must never be small body text on white. On lime use dark forest/text foregrounds. Pair status color with text or an icon. Where exact supplied values do not attain WCAG contrast in a specific pairing, retain the forest/lime identity and use a documented darker semantic foreground or alternate neutral treatment.
 
 ### Typography
-Primary family: Plus Jakarta Sans (self-hosted variable font), then Inter and a neutral sans-serif fallback. Match the uploaded Orindal homepage reference’s rounded geometric sans; use one family. Use one family. Labels/metadata 12–14px; body 15–17px; H1 40–62px responsive; H2 26–40px; H3 18–22px; long-form 16–18px with generous leading. Headings should be concise and scan-friendly.
+Primary family: Manrope (self-hosted variable font), then Inter, Plus Jakarta Sans and a neutral sans-serif fallback. Match the uploaded Orindal homepage reference’s rounded geometric sans; use one family. Use one family. Labels/metadata 12–14px; body 15–17px; H1 40–62px responsive; H2 26–40px; H3 18–22px; long-form 16–18px with generous leading. Headings should be concise and scan-friendly.
 
 ### Spacing, layout, shape
 4px spacing base; prefer consistent increments. Content max width approximately 1240px. Desktop gutters approximately 32px; mobile 18px. Section rhythm starts around 64px desktop / 40px mobile, tuned to density. Radii 8/12/16/20/24/28–32px and pill. Fine neutral borders; restrained shadows. Transition 160–220ms; honor reduced motion.
@@ -75,7 +75,7 @@ The former seller `/dashboard/**` shell and sidebar have been removed. Its page 
 
 ## Stage 4 — staff operations workspace
 
-- Admin is a distinct internal operations archetype, not the public marketing site or seller account dashboard. Reuse the same ORINDLE wordmark, Plus Jakarta Sans, forest/lime/white/neutral tokens, radii and focus language. Keep operational density compact, with grouped persistent navigation and readable work queues rather than oversized promotional hero sections.
+- Admin is a distinct internal operations archetype, not the public marketing site or seller account dashboard. Reuse the same ORINDLE wordmark, Manrope, forest/lime/white/neutral tokens, radii and focus language. Keep operational density compact, with grouped persistent navigation and readable work queues rather than oversized promotional hero sections.
 - Shell: sticky forest topbar; white grouped left rail at wide widths; neutral fluid workspace; clear page title, breadcrumb and access status. At tablet/mobile, use a visible keyboard-operable disclosure nav; content reflows rather than shrinking desktop tables into an unreadable strip.
 - State copy distinguishes `loading`, authorized `empty`, `partial`, `unavailable`, `unauthenticated`, `forbidden`, `not found`, stale and conflict. Unavailable service/session is not a zero record count. Show freshness/source only from verified API responses.
 - Do not present sample staff, operational totals, green health badges, rows, notifications, message history, approved moderation, subscription/payment/refund outcomes or success. No actual API/session/probe exists in Stage 4.
