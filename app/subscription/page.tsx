@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Check, Info } from 'lucide-react';
+import { AccountShell } from '@/components/page-shell';
 import { pricing } from '@/lib/marketplace';
-import { withReturnPath } from '@/lib/auth';
+import { requireViewer } from '@/lib/server/session';
+import { asViewer } from '@/lib/server/db';
 
 export const metadata: Metadata = { title: 'Subscription', robots: { index: false, follow: false } };
-
-export default function SubscriptionPage() {
-  return <>
-    <section className="page-intro account-intro"><div className="container page-heading"><span className="eyebrow">SELLER ACCOUNT</span><h1>Subscription</h1><p>Plan terms and service availability.</p></div></section>
-    <section className="page-body"><div className="container subscription-page">
-      <div className="notice" role="status"><Info size={18} aria-hidden="true"/><p><strong>Subscription management unavailable.</strong> There is no verified account plan or billing provider connected. These published plan terms do not confirm your current plan or any payment.</p></div>
-      <div className="pricing-grid subscription-plan-grid">{pricing.map((plan) => <article className={`plan-card ${plan.emphasis ? 'featured' : ''}`} key={plan.name}><h2>{plan.name}</h2><p className="plan-price">{plan.price} <small>/ {plan.cadence}</small></p><ul>{plan.benefits.map((benefit) => <li key={benefit}><Check size={17} aria-hidden="true"/><span>{benefit}</span></li>)}</ul></article>)}</div>
-      <div className="account-unavailable-actions"><Link className="button button-outline" href={withReturnPath('/login', '/subscription')}>Sign in</Link><Link className="text-link" href="/pricing">Full plan details</Link></div>
-      <p className="account-auth-note">Authentication, checkout, cancellation, billing records, and Premium activation are not connected. Premium is never activated from a browser redirect.</p>
-    </div></section>
-  </>;
+export default async function SubscriptionPage() {
+  const viewer = await requireViewer('/subscription');
+  const [plan] = await asViewer(viewer, (q) => q<{ plan: string; quota: number; active_count: number }>('select * from public.my_plan()'));
+  return <AccountShell current="/subscription" title="Subscription">
+    <div className="content-panel"><h2>Current plan: {plan!.plan === 'premium' ? 'Premium' : 'Free'}</h2><p>{plan!.active_count} of {plan!.quota} active listings used.</p></div>
+    <div className="notice" role="status"><p><strong>Premium checkout is not open.</strong> No payment provider has approved this service yet, so nothing can be charged.</p></div>
+    <div className="pricing-grid subscription-plan-grid">{pricing.map((p) => <article className={`plan-card ${p.emphasis ? 'featured' : ''}`} key={p.name}><h2>{p.name}</h2><p className="plan-price">{p.price} <small>/ {p.cadence}</small></p><ul>{p.benefits.map((b) => <li key={b}>{b}</li>)}</ul></article>)}</div>
+    <p><Link className="text-link" href="/billing">Billing history</Link></p>
+  </AccountShell>;
 }

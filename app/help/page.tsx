@@ -14,7 +14,7 @@ export default function HelpPage() {
       <div className="container page-heading">
         <span className="eyebrow">Help</span>
         <h1>How can we help?</h1>
-        <p>Clear answers about current ORINDLE plans and the marketplace.</p>
+        <p>Clear answers about ORINDLE plans and the marketplace.</p>
       </div>
     </section>
     <section className="page-body">
@@ -26,7 +26,7 @@ export default function HelpPage() {
           </details>)}
         </div>
         <div className="notice" style={{ marginTop: 22 }}>
-          <p>For another question, <Link href="/contact"><strong>visit the contact page</strong></Link>. Contact processing is not yet connected.</p>
+          <p>For another question, <Link href="/contact"><strong>visit the contact page</strong></Link>.</p>
         </div>
       </div>
     </section>

@@ -1,5 +1,17 @@
 # ORINDLE Build Status — Seller Dashboard Retirement & Unified Marketplace UX (in progress)
 
+## Current status (2026-12-22) — supersedes every section below
+
+| Area | State |
+|---|---|
+| Typecheck, lint, unit, database, build, audit | PASS |
+| Browser journeys | PASS locally and in CI at 5659c60; two earlier CI failures, see RELEASE_EVIDENCE |
+| Hosted Supabase, email delivery, staging, backup/restore | NOT RUN (BLOCKED on owner accounts) |
+| Payments, legal approval | BLOCKED |
+
+Overall: INCOMPLETE and not launch ready. Details: `docs/repair/`. Text below is history and describes the earlier frontend-only preview.
+
+
 Date: 2026-12-20 (UTC)
 
 ## Implemented migration

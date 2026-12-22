@@ -1,29 +1,27 @@
 # ORINDLE
 
-ORINDLE is an India-first, all-category direct classifieds marketplace. The seller `/dashboard/**` preview has been retired in favor of marketplace-first routes (`/post-ad`, `/my-listings`, `/favourites`, `/enquiries`, `/profile`, `/subscription`, `/billing`, `/analytics`, `/settings`) and permanent legacy redirects. Authentication and seller pages remain unavailable previews because backend data, protected sessions, listings, storage and payment services are not connected. The separate `/admin/**` staff preview is unchanged. Stage 6 groundwork and launch blockers are recorded in `BUILD_STATUS.md`.
+India-first direct classifieds: accounts, moderated listings with photos, search, enquiries, support and a staff console. Payments are not enabled. **Not yet launch ready**; see `docs/repair/RELEASE_EVIDENCE.md`.
 
-## Run locally
+## Run
 
 ```bash
-npm install
+npm ci
+cp .env.example .env.local   # fill in a Supabase project; without it only public pages work
 npm run dev
-
-# Run unit tests
-npm test
 ```
 
-## Project guidance
+## Verify
 
-- Design source: `docs/design/ORINDAL_DESIGN_SKILL_SOURCE.md`
-- Operational design system: `docs/design/ORINDLE_DESIGN_SYSTEM.md`
-- Public route inventory: `ROUTE_INVENTORY.md`
-- Stage status and handoff: `BUILD_STATUS.md`
-- Product decisions: `DECISIONS.md`
-- Stage 6 research and applied decisions: `docs/design/STAGE_6_RESEARCH_AND_DECISIONS.md`
-- Backend architecture and proposed API contracts: `docs/design/STAGE_6_ARCHITECTURE_AND_API.md`
-- Deployment, rollback and launch gates: `docs/design/STAGE_6_DEPLOYMENT_AND_LAUNCH_GATES.md`
-- Seller route migration and backend capability audit: `docs/design/SELLER_DASHBOARD_RETIREMENT_PLAN.md`
+```bash
+npm run typecheck && npm run lint && npm test
+npm run test:db                    # embedded PostgreSQL, no Docker
+npm run build && npm run test:e2e  # test stand-ins for Auth, Storage and email
+```
 
-Do not add fake listings or secrets. Environment keys belong in the secure environment manager; `.env.example` is documentation only.
+Set `CHROME_PATH` to use an installed browser. Setup and launch steps: `docs/repair/OWNER_ACTIONS_REQUIRED.md`.
 
-Admin frontend preview: the `/admin` routes are an unconnected staff-operations UI only. They are not authenticated or authorized and must not receive private data until Prompt 6 adds server-side identity, role checks, data access and audit. See `docs/design/PROMPT_6_ADMIN_HANDOFF.md`.
+## Guidance
+- Design authority: `docs/design/ORINDAL_DESIGN_SKILL_SOURCE.md`
+- Security, tests, limits, compliance: `docs/repair/`
+- Status and decisions: `BUILD_STATUS.md`, `DECISIONS.md`, `ROUTE_INVENTORY.md`
+- `docs/design/STAGE_6_*`, `PROMPT_6_*` and older page notes are historical.

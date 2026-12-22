@@ -1,0 +1,49 @@
+import { NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
+import { asService, asViewer } from '@/lib/server/db';
+import { isConfigured } from '@/lib/server/env';
+import { limit, sameOrigin } from '@/lib/server/request';
+import { getViewer } from '@/lib/server/session';
+import { MAX_UPLOAD_BYTES, processPhoto } from '@/lib/server/images';
+import { supabaseAdmin } from '@/lib/supabase/server';
+import { errorCode, errorMessage } from '@/lib/errors';
+import { logError } from '@/lib/server/log';
+import { uuid } from '@/lib/validation';
+
+const reply = (status: number, message: string, extra: object = {}) => NextResponse.json({ message, ...extra }, { status, headers: { 'Cache-Control': 'no-store' } });
+const STATUS: Record<string, number> = { not_found: 404, not_editable: 409, photo_limit: 409, invalid_image: 415, rate_limited: 429, account_inactive: 403 };
+
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!sameOrigin(request)) return reply(403, 'Cross-site uploads are not accepted.');
+  if (!isConfigured()) return reply(503, errorMessage(new Error('ORD:unavailable')));
+  const viewer = await getViewer();
+  if (!viewer) return reply(401, 'Sign in to continue.');
+  if (!viewer.verified) return reply(403, 'Verify your email first.');
+  const listing = uuid.safeParse((await params).id);
+  if (!listing.success) return reply(404, errorMessage(new Error('ORD:not_found')));
+  if (Number(request.headers.get('content-length') ?? Infinity) > MAX_UPLOAD_BYTES + 64_000) return reply(413, 'Each photo must be 8 MB or smaller.');
+  const paths: string[] = [];
+  const bucket = () => supabaseAdmin().storage.from('listing-media');
+  try {
+    await limit(`upload:${viewer.id}`, 60, 3600);
+    // Ownership is checked before any bytes are stored; attach_image checks again under lock.
+    const owned = await asViewer(viewer, (q) => q('select 1 from public.listings where id = $1 and owner_id = $2', [listing.data, viewer.id]));
+    if (!owned.length) throw new Error('ORD:not_found');
+    const file = (await request.formData()).get('photo');
+    if (!(file instanceof File)) throw new Error('ORD:invalid_image');
+    const photo = await processPhoto(Buffer.from(await file.arrayBuffer()));
+    const stem = `${viewer.id}/${listing.data}/${randomUUID()}`;
+    for (const [path, data] of [[`${stem}.webp`, photo.full], [`${stem}-thumb.webp`, photo.thumb]] as const) {
+      const { error } = await bucket().upload(path, data, { contentType: 'image/webp', upsert: false });
+      if (error) throw new Error('ORD:unavailable');
+      paths.push(path);
+    }
+    const [row] = await asService((q) => q<{ id: string }>('select private.attach_image($1,$2,$3,$4,$5,$6,$7) as id', [viewer.id, listing.data, paths[0], paths[1], photo.width, photo.height, photo.bytes]));
+    return reply(201, 'Photo uploaded.', { id: row!.id });
+  } catch (error) {
+    if (paths.length) await bucket().remove(paths).catch((e) => logError('upload-cleanup', e));
+    const code = errorCode(error);
+    if (code === 'unknown' || code === 'unavailable') logError('upload', error);
+    return reply(STATUS[code] ?? 503, code === 'unknown' ? 'The photo was not saved. Please try again.' : errorMessage(error));
+  }
+}

@@ -45,3 +45,11 @@
 | D-40 | Render only the public/signed-out header until a server-verified auth session exists; route Post an Ad through registration with safe `next=/post-ad`. | No Supabase/auth provider or session exists; Next.js auth guidance. | Implemented signed-out header; authenticated state blocked |
 | D-41 | Listing composer may show local-only category/form/photo-preview steps but must label them unsaved and disable publish/upload. | No listing API, taxonomy attributes/condition enum, state-city dataset, Storage, moderation or quota implementation exists. | Implemented local-only wizard; persistence blocked |
 | D-42 | Canonical seller account URLs use explicit noindex unavailable states, not the old seller shell. | No auth, owner-scoped APIs, favourites, messaging, billing, analytics or preferences data service exists. | Implemented safe route surfaces |
+| D-43 | The browser never calls Supabase; server renders and writes. | Keeps sessions httpOnly. | Implemented 2026-12-22 |
+| D-44 | Writes only through SECURITY DEFINER functions; RLS for reads. | One enforcement point. | Implemented |
+| D-45 | Edits to reviewed content, and new photos, require review again. | No unreviewed public content. | Implemented |
+| D-46 | Active quota counts pending and published listings. | Prevents queue flooding. | Implemented; owner may revise |
+| D-47 | Sponsored is a separate labelled block of at most 3; organic order unaffected. | Transparent ranking. | Implemented |
+| D-48 | City/category pages are indexed only with 3+ published listings. | No thin pages. | Threshold needs owner confirmation |
+| D-49 | Duration and grievance timings are unset until the owner decides. | Do not invent policy. | Open |
+| D-50 | Manrope first, superseding earlier Plus Jakarta preference. | Binding design source. | Implemented |

@@ -11,6 +11,7 @@ type Props = {
   max?: string;
   sort?: string;
   fixedCategory?: boolean;
+  children?: React.ReactNode;
 };
 
 function clearHref({ query, city, category, fixedCategory }: Props) {
@@ -23,7 +24,7 @@ function clearHref({ query, city, category, fixedCategory }: Props) {
 }
 
 export function ListingFilters(props: Props) {
-  const { query = '', city = '', category = '', condition = '', min = '', max = '', sort = 'newest', fixedCategory = false } = props;
+  const { query = '', city = '', category = '', condition = '', min = '', max = '', sort = 'newest', fixedCategory = false, children } = props;
   const categoryName = categories.find((item) => item.slug === category)?.name;
 
   return <form action="/search" className="listing-layout">
@@ -53,10 +54,9 @@ export function ListingFilters(props: Props) {
     <section className="listing-results" aria-label="Listing results">
       <div className="results-toolbar">
         <div><span className="results-kicker">Marketplace</span><h2>Listings</h2></div>
-        <label className="sort-control"><span>Sort by</span><span className="select-wrap"><select name="sort" defaultValue={sort}><option value="newest">Recently added</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select><ChevronDown size={15} aria-hidden="true" /></span></label>
+        <label className="sort-control"><span>Sort by</span><span className="select-wrap"><select name="sort" defaultValue={sort}>{query && <option value="relevance">Best match</option>}<option value="newest">Recently added</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select><ChevronDown size={15} aria-hidden="true" /></span></label>
       </div>
-      <div className="inventory-note"><span className="inventory-dot" aria-hidden="true" /><p>Live listings are not connected yet. Results will appear here when marketplace data is available.</p></div>
-      <div className="listing-empty-wrap"><div className="empty-state"><span className="empty-icon"><SlidersHorizontal size={21} /></span><h3>No listings to show yet</h3><p>Try adjusting your filters, or browse categories while live listings are being connected.</p><Link className="text-link" href="/categories">Explore categories <span aria-hidden="true">→</span></Link></div></div>
+      {children}
     </section>
   </form>;
 }

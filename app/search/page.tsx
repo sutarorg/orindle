@@ -1,42 +1,24 @@
 import type { Metadata } from 'next';
 import { SearchBox } from '@/components/site';
 import { ListingFilters } from '@/components/listing-filters';
+import { SearchResults } from '@/components/search-results';
+import { parseSearch } from '@/lib/search-params';
 
-export const metadata: Metadata = {
-  title: 'Search listings',
-  description: 'Search local classifieds by keyword and location.',
-  robots: { index: false, follow: true },
-};
+export const metadata: Metadata = { title: 'Search listings', description: 'Search local classifieds by keyword and location.', robots: { index: false, follow: true } };
 
-type Props = {
-  searchParams: Promise<{ q?: string; city?: string; category?: string; condition?: string; min?: string; max?: string; sort?: string }>;
-};
-
-export default async function SearchPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const heading = params.q ? `Results for “${params.q}”` : 'Find something nearby';
-
+export default async function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const f = parseSearch(await searchParams);
   return <>
-    <section className="page-intro search-intro">
-      <div className="container page-heading search-heading">
-        <span className="eyebrow">Search ORINDLE</span>
-        <h1>{heading}</h1>
-        <p>Search the marketplace by keyword and location. Your search stays in the page address so you can return to it later.</p>
-        <SearchBox city={params.city ?? ''} query={params.q ?? ''} category={params.category ?? ''} />
-      </div>
-    </section>
-    <section className="page-body listing-page-body">
-      <div className="container">
-        <ListingFilters
-          query={params.q}
-          city={params.city}
-          category={params.category}
-          condition={params.condition}
-          min={params.min}
-          max={params.max}
-          sort={params.sort}
-        />
-      </div>
-    </section>
+    <section className="page-intro search-intro"><div className="container page-heading search-heading">
+      <span className="eyebrow">Search ORINDLE</span>
+      <h1>{f.q ? `Results for “${f.q}”` : 'Find something nearby'}</h1>
+      <p>Search by keyword and location. Your search stays in the page address so you can return to it later.</p>
+      <SearchBox city={f.city} query={f.q} category={f.category} />
+    </div></section>
+    <section className="page-body listing-page-body"><div className="container">
+      <ListingFilters key={JSON.stringify(f)} query={f.q} city={f.city} category={f.category} condition={f.condition} min={f.min} max={f.max} sort={f.sort}>
+        <SearchResults filters={f} />
+      </ListingFilters>
+    </div></section>
   </>;
 }

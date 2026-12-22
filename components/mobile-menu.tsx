@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 
-export function MobileMenu({ postAdHref }: { postAdHref: string }) {
+export function MobileMenu({ postAdHref, signedIn = false }: { postAdHref: string; signedIn?: boolean }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export function MobileMenu({ postAdHref }: { postAdHref: string }) {
         <Link href="/pricing" onClick={closeMenu}>Pricing</Link>
         <Link href="/how-it-works" onClick={closeMenu}>How it works</Link>
         <Link href="/contact" onClick={closeMenu}>Contact</Link>
-        <Link href="/login" onClick={closeMenu}>Login</Link>
+        <Link href={signedIn ? '/my-listings' : '/login'} onClick={closeMenu}>{signedIn ? 'My account' : 'Login'}</Link>
         <Link href={postAdHref} onClick={closeMenu}>Post an Ad</Link>
       </nav>
     </details>
