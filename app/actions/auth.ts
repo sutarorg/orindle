@@ -5,10 +5,10 @@ import { safeReturnPath } from '@/lib/auth';
 import { supabaseServer } from '@/lib/supabase/server';
 import { env, isConfigured } from '@/lib/server/env';
 import { keyedHash, limit, visitor } from '@/lib/server/request';
+import { approvedPolicy } from '@/lib/server/policy';
 import type { ActionState } from '@/components/action-form';
 import { fields, run } from './shared';
 
-const NOTICE_VERSION = '2026-12-22-draft';
 
 async function guard(kind: string, address?: string) {
   if (!isConfigured()) throw new Error('ORD:unavailable');
@@ -25,11 +25,14 @@ export async function register(_: ActionState, form: FormData): Promise<ActionSt
     if (secret !== data.confirm) return { ok: false, message: 'The passwords do not match.' };
     if (data.consent !== 'on') return { ok: false, message: 'Confirm that you have read the Terms and Privacy notice.' };
     await guard('register', address);
+    // Staging and production accept accounts only against the approved text that is actually deployed.
+    const version = await approvedPolicy();
+    if (!version && ['staging', 'production'].includes(env().appEnv)) return { ok: false, message: 'Registration is not open yet. No account was created.' };
     const supabase = await supabaseServer();
     const next = safeReturnPath(data.next);
     const { error } = await supabase.auth.signUp({
       email: address, password: secret,
-      options: { data: { display_name: (data.name ?? '').trim().slice(0, 60), notice_version: NOTICE_VERSION }, emailRedirectTo: `${env().siteUrl}/auth/callback?next=${encodeURIComponent(next)}` },
+      options: { data: { display_name: (data.name ?? '').trim().slice(0, 60), notice_version: version ?? 'prelaunch-unapproved' }, emailRedirectTo: `${env().siteUrl}/auth/callback?next=${encodeURIComponent(next)}` },
     });
     // Same answer whether or not the address already has an account.
     if (error && !/already registered/i.test(error.message)) return { ok: false, message: error.status === 429 ? 'Too many attempts. Please wait and try again.' : 'We could not create the account. Check your password and try again.' };

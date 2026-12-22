@@ -16,6 +16,7 @@ export function env() {
     siteUrl: read('SITE_URL')?.replace(/\/$/, ''),
     appSecret: read('APP_SECRET'),
     cronSecret: read('CRON_SECRET'),
+    trustedIpHeader: read('TRUSTED_IP_HEADER')?.toLowerCase() ?? (process.env.VERCEL ? 'x-real-ip' : undefined),
     resendKey: read('RESEND_API_KEY'),
     resendFrom: read('RESEND_FROM_EMAIL'),
     resendWebhookSecret: read('RESEND_WEBHOOK_SECRET'),
@@ -30,4 +31,20 @@ export function env() {
 
 export const missingConfig = () => REQUIRED.filter((name) => !read(name) || (name === 'APP_SECRET' && read(name)!.length < 32));
 export const isConfigured = () => missingConfig().length === 0;
+/** Independent gates: one capability being configured says nothing about another. Names only, never values. */
+export function readiness() {
+  const e = env();
+  const url = (value?: string) => { try { return Boolean(value && ['http:', 'https:'].includes(new URL(value).protocol)); } catch { return false; } };
+  const strict = e.appEnv === 'production' || e.appEnv === 'staging';
+  return {
+    core: isConfigured() && url(e.supabaseUrl) && url(e.siteUrl) && (!strict || e.siteUrl!.startsWith('https:')),
+    emailSending: Boolean(e.resendKey && e.resendFrom),
+    emailWebhook: Boolean(e.resendWebhookSecret),
+    scheduler: (e.cronSecret?.length ?? 0) >= 32,
+    operatorDetails: Object.values(e.legal).every(Boolean),
+    trustedProxy: Boolean(e.trustedIpHeader),
+    payments: false, // No provider adapter exists.
+  };
+}
+
 export const emailConfigured = () => Boolean(env().resendKey && env().resendFrom);

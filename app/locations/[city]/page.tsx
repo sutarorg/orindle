@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cities } from '@/lib/marketplace';
 import { citySlug } from '@/lib/locations';
-import { CategoryGrid } from '@/components/site';
+import { CategoryGrid } from '@/components/category-browse';
 import { SearchResults } from '@/components/search-results';
 import { parseSearch } from '@/lib/search-params';
 import { indexable } from '@/lib/server/listings';

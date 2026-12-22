@@ -53,3 +53,6 @@
 | D-48 | City/category pages are indexed only with 3+ published listings. | No thin pages. | Threshold needs owner confirmation |
 | D-49 | Duration and grievance timings are unset until the owner decides. | Do not invent policy. | Open |
 | D-50 | Manrope first, superseding earlier Plus Jakarta preference. | Binding design source. | Implemented |
+| D-51 | Server work runs as `orindle_worker`; the app should log in as `orindle_app`. | Least privilege. | Implemented |
+| D-52 | Staff capabilities always require AAL2. | A password alone must not open the staff console. | Implemented |
+| D-53 | Price, location and photo changes also require review. | Extends D-45. | Implemented; owner may revise |

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 export const metadata: Metadata = { title: 'Buy and sell near you', description: 'Search local classifieds, explore categories and learn how ORINDLE works.', alternates: { canonical: '/' } };
 import { ArrowRight, ShieldCheck, UsersRound, Layers3 } from 'lucide-react';
-import { CategoryGrid, HeroArtwork, SearchBox, SellerBanner, SellerPlansBanner } from '@/components/site';
+import { CategoryGrid, SearchBox } from '@/components/category-browse';
+import { HeroArtwork, SellerBanner, SellerPlansBanner } from '@/components/site';
 import { RecentListings } from '@/components/recent-listings';
 export default function HomePage(){return <>
   <section className="hero"><div className="container hero-inner"><div className="hero-copy"><span className="eyebrow">Your local marketplace</span><h1>Buy &amp; sell anything <em>near you.</em></h1><p>Search local classifieds and contact sellers directly, or post your own ad.</p><SearchBox/><div className="hero-trust"><span><ShieldCheck size={19}/>Direct contact</span><span><UsersRound size={19}/>Browse for free</span><span><Layers3 size={19}/>Many categories</span></div></div><HeroArtwork/></div></section>

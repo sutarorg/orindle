@@ -33,7 +33,10 @@ export async function processOutbox(max = 10) {
         body: JSON.stringify({ from: resendFrom, to: [row.recipient], ...message }),
       });
       if (!response.ok) failure = `http_${response.status}`;
-      else providerId = ((await response.json()) as { id?: string }).id ?? null;
+      else {
+        providerId = ((await response.json()) as { id?: string }).id || null;
+        if (!providerId) failure = 'missing_provider_id';
+      }
     } catch (error) { failure = 'network'; logError('email', error); }
     await asService((q) => q('select private.finish_outbox($1,$2,$3)', [row.id, providerId, failure]));
     if (failure) failed++; else sent++;

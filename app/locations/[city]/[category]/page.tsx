@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { cities, categories } from '@/lib/marketplace';
+import { cities } from '@/lib/marketplace';
+import { allCategories } from '@/lib/server/categories';
 import { citySlug } from '@/lib/locations';
 import { SearchResults } from '@/components/search-results';
 import { parseSearch } from '@/lib/search-params';
@@ -10,11 +11,11 @@ import { indexable } from '@/lib/server/listings';
 type Props = { params: Promise<{ city: string; category: string }> };
 async function resolve(params: Props['params']) {
   const { city, category } = await params;
-  return { city, name: cities.find((c) => citySlug(c) === city), cat: categories.find((c) => c.slug === category) };
+  return { city, name: cities.find((c) => citySlug(c) === city), cat: (await allCategories()).find((c) => c.slug === category) };
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city, name, cat } = await resolve(params);
-  return { title: name && cat ? `${cat.name} in ${name}` : 'Page not found', alternates: { canonical: `/locations/${city}/${cat?.slug ?? ''}` }, robots: { index: Boolean(name && cat) && await indexable(cat!.slug, city), follow: true } };
+  return { title: name && cat ? `${cat.name} in ${name}` : 'Page not found', alternates: { canonical: `/locations/${city}/${cat?.slug ?? ''}` }, robots: { index: Boolean(name && cat?.active) && await indexable(cat!.slug, city), follow: true } };
 }
 export default async function CityCategoryPage({ params }: Props) {
   const { city, name, cat } = await resolve(params);

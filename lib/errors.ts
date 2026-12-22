@@ -24,6 +24,12 @@ const MESSAGES: Record<string, string> = {
   invalid_value: 'That value is not allowed.',
   rate_limited: 'Too many attempts. Please wait and try again.',
   invalid_image: 'Upload a JPEG, PNG or WebP photo between 200 and 8000 pixels, up to 8 MB.',
+  not_configured: 'This cannot be done until an administrator configures the required setting (listing duration).',
+  consent_required: 'Accept the current Terms and Privacy notice in Settings before doing this.',
+  legal_hold: 'This account is under a legal hold and cannot be erased.',
+  active_subscription: 'This account has an active paid period. Resolve it before erasing.',
+  no_request: 'There is no open privacy request from this account.',
+  body_too_large: 'Each photo must be 8 MB or smaller.',
   unavailable: 'This service is temporarily unavailable. Nothing was changed.',
 };
 

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SlidersHorizontal, RotateCcw, ChevronDown } from 'lucide-react';
-import { categories } from '@/lib/marketplace';
+import { allCategories } from '@/lib/server/categories';
 
 type Props = {
   query?: string;
@@ -23,8 +23,9 @@ function clearHref({ query, city, category, fixedCategory }: Props) {
   return `/search${suffix ? `?${suffix}` : ''}`;
 }
 
-export function ListingFilters(props: Props) {
+export async function ListingFilters(props: Props) {
   const { query = '', city = '', category = '', condition = '', min = '', max = '', sort = 'newest', fixedCategory = false, children } = props;
+  const categories = await allCategories();
   const categoryName = categories.find((item) => item.slug === category)?.name;
 
   return <form action="/search" className="listing-layout">
@@ -37,7 +38,7 @@ export function ListingFilters(props: Props) {
         <div><h2 id="filter-title">Refine search</h2><p>Choose what matters to you</p></div>
       </div>
       {fixedCategory && categoryName && <div className="filter-field filter-category"><span className="filter-label">Category</span><div className="selected-category"><span>{categoryName}</span><Link href="/categories" aria-label="Change category">Change</Link></div><input type="hidden" name="category" value={category} /></div>}
-      {!fixedCategory && <label className="filter-field filter-category"><span className="filter-label">Category</span><span className="select-wrap"><select name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></span></label>}
+      {!fixedCategory && <label className="filter-field filter-category"><span className="filter-label">Category</span><span className="select-wrap"><select name="category" defaultValue={category}><option value="">All categories</option>{categories.filter((item) => item.active || item.slug === category).map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></span></label>}
       <fieldset className="filter-field filter-condition">
         <legend className="filter-label">Condition</legend>
         <label><input type="radio" name="condition" value="" defaultChecked={!condition} /><span>Any condition</span></label>

@@ -3,19 +3,22 @@
 import { createServer } from 'node:http';
 import { createHash, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import pg from 'pg';
+import { newSecret, totp } from './totp.mjs';
 
 export async function startFakeServices(databaseUrl, port = 54399) {
   const db = new pg.Pool({ connectionString: databaseUrl, max: 5 });
   db.on('error', (error) => console.error('fake service pool', error.message));
   const sessions = new Map(), refresh = new Map(), codes = new Map(), objects = new Map(), mail = [], sent = [];
+  const factors = new Map();
+  const factorsOf = (user) => [...factors.values()].filter((f) => f.user === user).map((f) => ({ id: f.id, factor_type: f.factor_type, friendly_name: f.friendly_name, status: f.status }));
   const hash = (password, salt = randomBytes(8).toString('hex')) => `${salt}:${scryptSync(password, salt, 32).toString('hex')}`;
   const matches = (password, stored) => Boolean(stored) && timingSafeEqual(Buffer.from(hash(password, stored.split(':')[0])), Buffer.from(stored));
   const one = async (sql, params) => (await db.query(sql, params)).rows[0];
-  const userJson = (u) => ({ id: u.id, aud: 'authenticated', role: 'authenticated', email: u.email, email_confirmed_at: u.email_confirmed_at, user_metadata: u.raw_user_meta_data, app_metadata: {}, created_at: u.created_at });
-  const session = (u) => {
+  const userJson = (u) => ({ id: u.id, aud: 'authenticated', role: 'authenticated', email: u.email, email_confirmed_at: u.email_confirmed_at, user_metadata: u.raw_user_meta_data, app_metadata: {}, factors: factorsOf(u.id), created_at: u.created_at });
+  const session = (u, aal = 'aal1') => {
     const exp = Math.floor(Date.now() / 1000) + 3600;
     const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
-    const access = `${part({ alg: 'HS256', typ: 'JWT' })}.${part({ sub: u.id, exp, aal: 'aal1', session_id: randomUUID() })}.${randomBytes(16).toString('base64url')}`;
+    const access = `${part({ alg: 'HS256', typ: 'JWT' })}.${part({ sub: u.id, exp, aal, session_id: randomUUID() })}.${randomBytes(16).toString('base64url')}`;
     const renew = randomUUID();
     sessions.set(access, u.id); refresh.set(renew, u.id);
     return { access_token: access, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: renew, user: userJson(u) };
@@ -78,8 +81,37 @@ export async function startFakeServices(databaseUrl, port = 54399) {
       if (path === '/auth/v1/user') {
         const u = await current();
         if (!u) return fail(401, 'bad_jwt', 'Invalid session');
+        if (req.method === 'PUT' && json.email) link({ id: u.id, email: json.email }, 'email_change', redirectTo, json.code_challenge);
         if (req.method === 'PUT' && json.password) await db.query('update auth.users set encrypted_password = $2 where id = $1', [u.id, hash(json.password)]);
         return reply(200, userJson(u));
+      }
+      if (path.startsWith('/auth/v1/factors')) {
+        const u = await current();
+        if (!u) return fail(401, 'bad_jwt', 'Invalid session');
+        const aal = JSON.parse(Buffer.from(bearer.split('.')[1], 'base64url')).aal;
+        const [, , , , id, step] = path.split('/');
+        const factor = factors.get(id);
+        if (!id) {
+          if (factorsOf(u.id).some((f) => f.status === 'verified') && aal !== 'aal2') return fail(403, 'insufficient_aal', 'AAL2 required');
+          const secret = newSecret(), created = { id: randomUUID(), user: u.id, factor_type: 'totp', friendly_name: json.friendly_name, status: 'unverified', secret };
+          factors.set(created.id, created);
+          return reply(200, { id: created.id, type: 'totp', friendly_name: json.friendly_name, totp: { qr_code: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>', secret, uri: 'otpauth://totp/test' } });
+        }
+        if (factor?.user !== u.id) return fail(404, 'not_found', 'Factor not found');
+        if (req.method === 'DELETE') { factors.delete(id); return reply(200, { id }); }
+        if (step === 'challenge') return reply(200, { id: randomUUID(), type: 'totp', expires_at: Math.floor(Date.now() / 1000) + 300 });
+        if (step === 'verify') {
+          if (![-30000, 0, 30000].some((skew) => totp(factor.secret, Date.now() + skew) === json.code)) return fail(422, 'mfa_verification_failed', 'Invalid TOTP code entered');
+          factor.status = 'verified';
+          return reply(200, session(u, 'aal2'));
+        }
+      }
+      if (path.startsWith('/auth/v1/admin/users/') && req.method === 'DELETE') {
+        if (bearer !== 'test-service-key') return fail(403, 'denied', 'Admin only');
+        const id = path.split('/').pop();
+        await db.query("update auth.users set email = 'deleted-' || id || '@invalid', encrypted_password = null, raw_user_meta_data = '{}' where id = $1", [id]);
+        for (const [token, owner] of sessions) if (owner === id) sessions.delete(token);
+        return reply(200, {});
       }
       if (path === '/auth/v1/logout') {
         const id = sessions.get(bearer), scope = url.searchParams.get('scope');

@@ -7,7 +7,8 @@ import { adminPages } from '@/lib/admin-pages';
 import type { AdminPageKey } from '@/lib/admin-contracts';
 import { policyDocuments } from '@/lib/policies';
 import { asService, asViewer, type Query } from '@/lib/server/db';
-import { env } from '@/lib/server/env';
+import { readiness } from '@/lib/server/env';
+import { policyHash } from '@/lib/server/policy';
 import { requireCapability, type Viewer } from '@/lib/server/session';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import { uuid } from '@/lib/validation';
@@ -21,6 +22,7 @@ const PAGE = 25;
 const offset = (q: Params) => (Math.min(Math.max(Number.parseInt(q.page ?? '1', 10) || 1, 1), 1000) - 1) * PAGE;
 const show = (value: unknown) => value === null || value === undefined || value === '' ? '—'
   : value instanceof Date ? value.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+  : typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(value) ? new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
   : typeof value === 'boolean' ? (value ? 'Yes' : 'No')
   : typeof value === 'object' ? JSON.stringify(value) : String(value);
 const rupees = (paise: unknown) => paise === null || paise === undefined ? '—' : `₹${(Number(paise) / 100).toLocaleString('en-IN')}`;
@@ -110,6 +112,7 @@ async function userDetail(ctx: Ctx) {
   const [contact] = await ctx.read('select email, phone from public.admin_log_user_view($1)', [p.id]);
   const listings = ctx.can('admin.listings.read') ? await ctx.read('select id, title, status, created_at from public.listings where owner_id = $1 order by created_at desc limit 50', [p.id]) : [];
   const status = String(p.status);
+  const [hold] = ctx.can('admin.users.hold') ? await ctx.read('select reason, created_at from public.legal_holds where user_id = $1', [p.id]) : [];
   return <>
     <h2>{show(p.display_name)} <span className="status-chip">{status}</span></h2>
     <dl className="admin-facts">{([['Username', p.username], ['Email', contact?.email], ['Phone', contact?.phone], ['City', p.city], ['State', p.state], ['Joined', p.created_at], ['Suspended until', p.suspended_until]] as const).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{show(v)}</dd></div>)}</dl>
@@ -118,6 +121,13 @@ async function userDetail(ctx: Ctx) {
         {status === 'active' && <div className="field"><label htmlFor="until">Suspend until (optional)</label><input id="until" name="until" type="date" /></div>}
         <Reason id="user" /><SubmitButton className="button button-outline">{status === 'active' ? 'Suspend account' : 'Reactivate account'}</SubmitButton>
       </ActionForm>}
+    {p.id !== ctx.viewer.id && ctx.can('admin.users.hold') && <ActionForm action={adminAction} hidden={{ op: 'hold', id: String(p.id), decision: hold ? 'release' : 'place' }}>
+      <h3>Legal hold</h3><p className="muted">{hold ? `On hold since ${show(hold.created_at)}: ${show(hold.reason)}` : 'No hold. A hold blocks erasure.'}</p>
+      <Reason id="hold" /><SubmitButton className="button button-outline">{hold ? 'Release hold' : 'Place hold'}</SubmitButton></ActionForm>}
+    {p.id !== ctx.viewer.id && ctx.can('admin.users.erase') && !hold && <ActionForm action={adminAction} hidden={{ op: 'erase', id: String(p.id) }}>
+      <h3>Erase personal data</h3><p className="muted">Only for a verified, open privacy request. Removes profile, contact, listing and photo data and the sign-in record. This cannot be undone.</p>
+      <div className="field"><label htmlFor="erase-confirm">Type ERASE to confirm</label><input id="erase-confirm" name="confirm" autoComplete="off" required /></div>
+      <Reason id="erase" /><SubmitButton className="button button-outline">Erase account data</SubmitButton></ActionForm>}
     <h3>Listings</h3><Table rows={listings} columns={[['title', 'Title', (r) => <Link href={`/admin/listings/${r.id}`}>{show(r.title)}</Link>], ['status', 'Status'], ['created_at', 'Created']]} />
   </>;
 }
@@ -131,7 +141,7 @@ async function tickets(ctx: Ctx, route: string, contactOnly: boolean) {
     {!rows.length && <p className="muted">No requests match.</p>}
     {rows.map((t) => <details key={String(t.id)} className="content-panel">
       <summary><strong>{show(t.reference)}</strong> · {show(t.kind)} · {show(t.status)} · {show(t.subject)}</summary>
-      <p className="muted">{show(t.name)} · {show(t.email)} · received {show(t.created_at)}{t.ack_due_at ? ` · acknowledge by ${show(t.ack_due_at)}` : ''}{t.resolve_due_at ? ` · resolve by ${show(t.resolve_due_at)}` : ''}</p>
+      <p className="muted">{show(t.name)} · {show(t.email)} · received {show(t.created_at)}{t.ack_due_at ? ` · acknowledge by ${show(t.ack_due_at)}` : ''}{t.resolve_due_at ? ` · resolve by ${show(t.resolve_due_at)}` : ''}{t.kind === 'grievance' && !t.ack_due_at ? ' · due dates not configured' : ''}</p>
       <p className="preserve-lines">{show(t.message)}</p>
       {ctx.can('admin.support.respond') && <ActionForm action={adminAction} hidden={{ op: 'ticket', id: String(t.id) }} resetOnSuccess>
         <div className="field"><label htmlFor={`status-${t.id}`}>Status</label><select id={`status-${t.id}`} name="status" defaultValue={String(t.status)}><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div>
@@ -145,16 +155,10 @@ async function tickets(ctx: Ctx, route: string, contactOnly: boolean) {
 }
 
 const RENDER: Record<AdminPageKey, (ctx: Ctx) => Promise<ReactNode>> = {
-  overview: async () => {
-    // Aggregates only; no personal data leaves this query.
-    const [c] = await asService((q) => q<Row>(`select (select count(*) from public.profiles) as users,
-      (select count(*) from public.listings where status = 'published') as published,
-      (select count(*) from public.listings where status = 'pending_review') as pending,
-      (select count(*) from public.listing_reports where status = 'open') as reports,
-      (select count(*) from public.support_tickets where status in ('open','in_progress')) as tickets,
-      (select count(*) from public.subscriptions where status = 'active') as subscriptions,
-      (select count(*) from public.email_outbox where status in ('dead','bounced','complained')) as failed_email`));
-    return <dl className="admin-facts">{([['Registered users', c!.users], ['Published listings', c!.published], ['Pending moderation', c!.pending], ['Open reports', c!.reports], ['Open support requests', c!.tickets], ['Active Premium subscriptions', c!.subscriptions], ['Failed emails', c!.failed_email]] as const).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{show(v)}</dd></div>)}</dl>;
+  overview: async (ctx) => {
+    const [row] = await ctx.read('select public.admin_overview() as c');
+    const c = row!.c as Row;
+    return <dl className="admin-facts">{([['Registered users', c.users], ['Published listings', c.published], ['Pending moderation', c.pending], ['Open reports', c.reports], ['Open support requests', c.tickets], ['Active Premium subscriptions', c.subscriptions], ['Failed emails', c.failed_email]] as const).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{show(v)}</dd></div>)}</dl>;
   },
   listings: (ctx) => listingTable(ctx, '/admin/listings'),
   'pending-moderation': (ctx) => listingTable(ctx, '/admin/listings/pending', 'pending_review'),
@@ -180,8 +184,10 @@ const RENDER: Record<AdminPageKey, (ctx: Ctx) => Promise<ReactNode>> = {
   },
   'user-detail': userDetail,
   categories: async (ctx) => {
-    const rows = await ctx.read('select slug, name, active, sort_order from public.categories order by sort_order, name');
-    return <><Table rows={rows} columns={[['name', 'Name'], ['slug', 'Slug'], ['active', 'Active']]} />
+    const rows = await ctx.read(`select c.slug, c.name, c.active, c.sort_order, (select count(*) from public.listings l where l.category_slug = c.slug and l.status in ('published','pending_review','paused')) as open_listings
+      from public.categories c order by c.sort_order, c.name`);
+    return <><Table rows={rows} columns={[['name', 'Name'], ['slug', 'Slug'], ['active', 'Active'], ...(ctx.can('admin.listings.read') ? [['open_listings', 'Open listings'] as [string, string]] : [])]} />
+      <p className="muted">Deactivating a category stops new submissions and approvals. Existing published listings stay online until they end.</p>
       {ctx.can('admin.categories.manage') && <ActionForm action={adminAction} hidden={{ op: 'category' }}><h2>Create or update a category</h2>
         <div className="field"><label htmlFor="slug">Slug</label><input id="slug" name="slug" pattern="[a-z0-9\-]{2,40}" required /></div>
         <div className="field"><label htmlFor="name">Name</label><input id="name" name="name" minLength={2} maxLength={40} required /></div>
@@ -217,29 +223,33 @@ const RENDER: Record<AdminPageKey, (ctx: Ctx) => Promise<ReactNode>> = {
     const current = new Map(rows.map((r) => [r.key, r.value]));
     return <>{([['listing_duration_days', 'Listing duration (days)'], ['grievance_ack_hours', 'Grievance acknowledgment (hours)'], ['grievance_resolve_days', 'Grievance resolution (days)'], ['contact_response_target', 'Contact response target (hours)']] as const).map(([key, label]) =>
       <section key={key} className="content-panel"><h2>{label}</h2><p>{current.has(key) ? `Current: ${show(current.get(key))}` : 'Not set. Waiting for an owner decision.'}</p>
-        {ctx.can('admin.settings.manage') && <ActionForm action={adminAction} hidden={{ op: 'setting', key }}><div className="field"><label htmlFor={key}>New value (empty clears it)</label><input id={key} name="value" type="number" min={1} max={3650} /></div><Reason id={key} /><SubmitButton className="button button-outline">Save</SubmitButton></ActionForm>}</section>)}</>;
+        {ctx.can('admin.settings.manage') && <ActionForm action={adminAction} hidden={{ op: 'setting', key }}><div className="field"><label htmlFor={key}>New value (empty clears it)</label><input id={key} name="value" type="number" min={1} max={{ listing_duration_days: 365, grievance_ack_hours: 48, grievance_resolve_days: 30, contact_response_target: 720 }[key]} /></div><Reason id={key} /><SubmitButton className="button button-outline">Save</SubmitButton></ActionForm>}</section>)}</>;
   },
   'audit-logs': async (ctx) => {
     const rows = await ctx.read(`select id, created_at, actor_id, action, entity_type, entity_id, reason, before, after, request_id from public.audit_log
       where ($1::text is null or entity_id = $1 or action ilike $1 || '%') order by id desc limit ${PAGE} offset $2`, [ctx.query.q || null, offset(ctx.query)]);
     return <><Search route="/admin/audit-logs" query={ctx.query} /><Table rows={rows} columns={[['created_at', 'When'], ['actor_id', 'Actor'], ['action', 'Action'], ['entity_type', 'Type'], ['entity_id', 'Record'], ['reason', 'Reason'], ['before', 'Before'], ['after', 'After']]} /><Pager route="/admin/audit-logs" query={ctx.query} count={rows.length} /></>;
   },
-  'system-health': async () => {
+  'system-health': async (ctx) => {
     const probe = async (name: string, work: () => Promise<unknown>) => {
       const started = Date.now();
       try { await work(); return { slug: name, state: 'Responding', ms: Date.now() - started }; }
       catch { return { slug: name, state: 'Failing', ms: Date.now() - started }; }
     };
     const probes = await Promise.all([
-      probe('Database', () => asService((q: Query) => q('select 1'))),
+      probe('Database (worker role)', () => asService((q: Query) => q('select 1'))),
       probe('Storage', async () => { const { error } = await supabaseAdmin().storage.from('listing-media').list('', { limit: 1 }); if (error) throw error; }),
     ]);
-    const [mail] = await asService((q) => q<Row>(`select count(*) filter (where status = 'queued') as queued, count(*) filter (where status = 'dead') as dead, min(created_at) filter (where status = 'queued') as oldest from public.email_outbox`));
-    const e = env();
-    const configured = [['Email provider', Boolean(e.resendKey && e.resendFrom)], ['Email webhook secret', Boolean(e.resendWebhookSecret)], ['Scheduled worker secret', Boolean(e.cronSecret)], ['Payment provider', false]] as const;
-    return <><p className="muted">Checked {show(new Date())}.</p><Table rows={probes} columns={[['slug', 'Probe'], ['state', 'Result'], ['ms', 'Milliseconds']]} />
-      <h2>Email queue</h2><p>Queued {show(mail!.queued)} · failed permanently {show(mail!.dead)} · oldest queued {show(mail!.oldest)}</p>
-      <h2>Configuration present</h2><dl className="admin-facts">{configured.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v ? 'Configured (not verified)' : 'Not configured'}</dd></div>)}</dl></>;
+    const [row] = await ctx.read('select public.admin_health() as h');
+    const h = row!.h as Row;
+    const facts = (items: ReadonlyArray<readonly [string, unknown]>) => <dl className="admin-facts">{items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{show(v)}</dd></div>)}</dl>;
+    const unset = (v: unknown) => v ?? 'Not configured';
+    const gates = readiness();
+    return <><p className="muted">Checked {show(new Date())}. “Configured” means a value is present, not that the provider was verified.</p>
+      <Table rows={probes} columns={[['slug', 'Probe'], ['state', 'Result'], ['ms', 'Milliseconds']]} />
+      <h2>Queues and scheduler</h2>{facts([['Email queued', h.email_queued], ['Email failed permanently', h.email_dead], ['Oldest queued email', h.email_oldest_queued ?? 'None'], ['Stuck object deletions', h.deletions_stuck], ['Last successful maintenance run', h.worker_last_success ?? 'Never']])}
+      <h2>Configuration</h2>{facts(([['Core services', gates.core], ['Email sending', gates.emailSending], ['Email webhook secret', gates.emailWebhook], ['Scheduler secret', gates.scheduler], ['Operator and grievance details', gates.operatorDetails], ['Trusted client-address header', gates.trustedProxy], ['Payment provider', gates.payments]] as const).map(([k, v]) => [k, v ? 'Configured' : 'Not configured'] as const))}
+      <h2>Launch settings</h2>{facts([['Listing duration (days)', unset(h.listing_duration_days)], ['Grievance acknowledgment (hours)', unset(h.grievance_ack_hours)], ['Grievance resolution (days)', unset(h.grievance_resolve_days)], ['Approved policy version', h.approved_policy ?? 'None approved'], ['Policy text hash', policyHash()], ['Database login bypasses row security', h.login_bypasses_rls ? 'Yes: use the orindle_app login' : 'No']])}</>;
   },
 };
 

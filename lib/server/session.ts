@@ -46,5 +46,7 @@ export async function requireCapability(capability: string, returnPath: string) 
   const viewer = await requireViewer(returnPath);
   const capabilities = await getCapabilities();
   if (!capabilities.has(capability)) redirect('/unauthorized');
+  // Mandatory for every staff page; the database enforces the same rule independently.
+  if (viewer.aal !== 'aal2') redirect(`/mfa?next=${encodeURIComponent(returnPath)}`);
   return { viewer, capabilities };
 }

@@ -7,6 +7,9 @@ import { uuid } from '@/lib/validation';
 
 const missing = () => new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
 
+/** Answered without opening the object: never leave a storage stream unconsumed for HEAD. */
+export const HEAD = () => new Response(null, { status: 405, headers: { Allow: 'GET' } });
+
 /** Streams a private object only if row level security lets this viewer see the listing image. */
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const id = uuid.safeParse((await params).id);

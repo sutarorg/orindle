@@ -8,7 +8,8 @@ import { asService } from '@/lib/server/db';
 import { processOutbox } from '@/lib/server/email';
 import { visitor, limit } from '@/lib/server/request';
 import { getViewer } from '@/lib/server/session';
-import { supabaseAdmin, supabaseServer } from '@/lib/supabase/server';
+import { supabaseServer } from '@/lib/supabase/server';
+import { processDeletions } from '@/lib/server/maintenance';
 import { logError } from '@/lib/server/log';
 import type { ActionState } from '@/components/action-form';
 import { fields, mutate, run } from './shared';
@@ -39,22 +40,18 @@ export async function transitionListing(_: ActionState, form: FormData): Promise
   });
 }
 
-async function removeObjects(paths: string[]) {
-  const { error } = await supabaseAdmin().storage.from('listing-media').remove(paths);
-  if (error) logError('storage-remove', error);
-}
-
 export async function changeImage(_: ActionState, form: FormData): Promise<ActionState> {
   return run('image', async () => {
     const data = fields(form);
     const id = uuid.parse(data.image);
     if (data.op === 'cover') await mutate((q) => q('select public.make_cover_image($1)', [id]));
     else {
-      const rows = await mutate((q) => q<{ path: string; thumb_path: string }>('select * from public.remove_listing_image($1)', [id]));
-      after(() => removeObjects(rows.flatMap((r) => [r.path, r.thumb_path])));
+      // The database queued the objects in the same transaction; this only speeds up removal.
+      await mutate((q) => q('select public.remove_listing_image($1)', [id]));
+      after(() => processDeletions(10).catch((e) => logError('storage-remove', e)));
     }
     revalidatePath('/my-listings', 'layout');
-    return { ok: true, message: data.op === 'cover' ? 'Cover photo updated.' : 'Photo removed.' };
+    return { ok: true, message: data.op === 'cover' ? 'Cover photo updated. A published listing is reviewed again before buyers see the change.' : 'Photo removed. A published listing is reviewed again.' };
   });
 }
 
