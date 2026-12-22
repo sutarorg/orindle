@@ -20,5 +20,12 @@ export async function startStack({ appPort = 3100 } = {}) {
     if (i > 100) throw new Error(`App did not become healthy:\n${log}`);
     await new Promise((r) => setTimeout(r, 300));
   }
-  return { base, fake, databaseUrl: database.url, log: () => log, stop: async () => { app.kill('SIGTERM'); await fake.stop(); await database.stop(); } };
+  return { base, fake, databaseUrl: database.url, log: () => log, stop: async () => {
+    // The app must be gone before PostgreSQL stops, or its dropped connections surface as errors.
+    const exited = new Promise((resolve) => app.once('exit', resolve));
+    app.kill('SIGTERM');
+    await Promise.race([exited, new Promise((resolve) => setTimeout(() => { app.kill('SIGKILL'); resolve(); }, 5000))]);
+    await fake.stop();
+    await database.stop();
+  } };
 }

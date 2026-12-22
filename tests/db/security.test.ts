@@ -43,6 +43,7 @@ before(async () => {
   const db = await startDatabase(54329);
   stop = db.stop;
   pool = new pg.Pool({ connectionString: db.url, max: 20 });
+  pool.on('error', (error) => console.error('test pool', error.message));
   [seller, other, admin, support] = [await user(), await user(), await user(true, 'administrator'), await user(true, 'support')];
 }, { timeout: 120_000 });
 after(async () => { await pool?.end(); await stop?.(); });

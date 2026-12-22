@@ -26,7 +26,7 @@ jobs:
         run: |
           set -o pipefail
           npm run test:e2e 2>&1 | tee e2e.log || {
-            grep -A14 '^not ok' e2e.log | grep -v duration_ms | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | sed 's/^/::error title=e2e::/'
+            { grep -A14 '^not ok' e2e.log | grep -v duration_ms; grep -B2 -A8 -E '^# .*(Error|error)|uncaughtException|unhandledRejection' e2e.log; } | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | sed 's/^/::error title=e2e::/'
             echo
             exit 1
           }

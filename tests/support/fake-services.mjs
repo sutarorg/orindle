@@ -6,6 +6,7 @@ import pg from 'pg';
 
 export async function startFakeServices(databaseUrl, port = 54399) {
   const db = new pg.Pool({ connectionString: databaseUrl, max: 5 });
+  db.on('error', (error) => console.error('fake service pool', error.message));
   const sessions = new Map(), refresh = new Map(), codes = new Map(), objects = new Map(), mail = [], sent = [];
   const hash = (password, salt = randomBytes(8).toString('hex')) => `${salt}:${scryptSync(password, salt, 32).toString('hex')}`;
   const matches = (password, stored) => Boolean(stored) && timingSafeEqual(Buffer.from(hash(password, stored.split(':')[0])), Buffer.from(stored));

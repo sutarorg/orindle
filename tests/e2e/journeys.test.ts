@@ -41,6 +41,7 @@ before(async () => {
   mkdirSync(shots, { recursive: true });
   stack = await startStack();
   db = new pg.Pool({ connectionString: stack.databaseUrl });
+  db.on('error', (error) => console.error('test pool', error.message));
   browser = await launchBrowser();
   [seller, buyer, staff, anon] = [await open(), await open(), await open(), await open()];
 }, { timeout: 180_000 });
