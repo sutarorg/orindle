@@ -222,3 +222,16 @@
 /* Consistent non-lime focus indication for grouped search and price controls. */
 .header-search:focus-within{outline:2px solid #fff;outline-offset:3px;border-color:rgba(255,255,255,.68)}
 .search-location:focus-within,.search-query:focus-within,.post-ad-price:focus-within,.price-inputs label:focus-within{outline:2px solid var(--forest-850);outline-offset:2px;border-radius:9px}
+
+/* Mobile header actions stay grouped at the right; the hero search remains one row. */
+@media(max-width:680px){
+  .mobile-post-ad{margin-left:auto}
+  .mobile-menu{flex:none}
+  .search-box{grid-template-columns:minmax(86px,.78fr) minmax(0,1fr) 44px;align-items:stretch}
+  .search-location{grid-column:auto;min-width:0;min-height:44px;gap:5px;padding-inline:6px;border-right:1px solid var(--neutral-200);border-bottom:0;overflow:hidden}
+  .search-location select{flex:1;width:0;min-width:0;max-width:100%;font-size:11px;text-overflow:ellipsis}
+  .search-query{min-width:0;min-height:44px;padding-inline:7px}
+  .search-query input{min-width:0;font-size:12px}
+  .search-submit{width:44px;min-width:44px;min-height:44px;padding-inline:0}
+  .search-submit span{display:none}
+}

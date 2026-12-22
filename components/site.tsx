@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowRight, Check, MapPin, Search, ShieldCheck, Tag, Leaf, Smartphone, Camera } from 'lucide-react';
 import { categories, listingSourceStatus, pricing } from '@/lib/marketplace';
 import { withReturnPath } from '@/lib/auth';
+import { MobileMenu } from '@/components/mobile-menu';
 
 export function Brand({ light = false }: { light?: boolean }) {
   return <Link className={`brand ${light ? 'brand-light' : ''}`} href="/" aria-label="ORINDLE home"><span className="brand-mark" aria-hidden="true"><span /></span><span>ORINDLE</span></Link>;
@@ -15,7 +16,7 @@ export function Header() {
     <form className="header-search" action="/search" role="search"><label className="sr-only" htmlFor="header-search-query">Search ads</label><Search size={16} aria-hidden="true"/><input id="header-search-query" name="q" placeholder="Search ads"/><button type="submit" aria-label="Submit search"><ArrowRight size={16}/></button></form>
     <div className="header-actions"><Link className="header-link" href="/login">Login</Link><Link className="button button-lime button-small" href={postAdHref}><Tag size={16} aria-hidden="true"/> Post an Ad</Link></div>
     <Link className="button button-lime button-small mobile-post-ad" href={postAdHref}><Tag size={15} aria-hidden="true"/> Post an Ad</Link>
-    <details className="mobile-menu"><summary aria-label="Open marketplace menu"><span className="menu-lines"/></summary><nav aria-label="Marketplace navigation"><form action="/search" role="search" className="mobile-header-search"><label className="sr-only" htmlFor="mobile-header-search">Search ads</label><input id="mobile-header-search" name="q" placeholder="Search ads"/><button type="submit" aria-label="Submit search"><Search size={17}/></button></form><Link href="/categories">Categories</Link><Link href="/pricing">Pricing</Link><Link href="/how-it-works">How it works</Link><Link href="/contact">Contact</Link><Link href="/login">Login</Link><Link href={postAdHref}>Post an Ad</Link></nav></details>
+    <MobileMenu postAdHref={postAdHref} />
   </div></header>;
 }
 export function Footer() {
@@ -29,7 +30,7 @@ export function CategoryGrid({ compact = false }: { compact?: boolean }) {
   return <div className={`category-grid ${compact ? 'category-grid-compact' : ''}`}>{shown.map(({ name, slug, image, description }) => <Link className="category-tile" href={`/categories/${slug}`} key={slug}><span className="category-image"><Image src={image} alt="" fill sizes={compact ? '(max-width: 680px) 52px, 76px' : '(max-width: 680px) 44vw, 180px'} /></span><span className="category-name">{name}</span>{!compact && <span className="category-desc">{description}</span>}</Link>)}</div>;
 }
 export function SearchBox({ compact = false, city = '', query = '' }: { compact?: boolean; city?: string; query?: string }) {
-  return <form action="/search" className={`search-box ${compact ? 'search-box-compact' : ''}`} role="search"><label className="search-location"><MapPin size={18}/><span className="sr-only">Location</span><select name="city" defaultValue={city}><option value="">All India</option><option>Pune</option><option>Mumbai</option><option>Bengaluru</option><option>New Delhi</option><option>Hyderabad</option><option>Chennai</option></select></label><label className="search-query"><span className="sr-only">Search for an item</span><input name="q" placeholder="What are you looking for?" defaultValue={query}/></label><button className="button button-lime search-submit" type="submit"><Search size={17}/><span>Search</span></button></form>;
+  return <form action="/search" className={`search-box ${compact ? 'search-box-compact' : ''}`} role="search"><label className="search-location"><MapPin size={18}/><span className="sr-only">Location</span><select name="city" defaultValue={city}><option value="">All India</option><option>Pune</option><option>Mumbai</option><option>Bengaluru</option><option>New Delhi</option><option>Hyderabad</option><option>Chennai</option></select></label><label className="search-query"><span className="sr-only">Search for an item</span><input name="q" placeholder="What are you looking for?" defaultValue={query}/></label><button className="button button-lime search-submit" type="submit" aria-label="Search"><Search size={17}/><span>Search</span></button></form>;
 }
 export function TrustNote({ children }: { children: React.ReactNode }) { return <div className="trust-note"><ShieldCheck size={17}/><span>{children}</span></div>; }
 export function SellerPlansBanner() {
