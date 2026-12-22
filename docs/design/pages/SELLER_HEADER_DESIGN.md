@@ -22,7 +22,7 @@ All public pages, seller account destinations and `/post-ad`; `/admin` is explic
 | [Google noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing) | Google Search Central (living documentation) | Reference not fetched during this task | `noindex` is not an access control. | Keep account/wizard routes noindex and still treat authorization as absent. |
 
 ## 5. Information architecture and page hierarchy
-Left ORINDLE brand → Categories and Browse Ads → compact keyword search → Login/Register → lime Post an Ad. Mobile keeps brand, Post an Ad and menu; menu contains search and public navigation.
+Left ORINDLE brand → Categories → compact keyword search → Login → lime Post an Ad. No standalone Register link is shown; Post an Ad leads to registration with a safe return path. Mobile keeps brand, Post an Ad and menu; menu contains search and public navigation.
 
 ## 6. Layout composition
 Desktop aligns to the 1240px container; one row with nav/search/actions. Tablet hides header search while preserving nav/account/action. Mobile hides desktop groups and shows compact public menu plus direct Post an Ad action. The site header and main landmark remain shared; the page uses a bounded container and does not create a parallel seller shell.
@@ -31,13 +31,13 @@ Desktop aligns to the 1240px container; one row with nav/search/actions. Tablet 
 Forest 900 interior background; transparent forest capsule over homepage hero; lime 500 primary action; Plus Jakarta Sans; existing 44px minimum header control sizing, 12px control gaps, pill CTA. Retain the existing forest-green/lime/neutral relationship, Plus Jakarta Sans and reduced-motion rules from `ORINDLE_DESIGN_SYSTEM.md`.
 
 ## 8. Component inventory
-Brand; semantic primary nav; GET search form targeting `/search`; Login and Register links; PostAd link wrapped by `withReturnPath`; native `<details>/<summary>` mobile menu.
+Brand; semantic primary nav; GET search form targeting `/search`; Login link; PostAd link wrapped by `withReturnPath`; native `<details>/<summary>` mobile menu. Registration is reached through Post an Ad, not a separate header Register action.
 
 ## 9. Content and UX writing
-Use “Categories”, “Browse ads”, “Login”, “Register”, “Post an Ad”. No dashboard/Overview, Analytics shortcut, notification badge, fake avatar or seller shortcuts until a real verified session is available. All status copy must describe current implementation and avoid implied persistence, success or legal commitments.
+Use “Categories”, “Login”, “Post an Ad”. Do not show a standalone Register header action. No dashboard/Overview, Analytics shortcut, notification badge, fake avatar or seller shortcuts until a real verified session is available. All status copy must describe current implementation and avoid implied persistence, success or legal commitments.
 
 ## 10. Primary/secondary/destructive actions
-Logo → `/`; Categories → `/categories`; Browse ads/search → `/search`; Login/Register → corresponding existing utility routes; Post an Ad → `/register?next=%2Fpost-ad`. No sign-out control without auth. No destructive or financial action is enabled in the current checkout.
+Logo → `/`; Categories → `/categories`; Search → `/search`; Login → `/login`; Post an Ad → `/register?next=%2Fpost-ad`. No standalone Register header action or sign-out control. No destructive or financial action is enabled in the current checkout.
 
 ## 11. Interaction states
 Default public header; keyboard focus; active/hover links; mobile menu open/closed; reduced motion; auth unavailable. The authenticated state is explicitly unimplemented, not inferred from local/client state.

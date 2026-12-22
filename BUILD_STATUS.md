@@ -6,7 +6,7 @@ Date: 2026-12-20 (UTC)
 - [x] Removed seller `/dashboard/**` pages, layout, dashboard CSS and seller dashboard shell; 15 old design specs carry a superseded/retired banner.
 - [x] Added canonical routes `/post-ad`, `/my-listings`, `/my-listings/[id]/edit`, `/favourites`, `/enquiries`, `/profile`, `/subscription`, `/billing`, `/analytics`, `/settings` with shared marketplace chrome.
 - [x] Added permanent 308 route mappings for all listed legacy seller paths, dynamic edit IDs and a seller-only catch-all; query preservation verified. `/admin` is not matched.
-- [x] Updated public header to Categories, Browse ads, search, Login, Register and Post an Ad. Because no verified auth session exists, only the public/signed-out state is rendered; no fake seller shortcuts/avatar/logout.
+- [x] Updated public header to Categories, search, Login and Post an Ad; there are no separate Browse ads or Register header links. Because no verified auth session exists, only the public/signed-out state is rendered; no fake seller shortcuts/avatar/logout.
 - [x] Post an Ad opens registration with a safe `/post-ad` return path. The four-stage composer uses the shared canonical taxonomy and local thumbnails. It is explicitly local-only; photos are browser previews, and publish is disabled.
 - [x] Added per-route 18-part design specs, route plan, manifest/route/docs updates.
 - [x] No files under `app/admin/**`, `components/admin/**`, `lib/admin*`, or admin design specs/contracts were changed.
@@ -15,7 +15,7 @@ Date: 2026-12-20 (UTC)
 - [ ] No verified auth/session, so signed-in navigation, private route gating and logout are not implemented.
 - [ ] No listing backend, subcategory/condition schema, supported state/city dataset, Storage, quotas, moderation or draft persistence. Wizard cannot upload/save/publish.
 - [ ] My Listings, Favourites, Enquiries, Profile, Billing, Analytics and Settings are truthful unavailable states; Subscription shows only configured plan terms with account/provider status unavailable.
-- [ ] Browser visual/accessibility review is unavailable in this environment; tests do not establish responsive or WCAG conformance.
+- [x] Targeted Playwright responsive review completed on 73 application routes at 4 viewport sizes (292 route/viewport combinations), plus 9 routes at 20 widths from 280px to 1920px and expanded mobile-menu checks; no viewport overflow, unintended nested horizontal scroll, or interactive clipping was detected. Screenshots were inspected on representative home, pricing and contact layouts. This is not a WCAG conformance claim.
 - [ ] Staging access and end-to-end two-user/RLS/provider evidence remain absent.
 
 ## Baseline before edits
@@ -44,7 +44,7 @@ Date: 2026-12-20 (UTC)
 - [ ] Contact API remains 503. No durable message persistence, Resend send/webhook/retry, real mailbox delivery or admin audit integration.
 - [ ] No provider-eligible payment adapter, verified webhooks, subscription ledger, refund/cancel lifecycle or Premium activation. Dodo stays disabled.
 - [ ] Dashboard/admin remain frontend previews with no server authorization. No listing CRUD/moderation, concurrent quota enforcement, image storage, favourites, support, staff roles or audit persistence.
-- [ ] No Supabase, Resend, payment, Vercel, database or staging credentials/connections; no Docker, psql, Supabase CLI or browser automation executable was found. Staging launch gate cannot be executed.
+- [ ] No Supabase, Resend, payment, Vercel, database or staging credentials/connections; no Docker, psql or Supabase CLI was found. Staging launch gate cannot be executed.
 - [ ] Full official-source/legal review and all route-level design updates required by final scope need reconciliation against existing manifest; research doc records sources reviewed and gaps, not complete legal review.
 
 ## Stage 6 validation state
@@ -52,7 +52,8 @@ Date: 2026-12-20 (UTC)
 - [x] `npm test`: 4 billing/money tests passed (exact paise parse, invalid-input rejection, exact formatting/JSON serialization).
 - [x] `npm run typecheck`, `npm run lint`, `npm run build` (73 routes generated), `git diff --check`, full `npm audit` (0 vulnerabilities) passed.
 - [x] Production HTTP smoke check: `/`, `/pricing`, `/dashboard`, `/admin`, `/contact` returned 200; `POST /api/contact` returned its intentional 503; robots.txt was served. This verifies only the existing frontend and explicit unavailable boundary.
-- [ ] No database policy, two-user privacy, auth, listing/quota concurrency, actual upload, admin capability/audit, sandbox webhook/refund/cancel, mailbox delivery, responsive browser or accessibility checks have run.
+- [ ] No database policy, two-user privacy, auth, listing/quota concurrency, actual upload, admin capability/audit, sandbox webhook/refund/cancel, mailbox delivery, automated accessibility, screen-reader, zoom/reflow or end-to-end checks have run.
+- [x] Targeted responsive browser audit completed: 73 routes × 4 viewports, plus 9 routes × 20 widths (280px–1920px) and expanded mobile-menu checks; no viewport overflow, unintended nested horizontal scrolling or interactive clipping detected. This does not establish WCAG conformance.
 - Overall launch readiness: **blocked and not claimed**. Do not call this task complete until user-requested staging evidence exists and all design/page requirements are reconciled.
 
 ## Exact access needed to continue toward launch evidence
@@ -88,7 +89,7 @@ Stage 4 is an **unconnected frontend preview**, not a secure admin console or la
 - [x] `npm run build` passed; Next.js generated all 20 admin routes (including both dynamic detail routes).
 - [x] Production HTTP smoke checks returned 200 for all 20 admin route patterns, verified `noindex`, access-unavailable notice, no public navigation/footer, and no admin URLs in `/sitemap.xml`.
 - [x] All 21 admin page specifications contain the required 18 numbered sections; `git diff --check` passed.
-- [ ] Browser visual/responsive review at 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800.
+- [x] Targeted Playwright responsive review covered these sizes plus additional widths; no viewport overflow, unintended nested horizontal scrolling or interactive clipping detected. Automated accessibility, screen-reader/keyboard, zoom/reflow and end-to-end review remain outstanding.
 - [ ] Automated accessibility, screen-reader/keyboard, zoom/reflow and end-to-end review.
 - Overall product launch readiness: **not claimed**.
 
