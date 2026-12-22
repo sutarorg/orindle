@@ -12,7 +12,7 @@ Local sandbox results after repair:
 | unit | PASS 11/11 |
 | database | PASS 14/14 (about 2 s after start-up) |
 | production build | PASS |
-| browser | PASS 8/8 (about 3 min) |
+| browser | PASS 8/8 (about 3 min; twice more after the teardown fix) |
 | npm audit | PASS, 0 findings |
 
 GitHub Actions:
@@ -20,8 +20,10 @@ GitHub Actions:
 |---|---|---|
 | 51068320855 | 79a6376 | FAIL at browser step; typecheck, lint, unit, database, build passed. Cause unknown (log host unreachable from the build sandbox). |
 | 51069201374 | 89e993d | PASS, all steps |
+| 51070325162 | 1d43ee2 | FAIL: 8/8 journeys passed, but the test file exited non-zero |
+| 51072638133 | 5659c60 | PASS, all steps (after fixing shutdown order) |
 
-The app code did not change between those runs, so treat the browser suite as possibly flaky until it has passed repeatedly.
+The second failure matched a teardown race (PostgreSQL stopping before the app had exited). The first run's cause was never read, so the same explanation for it is an inference. After the fix: 2 local passes and 1 CI pass.
 
 Screenshots are produced in `test-results/screenshots/` (not committed; uploaded as a CI artifact).
 

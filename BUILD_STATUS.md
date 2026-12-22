@@ -5,7 +5,7 @@
 | Area | State |
 |---|---|
 | Typecheck, lint, unit, database, build, audit | PASS |
-| Browser journeys | PASS locally; CI failed once, passed once on the same app code |
+| Browser journeys | PASS locally and in CI at 5659c60; two earlier CI failures, see RELEASE_EVIDENCE |
 | Hosted Supabase, email delivery, staging, backup/restore | NOT RUN (BLOCKED on owner accounts) |
 | Payments, legal approval | BLOCKED |
 
