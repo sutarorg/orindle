@@ -1,3 +1,31 @@
+# ORINDLE Build Status — Launch hardening (in progress)
+
+## Current status (2026-12-22) — supersedes every section below
+
+Branch `arena/3eaf1984-orindle`, branched from `3018238` (the merged server-backed marketplace).
+
+| Area | State |
+|---|---|
+| typecheck, lint (0 errors, 4 `<img>` warnings), unit+server 15/15, database 29/29, build, audit 0 | PASS |
+| Browser journeys | PASS 12/12, 0 skipped (app connected as `orindle_app`) |
+| Load smoke (2,000 listings, 400 requests per path, concurrency 20) | PASS, 0 errors in 2,400 requests |
+| CI on this branch (push) | PASS, run `51097827070` |
+| Migration history check vs `3018238` | PASS (append-only) |
+| Hosted Supabase, email delivery, staging, backup/restore | NOT RUN (BLOCKED on owner accounts) |
+| Payments, legal approval | BLOCKED |
+
+Overall: **NOT CERTIFIED**. Launch gates: `docs/repair/FINAL_LAUNCH_GATES.md`; evidence: `docs/repair/RELEASE_EVIDENCE.md`; findings: `docs/repair/FINAL_HARDENING_FINDINGS.md`. Text below is history from earlier stages.
+
+### What this stage added
+- Least-privilege database roles `orindle_worker` and `orindle_app`; `anon`/`authenticated` keep only `security.*`.
+- Staff MFA: enrolment UI at `/mfa`, mandatory second factor for every staff page and action; SQL raises `ORD:mfa_required` when the owner enables `app.require_aal2`.
+- Expiry-aware visibility plus a leased worker sweep; notice/consent versions; account erasure with legal hold; grievance clocks; sponsored and price-disclosure rules; invoice-linked payments; email status ordering.
+- Server-side policy gate and listing validation, so client-side checks are not load-bearing.
+- CI: SHA-pinned actions, gitleaks, append-only migration check, unit/database suites and the load smoke.
+- Docs: `docs/repair/FINAL_*` set; refreshed `SECURITY_MODEL`, `TEST_MATRIX`, `RELEASE_EVIDENCE`; `OWNER_ACTIONS_REQUIRED`, `README`, `KNOWN_LIMITATIONS`, `DECISIONS` (D-51–D-53).
+
+---
+
 # ORINDLE Build Status — Seller Dashboard Retirement & Unified Marketplace UX (in progress)
 
 ## Current status (2026-12-22) — supersedes every section below

@@ -10,7 +10,7 @@ Enter secrets only in the hosting and provider dashboards, never in chat or Git.
 3. **Vercel** (or any Node host): set the variables in `.env.example` (`APP_ENV=staging`).
 4. Schedule `GET /api/cron/outbox` every few minutes with `Authorization: Bearer <CRON_SECRET>`. Without it, failed email is not retried and listings do not expire.
 5. **Resend**: verify the sending domain; add a webhook to `/api/webhooks/resend`.
-6. Register your account, verify it, then run `supabase/scripts/grant-staff.sql`. Staff enrol an authenticator at `/mfa`.
+6. Register your account, verify it, then run `supabase/scripts/grant-staff.sql`. Staff enrol an authenticator at `/mfa`. When every staff member has enrolled, also enable database-level enforcement (new connections only): `alter database postgres set app.require_aal2 = 'on';`.
 7. In `/admin/settings` set listing duration and grievance timings.
 8. Run the smoke checks: register, verify, post, approve, enquire, contact, reset; repeat the two-user access checks.
 

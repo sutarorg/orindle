@@ -5,9 +5,9 @@
 | Gate | Status | Needs |
 |---|---|---|
 | Code: typecheck, lint, unit, database, build, browser, audit | See RELEASE_EVIDENCE | — |
-| CI on this branch | NOT RUN until pushed | push and pull request |
+| CI on this branch | PASS (push run `51097827070`) | re-run on every new commit; open a pull request |
 | Hosted database: migrations, roles, app login | BLOCKED | Supabase project |
-| Auth, TOTP, email templates | BLOCKED | Supabase project |
+| Auth, TOTP, email templates | BLOCKED | Supabase project (staff MFA is verified locally against stand-ins) |
 | Storage upload, serve, delete | BLOCKED | Supabase project |
 | Email delivery and webhook | BLOCKED | Resend domain and keys |
 | Scheduler | BLOCKED | host; a 5-minute Vercel cron needs a plan that allows it (not verified) |

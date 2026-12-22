@@ -8,11 +8,13 @@ Status: **NOT CERTIFIED** (see `FINAL_LAUNCH_GATES.md`). All results are local, 
 | lint | PASS (0 errors, 4 `<img>` warnings) |
 | unit | PASS 15/15 |
 | database | PASS 29/29 |
+| server-side unit (`tests/server.test.ts`) | PASS (inside the 15) |
 | production build | PASS |
 | browser | PASS 12/12, 0 skipped (app connected as `orindle_app`) |
 | load smoke | 0 errors in 2,400 requests; 2,000 listings, concurrency 20; p95 about 1.0–1.4 s on list pages in this sandbox |
 | npm audit | 0 findings |
 | secret scan | local pattern scan and detect-secrets over history: nothing found; gitleaks runs in CI |
+| CI (push `51097827070`) | PASS, all steps (unit, database, build, browser, load, gitleaks, migration check) |
 
 One earlier browser run stayed on the post-ad form after submit (journey 3). The cause was not identified; later runs passed. Treat it as possible flakiness.
 
