@@ -1,4 +1,4 @@
 import type { Metadata } from 'next';
-import { LegalUnavailablePage } from '@/components/legal/legal-unavailable-page';
-export const metadata: Metadata = { title: 'Grievance Redressal · Information unavailable', description: 'Policy information unavailable; publication pending verified owner facts and qualified review.', robots: { index: false, follow: false } };
-export default function Page() { return <LegalUnavailablePage document={{ route: '/grievance', title: 'Grievance Redressal', description: 'Verified grievance contacts and process information.' }} />; }
+import { PolicyPage } from '@/components/legal/policy-page';
+export const metadata: Metadata = { title: 'Grievance Redressal', description: 'ORINDLE support response target and current grievance-channel status.', robots: { index: false, follow: true } };
+export default function Page() { return <PolicyPage slug="grievance" />; }

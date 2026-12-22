@@ -48,9 +48,10 @@ The current public components use centralized design tokens in `app/globals.css`
 
 | Component | Role | Truth/safety constraint | Spec/source |
 |---|---|---|---|
-| `LegalUnavailablePage` | Shared status layout for seven legal/policy routes | Shows no placeholder clauses; makes no identity, jurisdiction, data-processing, cookie, refund, moderation or grievance claims; noindex until approved. | `components/legal/legal-unavailable-page.tsx`; `LEGAL_PUBLICATION_BLOCKERS.md` |
+| `PolicyPage` | Shared policy-content layout for seven legal/policy routes | Renders product-grounded user-facing summaries; routes remain noindex pending owner verification and qualified legal review. | `components/legal/policy-page.tsx`; `lib/policies.ts`; `LEGAL_PUBLICATION_BLOCKERS.md` |
+| `LegalUnavailablePage` | Retained historical status component | No longer used by current policy routes; preserved for reference. | `components/legal/legal-unavailable-page.tsx` |
 | `SystemStatePage` | Reusable safe recovery/status surface for unavailable/unknown states | Static copy only; does not query or mutate authentication, payment, email, listing, rate-limit or service health. | `components/system-state-page.tsx`; relevant per-page 18-part specs |
 | `app/error.tsx` / `app/global-error.tsx` | Route/root recovery boundary | Avoid raw exception/token detail; retry is explicit; no transaction or mutation success implied. | `ERROR_*` / `GLOBAL_ERROR_DESIGN.md` |
-| Legal related-links rail | Links available policy and help destinations | Links do not imply documents are adopted; contact note states current endpoint failure. | `LegalUnavailablePage` |
+| Policy related-links rail | Links current policy summaries and help destinations | Contact note states current endpoint failure; no grievance receipt is implied. | `PolicyPage` |
 
 These are frontend components only. No policy CMS, auth, email provider, payment provider, operational health API or grievance intake is connected.

@@ -169,3 +169,14 @@ Earlier validation outcomes for public routes and auth UI are historical and do 
 - Production-server HTTP smoke checks: legal/system routes returned expected 200; unknown route returned 404; routes rendered their H1 and noindex metadata; all seven legal routes were absent from sitemap; `/api/contact` POST returned 503.
 - `git diff --check`: passed.
 - **Still unverified:** Browser visual review, six viewport checks, keyboard/screen reader audit, accessibility conformance, legal counsel review, legal applicability, owner facts, backend/provider integrations, production runtime/cookie inventory, and launch readiness.
+
+## Follow-up UX, policy content and guide update
+
+- [x] Added Ahmedabad, Kolkata and Jaipur to the shared city selector configuration used by search and city routes; aligned the mobile location selector to the left.
+- [x] Kept the selected category visible in the search bar after applying the refine-search filter and preserved the category in subsequent searches.
+- [x] Removed the Help search/filter card and the specified About-page notice.
+- [x] Replaced the seven legal/policy unavailable shells with product-grounded user-facing summaries. The refund policy states no refunds, subject to non-waivable legal requirements; grievance content states the owner-provided 1–4 hour initial response target but does not imply successful receipt.
+- [x] Added four practical Guides articles and linked their routes in the sitemap.
+- [x] Removed the specified Contact card; displayed the 1–4 hour response target with an explicit note that the contact endpoint is not connected and cannot confirm receipt.
+- [x] On tablet widths, moved Price range beside Category and styled Clear filters as a matching neutral-grey button beside Apply filters. Replaced lime focus/selection rectangles with neutral focus outlines while retaining keyboard focus visibility.
+- [ ] Policy summaries remain noindex and out of the sitemap pending owner verification of missing operational details and qualified legal review. Verified grievance officer/contact information and a working intake channel remain unavailable; privacy/data-retention and production-cookie inventories require deployment review.

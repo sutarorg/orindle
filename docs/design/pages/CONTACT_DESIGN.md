@@ -99,6 +99,6 @@ No false success. Future handler persists and sends through Resend to tejassutar
 
 ## Prompt 5 extension — actual service boundary
 - `/api/contact` is confirmed to return 503/unavailable. The form must present failure and must not suggest a message, legal notice, complaint or grievance was accepted or delivered.
-- No verified public alternate email/address/phone, grievance officer or response timeline is supplied. Do not add `mailto:` links or statutory time promises by convention.
-- `/grievance` is therefore an unavailable, noindex page pending owner/counsel inputs. Prompt 6 must implement persistence and email delivery as separate outcomes, plus a verified formal channel before claiming receipt.
+- The owner has supplied a 1–4 hour target for an initial response after a message is successfully received. This is not a guarantee of resolution or a statutory timeline; the current contact endpoint cannot confirm receipt. Do not add unverified alternate email/address/phone details or a grievance officer.
+- `/grievance` now states the supplied response target and the current missing formal channel/officer details. It remains noindex. Prompt 6 must implement persistence and email delivery as separate outcomes, plus a verified formal channel before claiming receipt.
 - System state pages link to Contact only as service-status context, not a working escalation route.

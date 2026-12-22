@@ -1,6 +1,6 @@
 # Legal/policy publication blockers — Prompt 5
 
-**Status:** Publication is blocked. This is an owner/counsel intake checklist, not legal advice or a conclusion about which laws apply. No policy route should be indexed or represented as an adopted contract until the facts below are supplied, validated and reviewed by qualified counsel.
+**Status:** User-facing policy summaries are now present on the seven routes, using repository facts and the owner-provided no-refunds rule and 1–4 hour support-response target. They remain noindex and excluded from the sitemap. This checklist is still an owner/counsel intake document, not legal advice or a conclusion about which laws apply; do not represent the current summaries as counsel-approved or fully adopted legal terms until missing facts are supplied, validated and reviewed.
 
 ## Facts required from the product owner
 
