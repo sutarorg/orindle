@@ -11,7 +11,7 @@
 **Primary job:** Find an accurate answer and reach a real next step.
 
 ## 3. User intent and entry points
-Users may arrive from the public navigation, homepage, search/category links, an external deep link, or a return visit. Keep the current route/context legible; provide a safe path to the next action and a route back to a useful parent page. Search help, expand question, visit relevant page, contact.
+Users may arrive from the public navigation, homepage, search/category links, an external deep link, or a return visit. Keep the current route/context legible; provide a safe path to the next action and a route back to a useful parent page. Expand a question, visit a relevant page, or contact support.
 
 ## 4. Research evidence
 | Source URL | Publisher/date | Accessed | Relevant finding | Applied design decision |
@@ -28,7 +28,7 @@ Users may arrive from the public navigation, homepage, search/category links, an
 Search; topic groups; FAQ answers; links to relevant current flows; contact availability caveat.
 
 ## 6. Layout composition
-- **Desktop (≥1024px):** Desktop searchable list with topic control; mobile search and accordion list.
+- **Desktop (≥1024px):** Native FAQ disclosures in a readable single-column list; the search/filter card has been removed at all viewport sizes.
 - **Tablet (768–1023px):** preserve the primary content order, reduce columns only where cards remain legible, and move secondary controls above results.
 - **Mobile (<768px):** stack in task order; keep primary action near its context; use 18px page gutters and no horizontal overflow. Maximum global content width is 1240px.
 
@@ -99,5 +99,5 @@ No unsupported response-time/SLA/policy promises; avoid saying unsupported featu
 ## Prompt 5 extension — legal and system recovery coverage
 - Keep Help answers aligned with `/terms`, `/privacy`, `/cookies`, `/refund-policy`, `/prohibited-items`, `/community-guidelines` and `/grievance`; each is currently an explicit unavailable notice, not an adopted policy.
 - Distinguish `/unauthorized`, `/session-expired`, `/maintenance`, `/listing-unavailable`, `/rate-limited`, payment and email state pages as frontend uncertainty only. Do not represent them as live backend determinations.
-- Contact form still reaches an endpoint that returns HTTP 503; no submission success or grievance receipt may be promised. See `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.
-- New research and legal publication blockers: `docs/design/DESIGN_RESEARCH_INDEX.md` and `docs/design/LEGAL_PUBLICATION_BLOCKERS.md`.
+- The Help search/filter card has been removed; the current FAQ is shown as native disclosures. The contact form still reaches an endpoint that returns HTTP 503; no submission success or grievance receipt may be promised. See `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.
+- Policy routes now contain product-grounded summaries but remain noindex pending review. Publication blockers: `docs/design/DESIGN_RESEARCH_INDEX.md` and `docs/design/LEGAL_PUBLICATION_BLOCKERS.md`.

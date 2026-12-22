@@ -1,4 +1,4 @@
 import type { Metadata } from 'next';
-import { LegalUnavailablePage } from '@/components/legal/legal-unavailable-page';
-export const metadata: Metadata = { title: 'Cookie Policy · Information unavailable', description: 'Policy information unavailable; publication pending verified owner facts and qualified review.', robots: { index: false, follow: false } };
-export default function Page() { return <LegalUnavailablePage document={{ route: '/cookies', title: 'Cookie Policy', description: 'Information about cookies and similar technologies.' }} />; }
+import { PolicyPage } from '@/components/legal/policy-page';
+export const metadata: Metadata = { title: 'Cookie Policy', description: 'Information about cookies and similar technologies used by ORINDLE.', robots: { index: false, follow: true } };
+export default function Page() { return <PolicyPage slug="cookies" />; }

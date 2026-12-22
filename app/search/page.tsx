@@ -22,7 +22,7 @@ export default async function SearchPage({ searchParams }: Props) {
         <span className="eyebrow">Search ORINDLE</span>
         <h1>{heading}</h1>
         <p>Search the marketplace by keyword and location. Your search stays in the page address so you can return to it later.</p>
-        <SearchBox city={params.city ?? ''} query={params.q ?? ''} />
+        <SearchBox city={params.city ?? ''} query={params.q ?? ''} category={params.category ?? ''} />
       </div>
     </section>
     <section className="page-body listing-page-body">

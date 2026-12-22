@@ -10,12 +10,12 @@
 | `/seller/[username]` | Implemented unavailable state | `SELLER_PROFILE_DESIGN.md` | Page intro, empty state | Future public profile/status/inventory query |
 | `/pricing` | Implemented | `PRICING_DESIGN.md` | Plan cards, comparison table | Product-contract constants; no checkout |
 | `/how-it-works` | Implemented | `HOW_IT_WORKS_DESIGN.md` | Process cards, safety note | Product contract; seller operations unresolved |
-| `/guides` | Implemented empty state | `GUIDES_INDEX_DESIGN.md` | Empty state | Future published CMS content |
-| `/guides/[slug]` | Implemented unpublished state | `GUIDE_DETAIL_DESIGN.md` | Article panel | Future published content lookup |
-| `/about` | Implemented | `ABOUT_DESIGN.md` | Prose, principle cards | No company history/registration claims supplied |
-| `/help` | Implemented | `HELP_DESIGN.md` | Search form, native FAQ disclosure | Local starter FAQ; policy review needed |
+| `/guides` | Implemented with four practical guides | `GUIDES_INDEX_DESIGN.md` | Guide cards | Editorial guidance; not a transaction guarantee |
+| `/guides/[slug]` | Implemented for four published slugs | `GUIDE_DETAIL_DESIGN.md` | Guide article | Static guide copy; no CMS required |
+| `/about` | Implemented | `ABOUT_DESIGN.md` | Prose, principle cards | Company history/registration claims remain excluded |
+| `/help` | Implemented | `HELP_DESIGN.md` | Native FAQ disclosures; no search card | Local starter FAQ; contact service remains unavailable |
 | `/safety-tips` | Implemented | `SAFETY_TIPS_DESIGN.md` | Safety cards, disclaimer | Operational reporting path unavailable |
-| `/contact` | Implemented unavailable form | `CONTACT_DESIGN.md` | ContactForm | `/api/contact` returns 503; Stage 6 integration required |
+| `/contact` | Implemented with unavailable form and response target | `CONTACT_DESIGN.md` | ContactForm, 1–4 hour initial response target | `/api/contact` returns 503; no receipt or delivery claim |
 | `/saved` | Implemented signed-out state | `SAVED_LISTINGS_DESIGN.md` | Disabled sign-in, empty state | Future auth and saved-listing service |
 | `/locations/[city]` | Implemented no-inventory, noindex | `CITY_LANDING_DESIGN.md` | CategoryGrid, empty state | Starter supported-city config; inventory gate absent |
 | `/locations/[city]/[category]` | Implemented no-inventory, noindex | `CITY_CATEGORY_LANDING_DESIGN.md` | Breadcrumb, empty state | Future supply threshold and local context policy |
@@ -103,13 +103,13 @@ No new `/api` endpoint has been enabled. `/api/contact` remains an explicit 503 
 
 | Route | Page | State / constraint | Design spec |
 |---|---|---|---|
-| `/terms` | Terms of Service | Unavailable; noindex; publication blocked | `TERMS_DESIGN.md` |
-| `/privacy` | Privacy Policy | Unavailable; noindex; data map/counsel blocked | `PRIVACY_DESIGN.md` |
-| `/cookies` | Cookie Policy | Unavailable; noindex; runtime inventory blocked | `COOKIES_DESIGN.md` |
-| `/refund-policy` | Refund/cancellation | Unavailable; noindex; provider/owner/counsel blockers | `REFUND_POLICY_DESIGN.md` |
-| `/prohibited-items` | Prohibited items | Unavailable; noindex; approved policy blocked | `PROHIBITED_ITEMS_DESIGN.md` |
-| `/community-guidelines` | Community guidelines | Unavailable; noindex; moderation policy blocked | `COMMUNITY_GUIDELINES_DESIGN.md` |
-| `/grievance` | Grievance redressal | Unavailable; noindex; verified contact/process/counsel blocked | `GRIEVANCE_DESIGN.md` |
+| `/terms` | Terms of Service | Product-grounded draft content; noindex pending legal review | `TERMS_DESIGN.md` |
+| `/privacy` | Privacy Policy | Current frontend facts summarized; full data map/review pending; noindex | `PRIVACY_DESIGN.md` |
+| `/cookies` | Cookie Policy | Source-level summary; production runtime audit pending; noindex | `COOKIES_DESIGN.md` |
+| `/refund-policy` | Refund/cancellation | Owner-directed no-refunds rule; legal/billing review pending; noindex | `REFUND_POLICY_DESIGN.md` |
+| `/prohibited-items` | Prohibited items | Practical rule summary; legal/moderation review pending; noindex | `PROHIBITED_ITEMS_DESIGN.md` |
+| `/community-guidelines` | Community guidelines | Practical standards; enforcement workflow pending; noindex | `COMMUNITY_GUIDELINES_DESIGN.md` |
+| `/grievance` | Grievance redressal | 1–4 hour response target stated; formal channel/officer details pending; noindex | `GRIEVANCE_DESIGN.md` |
 | `/unauthorized` | Access status | Cannot verify access; UI is not authorization | `UNAUTHORIZED_DESIGN.md` |
 | `/session-expired` | Session status | Cannot verify expiry or mutate session | `SESSION_EXPIRED_DESIGN.md` |
 | `/maintenance` | Service status | No live monitoring connection | `MAINTENANCE_DESIGN.md` |
@@ -124,4 +124,4 @@ No new `/api` endpoint has been enabled. `/api/contact` remains an explicit 503 
 | `/email/failed` | Email state | No delivery result | `EMAIL_FAILED_DESIGN.md` |
 | `app/error.tsx`, `app/global-error.tsx` | Route/root error boundaries | Safe fallback, no operation result asserted | `GLOBAL_ERROR_DESIGN.md` |
 
-Seven legal routes remain noindex and excluded from `app/sitemap.ts`. The `/api/contact` route remains 503. Policy routes do not publish boilerplate or legal conclusions. System routes are static informational states; Prompt 6 must provide server-authoritative auth, payment, email, listing, service health, rate limiting and contact/grievance integrations. Source limitations and publication gate: `docs/design/LEGAL_PUBLICATION_BLOCKERS.md`; integration work: `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.
+Seven legal routes contain user-facing policy summaries, remain noindex and are excluded from `app/sitemap.ts` pending owner verification and qualified legal review. The `/api/contact` route remains 503. The grievance page states the owner-provided 1–4 hour response target but does not claim receipt or resolution; verified grievance officer/contact details and an operational channel are still required. System routes are static informational states; Prompt 6 must provide server-authoritative auth, payment, email, listing, service health, rate limiting and contact/grievance integrations. Source limitations and publication gate: `docs/design/LEGAL_PUBLICATION_BLOCKERS.md`; integration work: `docs/design/PROMPT_6_LEGAL_SYSTEM_HANDOFF.md`.

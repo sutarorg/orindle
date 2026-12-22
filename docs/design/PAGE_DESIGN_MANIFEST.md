@@ -12,10 +12,10 @@ This stage covers 17 public routes. Each listed route has a separate design spec
 | [SELLER_PROFILE_DESIGN.md](pages/SELLER_PROFILE_DESIGN.md) | `/seller/[username]` | Seller profile | Implemented; unavailable state |
 | [PRICING_DESIGN.md](pages/PRICING_DESIGN.md) | `/pricing` | Pricing | Implemented; exact product contract |
 | [HOW_IT_WORKS_DESIGN.md](pages/HOW_IT_WORKS_DESIGN.md) | `/how-it-works` | How it works | Implemented |
-| [GUIDES_INDEX_DESIGN.md](pages/GUIDES_INDEX_DESIGN.md) | `/guides` | Guides index | Implemented; empty until CMS content |
-| [GUIDE_DETAIL_DESIGN.md](pages/GUIDE_DETAIL_DESIGN.md) | `/guides/[slug]` | Guide detail | Implemented; unpublished state |
+| [GUIDES_INDEX_DESIGN.md](pages/GUIDES_INDEX_DESIGN.md) | `/guides` | Guides index | Implemented; four static practical guides |
+| [GUIDE_DETAIL_DESIGN.md](pages/GUIDE_DETAIL_DESIGN.md) | `/guides/[slug]` | Guide detail | Implemented; four static articles |
 | [ABOUT_DESIGN.md](pages/ABOUT_DESIGN.md) | `/about` | About | Implemented; verified facts only |
-| [HELP_DESIGN.md](pages/HELP_DESIGN.md) | `/help` | Help centre | Implemented; searchable local FAQ |
+| [HELP_DESIGN.md](pages/HELP_DESIGN.md) | `/help` | Help centre | Implemented; local FAQ with no search card |
 | [SAFETY_TIPS_DESIGN.md](pages/SAFETY_TIPS_DESIGN.md) | `/safety-tips` | Safety tips | Implemented; no guarantee claims |
 | [CONTACT_DESIGN.md](pages/CONTACT_DESIGN.md) | `/contact` | Contact | Implemented; endpoint honestly unavailable |
 | [SAVED_LISTINGS_DESIGN.md](pages/SAVED_LISTINGS_DESIGN.md) | `/saved` | Saved listings | Implemented; auth unavailable |
@@ -89,17 +89,17 @@ Implementation boundary and typed proposal: `lib/admin-contracts.ts`, `lib/admin
 
 ## Stage 5 — Legal and system frontend (20 separate 18-part specifications)
 
-New policy routes contain unavailable notices only and are noindex/omitted from sitemap pending operator facts and qualified counsel review. Recovery states are static informational frontends, not backend outcomes.
+The policy routes now contain user-facing summaries based on known ORINDLE product facts and the owner-provided no-refund and 1–4 hour support-response instructions. They remain noindex and omitted from the sitemap pending owner verification of missing operational details and qualified legal review. Recovery states remain static informational frontends, not backend outcomes.
 
 | File | Route/state | Page | Current state |
 |---|---|---|---|
-| [TERMS_DESIGN.md](pages/TERMS_DESIGN.md) | `/terms` | Terms of Service | Policy text blocked; noindex |
-| [PRIVACY_DESIGN.md](pages/PRIVACY_DESIGN.md) | `/privacy` | Privacy Policy | Data map/counsel blocked; noindex |
-| [COOKIES_DESIGN.md](pages/COOKIES_DESIGN.md) | `/cookies` | Cookie Policy | Runtime vendor inventory blocked; noindex |
-| [REFUND_POLICY_DESIGN.md](pages/REFUND_POLICY_DESIGN.md) | `/refund-policy` | Refund and Cancellation | Provider lifecycle/counsel blocked; noindex |
-| [PROHIBITED_ITEMS_DESIGN.md](pages/PROHIBITED_ITEMS_DESIGN.md) | `/prohibited-items` | Prohibited Items | Owner-approved rules/counsel blocked; noindex |
-| [COMMUNITY_GUIDELINES_DESIGN.md](pages/COMMUNITY_GUIDELINES_DESIGN.md) | `/community-guidelines` | Community Guidelines | Owner policy/enforcement workflow blocked; noindex |
-| [GRIEVANCE_DESIGN.md](pages/GRIEVANCE_DESIGN.md) | `/grievance` | Grievance Redressal | Contact/identity/process/timelines blocked; noindex |
+| [TERMS_DESIGN.md](pages/TERMS_DESIGN.md) | `/terms` | Terms of Service | Product-grounded draft; legal review pending; noindex |
+| [PRIVACY_DESIGN.md](pages/PRIVACY_DESIGN.md) | `/privacy` | Privacy Policy | Current frontend facts summarized; full data map/review pending; noindex |
+| [COOKIES_DESIGN.md](pages/COOKIES_DESIGN.md) | `/cookies` | Cookie Policy | Source-level summary; production runtime audit pending; noindex |
+| [REFUND_POLICY_DESIGN.md](pages/REFUND_POLICY_DESIGN.md) | `/refund-policy` | Refund and Cancellation | Owner-directed no-refunds rule stated; legal/billing review pending; noindex |
+| [PROHIBITED_ITEMS_DESIGN.md](pages/PROHIBITED_ITEMS_DESIGN.md) | `/prohibited-items` | Prohibited Items | Practical rule summary; legal/moderation review pending; noindex |
+| [COMMUNITY_GUIDELINES_DESIGN.md](pages/COMMUNITY_GUIDELINES_DESIGN.md) | `/community-guidelines` | Community Guidelines | Practical standards; enforcement workflow pending; noindex |
+| [GRIEVANCE_DESIGN.md](pages/GRIEVANCE_DESIGN.md) | `/grievance` | Grievance Redressal | 1–4 hour response target stated; formal channel/ officer details pending; noindex |
 | [UNAUTHORIZED_DESIGN.md](pages/UNAUTHORIZED_DESIGN.md) | `/unauthorized` | Access cannot be verified | Static status; no authz |
 | [SESSION_EXPIRED_DESIGN.md](pages/SESSION_EXPIRED_DESIGN.md) | `/session-expired` | Session state unavailable | Static status; no session |
 | [MAINTENANCE_DESIGN.md](pages/MAINTENANCE_DESIGN.md) | `/maintenance` | Service status unavailable | Static status; no health probe |

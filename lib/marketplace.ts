@@ -11,7 +11,7 @@ export const categories: { name: string; slug: string; image: string; descriptio
   { name: 'Sports & Hobbies', slug: 'sports-hobbies', image: '/categories/sports-hobbies.webp', description: 'Sports, crafts and hobbies' },
   { name: 'Tools & Services', slug: 'tools-services', image: '/categories/tools-services.webp', description: 'Tools and local services' },
 ];
-export const cities = ['Pune', 'Mumbai', 'Bengaluru', 'New Delhi', 'Hyderabad', 'Chennai'];
+export const cities = ['Pune', 'Mumbai', 'Bengaluru', 'New Delhi', 'Hyderabad', 'Chennai', 'Ahmedabad', 'Kolkata', 'Jaipur'];
 export const listingSourceStatus = 'No live listing source is connected yet. Listings will appear here when marketplace data is available.';
 export const pricing = [
   { name: 'Free', price: '₹0', cadence: 'forever', emphasis: false, benefits: ['Up to 10 active listings at one time', 'Up to 5 photos per listing', 'Standard search placement', 'Basic seller profile', 'Buyer enquiries, Call and WhatsApp', 'Manage and edit your ads'] },

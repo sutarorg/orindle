@@ -35,15 +35,15 @@ export function ListingFilters(props: Props) {
         <span className="filter-symbol" aria-hidden="true"><SlidersHorizontal size={18} /></span>
         <div><h2 id="filter-title">Refine search</h2><p>Choose what matters to you</p></div>
       </div>
-      {fixedCategory && categoryName && <div className="filter-field"><span className="filter-label">Category</span><div className="selected-category"><span>{categoryName}</span><Link href="/categories" aria-label="Change category">Change</Link></div><input type="hidden" name="category" value={category} /></div>}
-      {!fixedCategory && <label className="filter-field"><span className="filter-label">Category</span><span className="select-wrap"><select name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></span></label>}
+      {fixedCategory && categoryName && <div className="filter-field filter-category"><span className="filter-label">Category</span><div className="selected-category"><span>{categoryName}</span><Link href="/categories" aria-label="Change category">Change</Link></div><input type="hidden" name="category" value={category} /></div>}
+      {!fixedCategory && <label className="filter-field filter-category"><span className="filter-label">Category</span><span className="select-wrap"><select name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></span></label>}
       <fieldset className="filter-field filter-condition">
         <legend className="filter-label">Condition</legend>
         <label><input type="radio" name="condition" value="" defaultChecked={!condition} /><span>Any condition</span></label>
         <label><input type="radio" name="condition" value="new" defaultChecked={condition === 'new'} /><span>New</span></label>
         <label><input type="radio" name="condition" value="used" defaultChecked={condition === 'used'} /><span>Used</span></label>
       </fieldset>
-      <fieldset className="filter-field">
+      <fieldset className="filter-field filter-price">
         <legend className="filter-label">Price range</legend>
         <div className="price-inputs"><label><span className="sr-only">Minimum price in rupees</span><span aria-hidden="true">₹</span><input name="min" inputMode="numeric" pattern="[0-9]*" placeholder="Min" defaultValue={min} /></label><span className="price-divider" aria-hidden="true">–</span><label><span className="sr-only">Maximum price in rupees</span><span aria-hidden="true">₹</span><input name="max" inputMode="numeric" pattern="[0-9]*" placeholder="Max" defaultValue={max} /></label></div>
       </fieldset>
