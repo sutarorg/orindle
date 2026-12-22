@@ -1,14 +1,16 @@
 # Owner actions
 
+See also `FINAL_LAUNCH_GATES.md` and `FINAL_OWNER_LEGAL_INTAKE.md`.
+
 Enter secrets only in the hosting and provider dashboards, never in chat or Git.
 
 ## To get a staging site
-1. **Supabase**: create a staging project; apply `supabase/migrations/` in order (`supabase db push`); confirm bucket `listing-media` is private.
-2. Supabase Auth: require email confirmation; minimum password length 10; set Site URL and allow `<SITE_URL>/auth/callback`; configure your own SMTP (for Resend). Recommended templates link to `<SITE_URL>/auth/confirm?token_hash={{ .TokenHash }}&type=email` (recovery: `type=recovery`), which also works across devices.
+1. **Supabase**: create a staging project; apply `supabase/migrations/` in order (`supabase db push`); confirm bucket `listing-media` is private. Run `supabase/scripts/enable-app-login.sql`, set its password, and use `orindle_app` in `DATABASE_URL`.
+2. Supabase Auth: require email confirmation; minimum password length 10; set Site URL and allow `<SITE_URL>/auth/callback`; configure your own SMTP (for Resend). Recommended templates link to `<SITE_URL>/auth/confirm?token_hash={{ .TokenHash }}&type=email` (recovery: `type=recovery`), which also works across devices. Enable TOTP multi-factor.
 3. **Vercel** (or any Node host): set the variables in `.env.example` (`APP_ENV=staging`).
 4. Schedule `GET /api/cron/outbox` every few minutes with `Authorization: Bearer <CRON_SECRET>`. Without it, failed email is not retried and listings do not expire.
 5. **Resend**: verify the sending domain; add a webhook to `/api/webhooks/resend`.
-6. Register your account, verify it, then run `supabase/scripts/grant-staff.sql`.
+6. Register your account, verify it, then run `supabase/scripts/grant-staff.sql`. Staff enrol an authenticator at `/mfa`.
 7. In `/admin/settings` set listing duration and grievance timings.
 8. Run the smoke checks: register, verify, post, approve, enquire, contact, reset; repeat the two-user access checks.
 

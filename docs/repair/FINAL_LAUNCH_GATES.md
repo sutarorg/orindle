@@ -1,0 +1,23 @@
+# Launch gates (2026-12-22)
+
+**Verdict: NOT CERTIFIED. Do not launch.** Local engineering checks are one gate of several.
+
+| Gate | Status | Needs |
+|---|---|---|
+| Code: typecheck, lint, unit, database, build, browser, audit | See RELEASE_EVIDENCE | — |
+| CI on this branch | NOT RUN until pushed | push and pull request |
+| Hosted database: migrations, roles, app login | BLOCKED | Supabase project |
+| Auth, TOTP, email templates | BLOCKED | Supabase project |
+| Storage upload, serve, delete | BLOCKED | Supabase project |
+| Email delivery and webhook | BLOCKED | Resend domain and keys |
+| Scheduler | BLOCKED | host; a 5-minute Vercel cron needs a plan that allows it (not verified) |
+| Staging smoke and two-account isolation | BLOCKED | deployment |
+| Backup and restore drill | BLOCKED | Supabase project |
+| Manual accessibility | NOT RUN | a person with keyboard and screen reader |
+| Operator details, approved policies | BLOCKED | owner, counsel |
+| E-Commerce Amendment Rules (from 1 January 2027) | FAIL | findings O-01 to O-03 |
+| Premium payments | BLOCKED | provider approval, then build |
+
+Order: owner intake → staging → hosted gates → counsel sign-off → production.
+Rollback: redeploy the previous build. The migration is forward-only; take a backup before applying it.
+Builds made before this migration fail against it (they call service operations without the worker role grants), so deploy both together.

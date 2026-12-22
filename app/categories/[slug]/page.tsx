@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
-import { categories } from '@/lib/marketplace';
+import { allCategories } from '@/lib/server/categories';
 import { ListingFilters } from '@/components/listing-filters';
 import { SearchResults } from '@/components/search-results';
 import { parseSearch } from '@/lib/search-params';
@@ -12,13 +12,13 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const category = categories.find((item) => item.slug === slug);
-  return { title: category ? `${category.name} listings` : 'Category not found', alternates: { canonical: `/categories/${slug}` }, robots: { index: Boolean(category) && await indexable(slug, null), follow: true } };
+  const category = (await allCategories()).find((item) => item.slug === slug);
+  return { title: category ? `${category.name} listings` : 'Category not found', alternates: { canonical: `/categories/${slug}` }, robots: { index: Boolean(category?.active) && await indexable(slug, null), follow: true } };
 }
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-  const category = categories.find((item) => item.slug === slug);
+  const category = (await allCategories()).find((item) => item.slug === slug);
   if (!category) notFound();
 
   return <>
@@ -28,6 +28,7 @@ export default async function CategoryPage({ params }: Props) {
         <span className="eyebrow">Browse category</span>
         <h1>{category.name}</h1>
         <p>{category.description}. Refine your search below.</p>
+        {!category.active && <p className="notice">New listings are not being accepted in this category.</p>}
         <div className="category-quick-links"><Link href="/categories"><ArrowRight size={15} aria-hidden="true" /> All categories</Link><Link href="/search"><Search size={15} aria-hidden="true" /> Search all listings</Link></div>
       </div>
     </section>

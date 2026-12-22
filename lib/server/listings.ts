@@ -16,10 +16,11 @@ export const PAGE_SIZE = 20;
 export async function searchListings(filters: SearchFilters) {
   const { where, order, params } = filterSql(filters);
   return asViewer(null, async (q) => {
-    const items = await q<ListingCard>(`select ${CARD} from public.listings l where ${where} order by ${order} limit ${PAGE_SIZE + 1} offset ${(filters.page - 1) * PAGE_SIZE}`, params);
-    const sponsored = filters.page === 1
-      ? await q<ListingCard>(`select ${CARD}, true as sponsored from public.listings l where ${where} and l.id in (select public.featured_listing_ids()) order by md5(l.id::text || current_date::text) limit 3`, params)
-      : [];
+    // Chosen first so the same listings can be left out of the organic list: no card appears twice.
+    const promoted = await q<ListingCard>(`select ${CARD}, true as sponsored from public.listings l where ${where} and l.id in (select public.featured_listing_ids()) order by md5(l.id::text || current_date::text) limit 3`, params);
+    const excluded = `$${params.length + 1}::uuid[]`;
+    const items = await q<ListingCard>(`select ${CARD} from public.listings l where ${where} and l.id <> all(${excluded}) order by ${order} limit ${PAGE_SIZE + 1} offset ${(filters.page - 1) * PAGE_SIZE}`, [...params, promoted.map((p) => p.id)]);
+    const sponsored = filters.page === 1 ? promoted : [];
     const total = await q<{ n: number }>(`select count(*)::int as n from public.listings l where ${where}`, params);
     return { items: items.slice(0, PAGE_SIZE), sponsored, total: total[0]?.n ?? 0, hasNext: items.length > PAGE_SIZE };
   });

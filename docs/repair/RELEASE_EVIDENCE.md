@@ -1,4 +1,24 @@
-# Release evidence (2026-12-22, branch `arena/c8297d56-orindle`)
+# Release evidence (2026-12-22, branch `arena/3eaf1984-orindle`)
+
+Status: **NOT CERTIFIED** (see `FINAL_LAUNCH_GATES.md`). All results are local, with embedded PostgreSQL and stand-ins for Auth, Storage and email.
+
+| Gate | Result |
+|---|---|
+| typecheck | PASS |
+| lint | PASS (0 errors, 4 `<img>` warnings) |
+| unit | PASS 15/15 |
+| database | PASS 29/29 |
+| production build | PASS |
+| browser | PASS 12/12, 0 skipped (app connected as `orindle_app`) |
+| load smoke | 0 errors in 2,400 requests; 2,000 listings, concurrency 20; p95 about 1.0–1.4 s on list pages in this sandbox |
+| npm audit | 0 findings |
+| secret scan | local pattern scan and detect-secrets over history: nothing found; gitleaks runs in CI |
+
+One earlier browser run stayed on the post-ad form after submit (journey 3). The cause was not identified; later runs passed. Treat it as possible flakiness.
+
+---
+
+## Earlier record (branch `arena/c8297d56-orindle`)
 
 Status: **INCOMPLETE** for the full brief; core journeys work against test stand-ins. **Not launch ready.**
 

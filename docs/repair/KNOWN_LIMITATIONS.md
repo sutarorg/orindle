@@ -1,3 +1,5 @@
+> 2026-12-22 hardening changed several items below. Current open items: `FINAL_HARDENING_FINDINGS.md`.
+
 # Known limitations
 
 Not built:

@@ -17,7 +17,7 @@ export async function processPhoto(input: Buffer) {
     const source = () => sharp(input, { limitInputPixels: 40_000_000, failOn: 'warning' });
     const meta = await source().metadata();
     const { width = 0, height = 0 } = meta;
-    if (meta.format !== magic || Math.min(width, height) < 200 || Math.max(width, height) > 8000 || Math.max(width, height) / Math.min(width, height) > 5) throw invalid();
+    if (meta.format !== magic || (meta.pages ?? 1) > 1 || Math.min(width, height) < 200 || Math.max(width, height) > 8000 || Math.max(width, height) / Math.min(width, height) > 5) throw invalid();
     const full = await source().rotate().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
     const thumb = await source().rotate().resize(480, 480, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 76 }).toBuffer();
     return { full: full.data, thumb, width: full.info.width, height: full.info.height, bytes: full.data.length };

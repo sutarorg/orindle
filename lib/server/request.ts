@@ -6,10 +6,21 @@ import { env } from './env';
 
 export const keyedHash = (value: string) => createHmac('sha256', env().appSecret ?? '').update(value).digest('hex').slice(0, 32);
 
-/** Trusts the hosting proxy's forwarding headers. Verify this for the chosen host. */
+/**
+ * Client address, only from a header the hosting edge is known to overwrite. Vercel overwrites
+ * x-real-ip; other hosts must name their header in TRUSTED_IP_HEADER. Without one, strict
+ * environments ignore client-supplied headers and all callers share one bucket.
+ */
+export function clientIp(h: Headers) {
+  const { trustedIpHeader, appEnv } = env();
+  if (trustedIpHeader) return h.get(trustedIpHeader)?.split(',')[0]?.trim() || 'unknown';
+  if (appEnv === 'production' || appEnv === 'staging') return 'unknown';
+  return h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+}
+
 export async function visitor() {
   const h = await headers();
-  const ip = h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+  const ip = clientIp(h);
   const ua = h.get('user-agent') ?? '';
   return { ipHash: keyedHash(ip), visitorHash: keyedHash(`${ip}|${ua}`), bot: !ua || /bot|crawl|spider|slurp|preview|curl|wget/i.test(ua) };
 }
@@ -24,6 +35,11 @@ export async function limit(key: string, max: number, seconds: number) {
 export function sameOrigin(request: Request) {
   const origin = request.headers.get('origin');
   if (!origin) return false;
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
-  try { return new URL(origin).host === host || origin === env().siteUrl; } catch { return false; }
+  const { siteUrl, appEnv } = env();
+  try {
+    const url = new URL(origin);
+    if (siteUrl && url.origin === new URL(siteUrl).origin) return true;
+    // Previews are served under generated host names; strict environments accept SITE_URL only.
+    return appEnv !== 'production' && appEnv !== 'staging' && url.host === request.headers.get('host');
+  } catch { return false; }
 }

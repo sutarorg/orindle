@@ -42,8 +42,13 @@ export function asViewer<T>(identity: DbIdentity | null, work: (query: Query) =>
   }, work);
 }
 
-/** Bypasses RLS. Only for server-owned operations (webhooks, outbox, rate limits, contact reveal). */
-export const asService = <T>(work: (query: Query) => Promise<T>) => transaction(async () => {}, work);
+/**
+ * Server-owned operations (webhooks, outbox, rate limits, contact reveal). Runs as `orindle_worker`,
+ * which has no table access and can execute only the functions granted to it. If the role cannot be
+ * assumed the transaction fails; it never falls back to the connection's own privileges.
+ */
+export const asService = <T>(work: (query: Query) => Promise<T>) =>
+  transaction(async (client) => { await client.query('set local role orindle_worker'); }, work);
 
 export async function closePool() {
   await globalPool.orindlePool?.end();

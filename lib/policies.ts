@@ -89,7 +89,7 @@ export const policyDocuments: Record<string, PolicyDocument> = {
     summary: 'How to raise a grievance and what happens next.',
     sections: [
       { heading: 'What to include', paragraphs: ['Use the Contact page and choose Grievance or complaint. Include a short description, the relevant page or listing link, the date and the outcome you want. You get a reference number when it is saved. Do not include passwords, OTPs, PINs or full payment credentials.'] },
-      { heading: 'Response time', paragraphs: ['ORINDLE’s stated target for an initial response to a successfully received support request is 1–4 hours. This is a response-time target, not a guarantee that an issue will be resolved within that time. It does not replace any statutory acknowledgement or resolution timelines that may apply.'] },
+      { heading: 'Response time', paragraphs: ['Any target for an initial response to a successfully received support request is shown on the Contact page. A target is not a guarantee that an issue will be resolved within that time. It does not replace any statutory acknowledgement or resolution timelines that may apply.'] },
       { heading: 'Grievance officer', paragraphs: ['Grievance officer details are shown on this page only once the operator has supplied and configured them. Statutory acknowledgement and resolution timelines must be confirmed by the operator before launch.'] },
       { heading: 'Urgent safety or legal matters', paragraphs: ['If you face immediate danger or suspect a crime, contact the appropriate local emergency service or law-enforcement authority. Do not wait for a marketplace response to an urgent matter.'] },
     ],

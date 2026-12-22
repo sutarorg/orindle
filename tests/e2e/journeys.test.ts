@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import type { Browser, Page } from 'playwright-core';
 import { launchBrowser } from '../support/browser.mjs';
 import AxeBuilder from '@axe-core/playwright';
 import pg from 'pg';
 import sharp from 'sharp';
+import { guides } from '../../lib/guides';
+import { totp } from '../support/totp.mjs';
 import { startStack } from '../support/stack.mjs';
 
 type Stack = Awaited<ReturnType<typeof startStack>>;
@@ -32,7 +34,9 @@ async function register(page: Page, name: string, address: string) {
   await page.goto(await mailLink(address, 'signup'));
 }
 async function signIn(page: Page, address: string, password = PASSWORD) {
-  await page.getByLabel('Email address').fill(address);
+  await page.getByLabel('Email address', { exact: true }).fill(address).catch(async (error) => {
+    throw new Error(`${error.message}\nURL ${page.url()}\n${(await page.locator('body').innerText()).slice(0, 900)}`);
+  });
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
 }
@@ -80,7 +84,9 @@ test('a seller saves a draft, uploads a real photo and submits it for review', a
   await seller.getByLabel('State or union territory').selectOption('Maharashtra');
   await seller.getByLabel('City or town').fill('Pune');
   await seller.getByRole('button', { name: 'Save draft and add photos' }).click();
-  await seller.waitForURL('**/edit?created=1');
+  await seller.waitForURL('**/edit?created=1').catch(async (error) => {
+    throw new Error(`${error.message}\n${(await seller.locator('main, body').first().innerText()).slice(0, 1200)}`);
+  });
   await seller.getByLabel(/Add photos/).setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('<script>not an image</script>') });
   await see(seller, /0 photos uploaded\./);
   const photo = await sharp({ create: { width: 900, height: 675, channels: 3, background: '#0B523C' } }).jpeg().withExif({ IFD0: { Copyright: 'synthetic-exif' } }).toBuffer();
@@ -95,13 +101,32 @@ test('a seller saves a draft, uploads a real photo and submits it for review', a
   assert.equal(await anon.getByText('Synthetic oak study table').count(), 0, 'pending listings are not public');
 });
 
-test('staff approve it; a non-staff account cannot reach the console', async () => {
+test('staff need a second factor; approval waits for a configured listing duration', async () => {
   await register(staff, 'Synthetic Staff', 'staff@example.test');
   await staff.goto('/admin');
   await staff.waitForURL('**/unauthorized');
   await db.query("insert into public.staff_members(user_id, role) select id, 'administrator' from auth.users where email = 'staff@example.test'");
   await staff.goto('/admin/listings/pending');
+  await staff.waitForURL('**/mfa?next=%2Fadmin%2Flistings%2Fpending');
+  await staff.getByRole('button', { name: 'Set up authenticator' }).click();
+  const secret = (await staff.getByTestId('mfa-secret').textContent())!;
+  await staff.getByLabel('Six-digit code').fill('000000' === totp(secret) ? '111111' : '000000');
+  await staff.getByRole('button', { name: 'Verify' }).click();
+  await see(staff, /That code was not accepted/);
+  await staff.getByLabel('Six-digit code').fill(totp(secret));
+  await staff.getByRole('button', { name: 'Verify' }).click();
+  await staff.waitForURL('**/admin/listings/pending');
   await staff.getByRole('link', { name: 'Synthetic oak study table' }).click();
+  await staff.getByRole('button', { name: 'Approve' }).click();
+  await see(staff, /configures the required setting/);
+  const listing = staff.url();
+  await staff.goto('/admin/settings');
+  const duration = staff.locator('form', { has: staff.locator('#listing_duration_days') });
+  await duration.getByLabel(/New value/).fill('30');
+  await duration.getByLabel(/Reason/).fill('Synthetic test value');
+  await duration.getByRole('button', { name: 'Save' }).click();
+  await see(staff, 'Current: 30');
+  await staff.goto(listing);
   await staff.getByRole('button', { name: 'Approve' }).click();
   await see(staff, 'published');
   await staff.goto('/admin/audit-logs');
@@ -135,6 +160,27 @@ async function expectMail(to: string, subject: RegExp) {
   assert.fail(`no email to ${to} matching ${subject}`);
 }
 
+test('a promoted listing appears once, labelled; the data export holds only the owner', async () => {
+  await staff.goto('/admin/listings');
+  await staff.getByRole('link', { name: 'Synthetic oak study table' }).click();
+  await staff.getByLabel(/Days/).fill('5');
+  const form = staff.locator('form', { has: staff.locator('#featured-days') });
+  await form.getByLabel(/Reason/).fill('Synthetic placement');
+  await form.getByRole('button', { name: 'Save placement' }).click();
+  await staff.waitForLoadState('networkidle');
+  await anon.goto('/search?q=oak');
+  await see(anon, /Sponsored/);
+  assert.equal(await anon.locator('.listing-card-title', { hasText: 'Synthetic oak study table' }).count(), 1);
+  assert.equal(await anon.getByText('No listings match yet').count(), 0);
+  const response = await seller.request.get('/api/account/export');
+  assert.equal(response.status(), 200);
+  const data = await response.text();
+  assert.ok(data.includes('seller@example.test'));
+  assert.ok(!data.includes('buyer@example.test'), 'another party’s address is not exported');
+  assert.ok(!data.includes('staff@example.test'));
+  assert.equal((await fetch(`${stack.base}/api/account/export`)).status, 401);
+});
+
 test('contact form stores the message and returns a reference; cross-site posts are refused', async () => {
   await anon.goto('/contact?kind=grievance');
   await anon.getByLabel('Name').fill('Synthetic Person');
@@ -164,13 +210,62 @@ test('password reset by emailed link changes the password', async () => {
   await see(page, 'Your password was changed.');
 });
 
-test('accessibility and layout across required viewports', { timeout: 600_000 }, async () => {
+test('oversized uploads are cut off while streaming, without trusting Content-Length', async () => {
   const id = (await db.query('select id from public.listings limit 1')).rows[0].id as string;
-  const pages: [Page, string, string][] = [
-    ...['/', '/search?q=oak', listingPath, '/categories/furniture', '/locations/pune', '/pricing', '/how-it-works', '/contact', '/help', '/privacy', '/login', '/register'].map((p) => [anon, p, p] as [Page, string, string]),
-    ...['/post-ad', '/my-listings', `/my-listings/${id}/edit`, '/enquiries', '/favourites', '/profile', '/settings', '/subscription', '/billing', '/analytics'].map((p) => [seller, p, p.replace(id, 'id')] as [Page, string, string]),
-    ...['/admin', '/admin/listings', `/admin/listings/${id}`, '/admin/users', '/admin/support', '/admin/settings', '/admin/audit-logs', '/admin/system-health'].map((p) => [staff, p, p.replace(id, 'id')] as [Page, string, string]),
-  ];
+  const cookie = (await seller.context().cookies()).map((c) => `${c.name}=${c.value}`).join('; ');
+  let sent = 0;
+  const body = new ReadableStream({ pull(controller) { if (sent++ > 600) return controller.close(); controller.enqueue(new Uint8Array(64 * 1024)); } });
+  const response = await fetch(`${stack.base}/api/listings/${id}/images`, { method: 'POST', body, duplex: 'half', headers: { Origin: stack.base, Cookie: cookie, 'Content-Type': 'multipart/form-data; boundary=x' } } as RequestInit);
+  assert.equal(response.status, 413);
+  assert.equal((await fetch(`${stack.base}/media/${id}`, { method: 'HEAD' })).status, 405);
+});
+
+test('the scheduled worker runs with its secret; health and SEO files respond', async () => {
+  const run = await fetch(`${stack.base}/api/cron/outbox`, { headers: { Authorization: `Bearer ${'test-only-cron-'.repeat(3)}` } });
+  assert.equal(run.status, 200);
+  assert.equal(((await run.json()) as { status: string }).status, 'ok');
+  assert.equal((await fetch(`${stack.base}/api/health`)).status, 200);
+  const sitemap = await (await fetch(`${stack.base}/sitemap.xml`)).text();
+  assert.ok(sitemap.includes(listingPath));
+  // Outside production the whole site is closed to crawlers.
+  assert.match(await (await fetch(`${stack.base}/robots.txt`)).text(), /Disallow: \/\n/);
+});
+
+test('a signed-in user changes email only with the current password', async () => {
+  await buyer.goto('/settings');
+  // The password was reset above, so this session is new.
+  await signIn(buyer, 'buyer@example.test', `${PASSWORD}-new`);
+  await buyer.waitForURL('**/settings');
+  await buyer.goto('/settings');
+  await buyer.getByLabel('New email address').fill('buyer-new@example.test');
+  await buyer.getByLabel('Current password').fill('not-the-password');
+  await buyer.getByRole('button', { name: 'Change email' }).click();
+  await see(buyer, 'Your current password is not correct.');
+  await buyer.getByLabel('Current password').fill(`${PASSWORD}-new`);
+  await buyer.getByRole('button', { name: 'Change email' }).click();
+  await see(buyer, /changes only after you confirm/);
+  await expectLink('buyer-new@example.test', 'email_change');
+});
+
+async function expectLink(to: string, kind: string) {
+  const mail = (await (await fetch(`${stack.fake.url}/test/mail`)).json()) as { to: string; kind: string }[];
+  assert.ok(mail.some((m) => m.to === to && m.kind === kind));
+}
+
+test('accessibility and layout across required viewports', { timeout: 1_200_000 }, async () => {
+  const id = (await db.query('select id from public.listings limit 1')).rows[0].id as string;
+  const sellerRow = (await db.query('select p.id, p.username from public.profiles p join public.listings l on l.owner_id = p.id limit 1')).rows[0] as { id: string; username: string };
+  // Every page.tsx in the repository is visited: a new route cannot be silently left out.
+  const routes = readdirSync('app', { recursive: true }).map(String).filter((f) => /(^|\/)page\.tsx$/.test(f)).map((f) => `/${f.replace(/\/?page\.tsx$/, '')}`).sort();
+  const fill = (route: string) => route === '/search' ? '/search?q=oak' : route === '/listing/[slug]' ? listingPath : route
+    .replace('/categories/[slug]', '/categories/furniture').replace('/guides/[slug]', `/guides/${guides[0]!.slug}`)
+    .replace('[city]', 'pune').replace('[category]', 'furniture').replace('[username]', sellerRow.username)
+    .replace('/users/[id]', `/users/${sellerRow.id}`).replace('[id]', id);
+  const account = ['/analytics', '/billing', '/enquiries', '/favourites', '/mfa', '/my-listings', '/my-listings/[id]/edit', '/post-ad', '/profile', '/settings', '/subscription', '/saved'];
+  const pages: [Page, string, string][] = routes.map((r) => [r.startsWith('/admin') ? staff : account.includes(r) ? seller : anon, fill(r), r]);
+  assert.ok(pages.length >= 73, `expected every route, found ${pages.length}`);
+  const jsErrors: string[] = [];
+  for (const page of [anon, seller, staff]) page.on('pageerror', (error) => jsErrors.push(`${page.url()}: ${error.message.slice(0, 200)}`));
   const problems: string[] = [];
   for (const [page, path, label] of pages) {
     for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [360, 800], [320, 640]] as const) {
@@ -186,5 +281,6 @@ test('accessibility and layout across required viewports', { timeout: 600_000 },
       }
     }
   }
-  assert.deepEqual(problems, []);
+  writeFileSync('test-results/route-coverage.txt', pages.map((p) => `${p[2]} -> ${new URL(p[0].url()).pathname}`).join('\n'));
+  assert.deepEqual([...problems, ...jsErrors], []);
 });

@@ -6,14 +6,16 @@ import { startDatabase } from '../support/pg.mjs';
 let pool: pg.Pool;
 let stop: () => Promise<void>;
 type Who = string | null | 'service';
+// Staff sessions have passed their second factor unless a test says otherwise.
+const staffIds = new Set<string>();
 
-async function as<T extends pg.QueryResultRow = pg.QueryResultRow>(who: Who, sql: string, params: unknown[] = []): Promise<T[]> {
+async function as<T extends pg.QueryResultRow = pg.QueryResultRow>(who: Who, sql: string, params: unknown[] = [], aal?: 'aal1' | 'aal2'): Promise<T[]> {
   const client = await pool.connect();
   try {
     await client.query('begin');
     if (who !== 'service') {
       await client.query(who ? 'set local role authenticated' : 'set local role anon');
-      await client.query("select set_config('request.jwt.claims', $1, true)", [who ? JSON.stringify({ sub: who, role: 'authenticated' }) : '{}']);
+      await client.query("select set_config('request.jwt.claims', $1, true)", [who ? JSON.stringify({ sub: who, role: 'authenticated', aal: aal ?? (staffIds.has(who) ? 'aal2' : 'aal1') }) : '{}']);
     }
     const { rows } = await client.query<T>(sql, params);
     await client.query('commit');
@@ -25,7 +27,7 @@ let n = 0;
 async function user(verified = true, role?: string) {
   const [row] = await as<{ id: string }>('service', 'insert into auth.users(email, email_confirmed_at, raw_user_meta_data) values ($1, $2, $3) returning id',
     [`synthetic${++n}@example.test`, verified ? new Date() : null, { display_name: `Test ${n}` }]);
-  if (role) await as('service', 'insert into public.staff_members(user_id, role) values ($1,$2)', [row!.id, role]);
+  if (role) { await as('service', 'insert into public.staff_members(user_id, role) values ($1,$2)', [row!.id, role]); staffIds.add(row!.id); }
   return row!.id;
 }
 const content = (extra: object = {}) => ({ title: 'Synthetic test chair', description: 'A synthetic fixture used only by automated tests.', category: 'furniture', price_type: 'fixed', price_paise: 50000, condition: 'used', state: 'Maharashtra', city: 'Pune', ...extra });
@@ -45,6 +47,7 @@ before(async () => {
   pool = new pg.Pool({ connectionString: db.url, max: 20 });
   pool.on('error', (error) => console.error('test pool', error.message));
   [seller, other, admin, support] = [await user(), await user(), await user(true, 'administrator'), await user(true, 'support')];
+  await as('service', "insert into public.platform_settings(key, value) values ('listing_duration_days', '30')");
 }, { timeout: 120_000 });
 after(async () => { await pool?.end(); await stop?.(); });
 
@@ -176,7 +179,7 @@ test('payments: amount checked, idempotent, out-of-order safe, cancellation keep
   const buyer = await user();
   await as('service', "insert into public.subscriptions(user_id, provider, provider_subscription_id) values ($1,'test','sub_1')", [buyer]);
   const event = async (id: string, kind: string, at: string, amount = 49900) => (await as<{ r: string }>('service',
-    "select private.apply_payment_event('test',$1,'sub_1',$2,$3,$4,'INR',$5,now() + interval '30 days') as r", [id, buyer, kind, amount, at]))[0]!.r;
+    "select private.apply_payment_event('test',$1,'sub_1',$2,$3,$4,'INR',$5,now() + interval '30 days',$6) as r", [id, buyer, kind, amount, at, kind === 'payment_failed' ? 'inv_2' : 'inv_1']))[0]!.r;
   const plan = async () => (await as<{ plan: string; quota: number }>(buyer, 'select * from public.my_plan()'))[0]!;
   assert.equal(await event('e0', 'payment_succeeded', '2026-01-02', 100), 'amount_mismatch');
   assert.equal((await plan()).plan, 'free');

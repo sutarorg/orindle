@@ -4,12 +4,27 @@ import { AccountShell } from '@/components/page-shell';
 import { ActionForm, SubmitButton } from '@/components/action-form';
 import { deactivateAccount, requestPrivacy } from '@/app/actions/account';
 import { signOut, updatePassword } from '@/app/actions/auth';
+import { acceptPolicy, changeEmail } from '@/app/actions/security';
+import { asViewer } from '@/lib/server/db';
 import { requireViewer } from '@/lib/server/session';
 
 export const metadata: Metadata = { title: 'Settings', robots: { index: false, follow: false } };
 export default async function SettingsPage() {
   const viewer = await requireViewer('/settings');
+  const [consent] = await asViewer(viewer, (q) => q<{ current_version: string | null; accepted: boolean }>('select * from public.my_consent_state()'));
   return <AccountShell current="/settings" title="Settings" description={`Signed in as ${viewer.email}`}>
+    {consent?.current_version && !consent.accepted && <section className="content-panel"><h2>Updated Terms and Privacy notice</h2>
+      <p>Version {consent.current_version} is in force. Posting and enquiries are paused until you accept it. Read the <Link className="text-link" href="/terms">Terms</Link> and <Link className="text-link" href="/privacy">Privacy notice</Link>.</p>
+      <ActionForm action={acceptPolicy} hidden={{ version: consent.current_version }}>
+        <label className="check-row"><input type="checkbox" name="consent" required /> I have read and accept them</label>
+        <SubmitButton>Accept</SubmitButton>
+      </ActionForm></section>}
+    <section className="content-panel"><h2>Email address</h2>
+      <ActionForm action={changeEmail} resetOnSuccess>
+        <div className="field"><label htmlFor="s-email">New email address</label><input id="s-email" name="email" type="email" autoComplete="email" required /></div>
+        <div className="field"><label htmlFor="s-current">Current password</label><input id="s-current" name="password" type="password" autoComplete="current-password" required /></div>
+        <SubmitButton className="button button-outline">Change email</SubmitButton>
+      </ActionForm></section>
     <section className="content-panel"><h2>Password</h2>
       <ActionForm action={updatePassword} resetOnSuccess>
         <div className="field"><label htmlFor="s-pw">New password</label><input id="s-pw" name="password" type="password" autoComplete="new-password" minLength={10} required /></div>

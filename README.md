@@ -1,6 +1,6 @@
 # ORINDLE
 
-India-first direct classifieds: accounts, moderated listings with photos, search, enquiries, support and a staff console. Payments are not enabled. **Not yet launch ready**; see `docs/repair/RELEASE_EVIDENCE.md`.
+India-first direct classifieds: accounts, moderated listings with photos, search, enquiries, support and a staff console. Payments are not enabled. **Not yet launch ready**; see `docs/repair/FINAL_LAUNCH_GATES.md`.
 
 ## Run
 

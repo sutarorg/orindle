@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SearchBox } from '@/components/site';
+import { SearchBox } from '@/components/category-browse';
 import { ListingFilters } from '@/components/listing-filters';
 import { SearchResults } from '@/components/search-results';
 import { parseSearch } from '@/lib/search-params';
