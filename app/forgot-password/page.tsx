@@ -10,6 +10,6 @@ export default async function ForgotPasswordPage({ searchParams }: { searchParam
   const query = await searchParams;
   const next = safeReturnPath(query.next);
   return <AuthFrame title="Reset your password" description="Enter the email address associated with your account to continue." footer={<Link className="auth-text-link" href={withReturnPath('/login', next)}>Back to sign in</Link>}>
-    <AuthForm mode="forgot" />
+    <AuthForm mode="forgot" next={next} />
   </AuthFrame>;
 }

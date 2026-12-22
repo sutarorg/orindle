@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import { AdminPage } from '@/components/admin/admin-page';
-import { AdminShell } from '@/components/admin/admin-shell';
+import { StaffPage } from '@/components/admin/staff-page';
 
 export const metadata: Metadata = { title: 'Subscriptions' };
 
-export default function Page() {
-  return <AdminShell pageKey="subscriptions"><AdminPage pageKey="subscriptions" /></AdminShell>;
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  return <StaffPage pageKey="subscriptions" query={await searchParams} />;
 }

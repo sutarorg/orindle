@@ -6,11 +6,11 @@ export const metadata: Metadata = { title: 'Account access unavailable', robots:
 type Search = Record<string, string | string[] | undefined>;
 type State = { title: string; description: string; detail: string };
 const states: Record<string, State> = {
-  signed_out: { title: 'Sign in to continue', description: 'This action may require an authenticated account.', detail: 'Authentication is not connected, so this page cannot verify or change your session.' },
-  expired: { title: 'This link or session may have expired', description: 'We could not confirm the current authentication state.', detail: 'Return to sign in or request a fresh recovery link once account access is available. No token details are shown here.' },
-  revoked: { title: 'This session can no longer be confirmed', description: 'The session state is unavailable in this frontend-only stage.', detail: 'Return to sign in when authentication is connected. If you believe access was changed unexpectedly, contact support through the Help Centre.' },
+  signed_out: { title: 'Sign in to continue', description: 'This action may require an authenticated account.', detail: 'Sign in with your verified email and password.' },
+  expired: { title: 'This link or session may have expired', description: 'We could not confirm the current authentication state.', detail: 'Return to sign in or request a new link.' },
+  revoked: { title: 'This session can no longer be confirmed', description: 'Your session is no longer valid.', detail: 'Sign in again. If you believe access was changed unexpectedly, contact support through the Help Centre.' },
   permission: { title: 'Account access is required', description: 'This action may be available only after sign-in.', detail: 'ORINDLE cannot check account status or permissions here. No role or eligibility decision is made in the browser.' },
-  unavailable: { title: 'Account access is unavailable', description: 'The authentication service has not been connected.', detail: 'No sign-in, recovery, or verification request was completed. Please try again after the service is available.' },
+  unavailable: { title: 'Account access is unavailable', description: 'Account services cannot be reached.', detail: 'No sign-in, recovery or verification was completed. Please try again later.' },
 };
 export default async function AuthErrorPage({ searchParams }: { searchParams: Promise<Search> }) {
   const query = await searchParams;

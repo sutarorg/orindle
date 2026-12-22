@@ -8,7 +8,6 @@ export function AuthFrame({ title, description, children, footer, eyebrow = 'You
     <div className="auth-content-wrap">
       <div className="auth-card">
         <div className="auth-heading"><span className="auth-eyebrow"><ShieldCheck size={15} aria-hidden="true" />{eyebrow}</span><h1>{title}</h1><p>{description}</p></div>
-        <div className="auth-preview-note"><strong>Authentication is not connected yet.</strong><span>This frontend preview will not create an account, send an email, sign you in, or change a password.</span></div>
         {children}
         {footer && <div className="auth-card-footer">{footer}</div>}
       </div>

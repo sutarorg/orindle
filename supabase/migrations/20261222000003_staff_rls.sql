@@ -50,7 +50,7 @@ begin
     when p_action = 'approve' and l.status = 'pending_review' then 'published'
     when p_action = 'reject' and l.status = 'pending_review' then 'rejected'
     when p_action = 'remove' and l.status in ('published','paused','pending_review') then 'removed'
-    when p_action = 'reinstate' and l.status = 'removed' then 'paused'
+    when p_action = 'reinstate' and l.status = 'removed' then 'draft'
   end;
   if v_to is null then raise exception 'ORD:invalid_transition'; end if;
   select (value #>> '{}')::int into v_days from public.platform_settings where key = 'listing_duration_days';
@@ -94,7 +94,8 @@ begin
   if not found then raise exception 'ORD:not_found'; end if;
   update public.profiles set status = p_status, suspended_until = case when p_status = 'suspended' then p_until end, updated_at = now() where id = p_user;
   if p_status = 'suspended' then
-    update public.listings set status = 'paused', version = version + 1, updated_at = now() where owner_id = p_user and status in ('published','pending_review');
+    update public.listings set status = case when status = 'pending_review' then 'draft'::public.listing_status else 'paused' end,
+      version = version + 1, updated_at = now() where owner_id = p_user and status in ('published','pending_review');
   end if;
   perform private.audit(v_cap, 'user.' || p_status, 'user', p_user::text, v_reason, jsonb_build_object('status', v_before), jsonb_build_object('status', p_status, 'until', p_until));
 end $$;

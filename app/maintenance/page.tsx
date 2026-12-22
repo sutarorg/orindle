@@ -1,4 +1,4 @@
 import type { Metadata } from 'next';
 import { SystemStatePage } from '@/components/system-state-page';
-export const metadata: Metadata = { title: 'Service status unavailable', robots: { index: false, follow: false } };
-export default function Page() { return <SystemStatePage code="SERVICE" state={{ eyebrow: 'SYSTEM STATUS', title: 'Service status unavailable', description: 'We can’t confirm a maintenance window or service incident.', detail: 'This frontend has no live service-health connection. Try again later or visit Help for known product limitations.', primary: { label: 'Visit Help', href: '/help' }, secondary: { label: 'Go to homepage', href: '/' } }} />; }
+export const metadata: Metadata = { title: 'Service unavailable', robots: { index: false, follow: false } };
+export default function Page() { return <SystemStatePage code="SERVICE" state={{ eyebrow: 'SYSTEM STATUS', title: 'This part of ORINDLE is unavailable', description: 'Account services cannot be reached right now.', detail: 'Nothing was changed. Please try again later.', primary: { label: 'Go to homepage', href: '/' }, secondary: { label: 'Visit Help', href: '/help' } }} />; }

@@ -1,6 +1,6 @@
 import type { AdminPageDefinition, AdminPageKey } from '@/lib/admin-contracts';
 
-/** Display metadata and future read scopes only; this file does not fetch records or authorize requests. */
+/** Display metadata and required read capability. Authorization happens on the server and in the database. */
 export const adminPages: Record<AdminPageKey, AdminPageDefinition> = {
   overview: { key: 'overview', title: 'Operations overview', route: '/admin', summary: 'A concise view of the operational queues and service signals that staff are allowed to see.', capability: 'admin.overview.read', fieldLabels: ['Registered users', 'Active listings', 'Active Premium subscriptions', 'Unresolved reports', 'Pending moderation', 'Failed email or webhook events', 'Support queue'], sensitivity: 'operational' },
   listings: { key: 'listings', title: 'All listings', route: '/admin/listings', summary: 'Find and inspect catalogue listings using server-backed search, filters, sort and pagination.', capability: 'admin.listings.read', fieldLabels: ['Listing title', 'Seller', 'Category', 'Location', 'Asking price', 'Status', 'Created at'], sensitivity: 'user-content' },

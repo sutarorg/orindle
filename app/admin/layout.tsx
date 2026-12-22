@@ -3,7 +3,7 @@ import './admin.css';
 
 export const metadata: Metadata = {
   title: { default: 'Staff operations | ORINDLE', template: '%s | ORINDLE Operations' },
-  description: 'Private staff operations frontend preview. Access and operational data are not connected.',
+  description: 'Private staff operations.',
   robots: { index: false, follow: false, noarchive: true, nosnippet: true },
 };
 

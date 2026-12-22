@@ -10,6 +10,6 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const query = await searchParams;
   const next = safeReturnPath(query.next);
   return <AuthFrame title="Create your account" description="A single account can help you manage your ORINDLE activity." footer={<p className="auth-secondary-link">Already have an account? <Link href={withReturnPath('/login', next)}> Sign in</Link></p>}>
-    <AuthForm mode="register" />
+    <AuthForm mode="register" next={next} />
   </AuthFrame>;
 }

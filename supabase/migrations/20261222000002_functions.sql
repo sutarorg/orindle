@@ -188,9 +188,12 @@ begin
   if v_pos >= 5 then raise exception 'ORD:photo_limit'; end if;
   insert into public.listing_images(listing_id, path, thumb_path, width, height, bytes, position)
   values (p_listing, p_path, p_thumb, p_w, p_h, p_bytes, v_pos) returning id into v_id;
-  if l.status = 'published' then
-    update public.listings set status = 'pending_review', submitted_at = now(), version = version + 1, updated_at = now() where id = p_listing;
-    insert into public.listing_events(listing_id, actor_id, from_status, to_status, reason) values (p_listing, p_user, l.status, 'pending_review', 'photo added');
+  -- A new photo is never public before review: paused or expired listings must be submitted again.
+  if l.status in ('published','paused','expired') then
+    update public.listings set status = case when l.status = 'published' then 'pending_review'::public.listing_status else 'draft' end,
+      submitted_at = case when l.status = 'published' then now() else submitted_at end, version = version + 1, updated_at = now() where id = p_listing;
+    insert into public.listing_events(listing_id, actor_id, from_status, to_status, reason)
+    values (p_listing, p_user, l.status, case when l.status = 'published' then 'pending_review'::public.listing_status else 'draft' end, 'photo added');
   end if;
   return v_id;
 end $$;
@@ -328,7 +331,7 @@ create function public.deactivate_account() returns void
 language plpgsql security definer set search_path = '' as $$
 declare v_uid uuid := private.actor();
 begin
-  update public.listings set status = 'paused', updated_at = now(), version = version + 1 where owner_id = v_uid and status in ('published','pending_review');
+  update public.listings set status = case when status = 'pending_review' then 'draft'::public.listing_status else 'paused' end, updated_at = now(), version = version + 1 where owner_id = v_uid and status in ('published','pending_review');
   update public.private_contacts set show_call = false, show_whatsapp = false, marketing_consent = false where user_id = v_uid;
   update public.profiles set status = 'deactivated', updated_at = now() where id = v_uid;
 end $$;
@@ -461,7 +464,7 @@ begin
   elsif not v_stale then
     update public.subscriptions set last_event_at = p_occurred,
       status = case p_kind when 'payment_succeeded' then 'active' when 'payment_failed' then
-        case when status in ('active','past_due') then 'past_due' else 'pending' end else 'cancelled' end,
+        case when status in ('active','past_due') then 'past_due' when status in ('cancelled','expired') then status else 'pending' end else 'cancelled' end,
       current_period_end = case when p_kind = 'payment_succeeded' then greatest(current_period_end, p_period_end) else current_period_end end,
       cancel_at_period_end = case p_kind when 'subscription_cancelled' then true when 'payment_succeeded' then false else cancel_at_period_end end
     where id = s.id;
