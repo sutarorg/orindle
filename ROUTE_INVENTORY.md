@@ -43,7 +43,7 @@ The seller workspace under `/dashboard/**` has been removed. Existing seller das
 | `/analytics` | Implemented unavailable state | `SELLER_ANALYTICS_DESIGN.md` | No event source; no zero/revenue metrics. |
 | `/settings` | Implemented unavailable account state | `SELLER_SETTINGS_DESIGN.md` | No preference/account lifecycle service; no notification subroute. |
 
-Shared-header spec: `docs/design/pages/SELLER_HEADER_DESIGN.md`. Auth remains frontend-only; public header renders Login/Register/Post an Ad and does not pretend a session exists. Post an Ad links to `/register?next=/post-ad`; current registration/login forms remain non-submitting previews. Private seller routes are noindex and absent from sitemap.
+Shared-header spec: `docs/design/pages/SELLER_HEADER_DESIGN.md`. Auth remains frontend-only; public header renders Login and Post an Ad (no standalone Register link) and does not pretend a session exists. Post an Ad links to `/register?next=/post-ad`; current registration/login forms remain non-submitting previews. Private seller routes are noindex and absent from sitemap.
 
 Permanent redirects (308) in `lib/route-migrations.ts` and `next.config.ts`:
 

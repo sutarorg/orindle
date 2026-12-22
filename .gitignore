@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 coverage/
+.arena/
 .env*
 !.env.example
 *.tsbuildinfo

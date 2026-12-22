@@ -67,7 +67,7 @@ Primary family: Plus Jakarta Sans (self-hosted variable font), then Inter and a 
 The former seller `/dashboard/**` shell and sidebar have been removed. Its page specs remain in `docs/design/pages/DASHBOARD_*_DESIGN.md` with retired/superseded notices for traceability. The canonical seller routes use the shared site-wide marketplace header and focused task pages; see the Seller Dashboard Retirement section and route-specific specs in `PAGE_DESIGN_MANIFEST.md`. This retirement does not change the separate `/admin/**` operations workspace.
 
 ## Unified seller/account marketplace surfaces
-- Public header is used on marketplace and canonical seller/account routes. It shows Categories, Browse ads, search, Login, Register and Post an Ad while auth remains unconfigured.
+- Public header is used on marketplace and canonical seller/account routes. It shows Categories, search, Login and Post an Ad; there is no standalone Browse ads or Register header link. Post an Ad leads to registration with a safe return path while auth remains unconfigured.
 - Do not render a signed-in header/avatar or seller-only shortcut unless a verified server session and account state source are connected.
 - `/post-ad` is a local-only four-stage interaction preview using the shared taxonomy and local illustrative category art; draft persistence, Storage uploads, canonical condition/location values and publish remain unavailable.
 - Account routes are focused content pages, not dashboard substitutes. Missing service means `unavailable`, never an empty list, zero metrics or apparent success.
@@ -84,7 +84,7 @@ The former seller `/dashboard/**` shell and sidebar have been removed. Its page 
 - User content, reporter identity, payment references and messages are minimized by default; never expose credentials, provider secrets or unnecessary personal data. Moderation design includes reason, notice, appeal and history proposals, not a claim that policy or enforcement exists.
 - Admin metadata is noindex/nofollow/noarchive/nosnippet and routes are absent from public sitemap. Search-engine exclusion is never described as security or authorization.
 - Route-specific layout, states, interactions, accessibility, risks and proposed contracts are specified in `docs/design/pages/ADMIN_*.md`; shell spec is `ADMIN_SHELL_DESIGN.md`; integration dependencies are in `PROMPT_6_ADMIN_HANDOFF.md`.
-- Accessibility and responsive testing target WCAG 2.2 AA and sizes 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 360×800. These are requirements, not verified conformance; browser/a11y QA remains outstanding.
+- Accessibility and responsive testing target WCAG 2.2 AA and sizes 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 360×800. A targeted responsive Playwright review has since run across these and additional sizes; see `BUILD_STATUS.md`. This is not a WCAG conformance claim, and accessibility review remains outstanding.
 
 ## Stage 5 — legal, policy and system status surfaces
 
