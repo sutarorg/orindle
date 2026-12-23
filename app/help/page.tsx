@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { helpTopics } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Help centre',
-  description: 'Answers about using ORINDLE.',
+  title: 'Help Centre & FAQs',
+  description: 'Get answers about ORINDLE accounts, posting classified ads, listing photos, seller enquiries, Free and Premium plans, and marketplace safety.',
+  keywords: ['ORINDLE help centre', 'classifieds marketplace help', 'how to post an ad', 'seller enquiry help', 'ORINDLE account support'],
   alternates: { canonical: '/help' },
 };
 

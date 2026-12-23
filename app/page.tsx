@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-export const metadata: Metadata = { description: 'Search local classifieds, explore categories and learn how ORINDLE works.', alternates: { canonical: '/' } };
+export const metadata: Metadata = { title: 'Buy & Sell Locally in India | ORINDLE', description: 'Find local classifieds in India with ORINDLE. Browse product categories and available listings, contact sellers directly, or post your own ad for free.', keywords: ['local classifieds India', 'buy and sell online India', 'classified ads in India', 'buy and sell near me', 'sell used items online'], alternates: { canonical: '/' } };
 import { ArrowRight, ShieldCheck, UsersRound, Layers3 } from 'lucide-react';
 import { CategoryGrid, SearchBox } from '@/components/category-browse';
 import { HeroArtwork, SellerBanner, SellerPlansBanner } from '@/components/site';

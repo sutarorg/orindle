@@ -5,7 +5,7 @@ import { env, isConfigured } from '@/lib/server/env';
 import { asViewer } from '@/lib/server/db';
 import { logError } from '@/lib/server/log';
 
-export const metadata: Metadata = { title: 'Contact', description: 'Contact ORINDLE support.', alternates: { canonical: '/contact' } };
+export const metadata: Metadata = { title: 'Contact Support', description: 'Contact ORINDLE for help with accounts, listings, buyer enquiries, complaints, appeals or privacy requests. A reference number appears when your message is saved.', keywords: ['ORINDLE contact support', 'ORINDLE customer support', 'ORINDLE contact', 'classifieds website complaint', 'marketplace grievance contact'], alternates: { canonical: '/contact' } };
 
 async function responseTarget() {
   if (!isConfigured()) return null;
