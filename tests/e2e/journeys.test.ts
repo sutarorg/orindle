@@ -168,6 +168,10 @@ test('a promoted listing appears once, labelled; the data export holds only the 
   await form.getByLabel(/Reason/).fill('Synthetic placement');
   await form.getByRole('button', { name: 'Save placement' }).click();
   await staff.waitForLoadState('networkidle');
+  // Fail here, precisely, if the save did not stick — a missing Sponsored block later would be a red herring.
+  assert.equal(await staff.locator('.form-message-error').count(), 0, 'placement save must not report an error');
+  const grant = (await db.query("select g.listing_id from public.featured_grants g join public.listings l on l.id = g.listing_id where l.title = 'Synthetic oak study table' and g.ends_at > now()")).rows[0];
+  assert.ok(grant, 'the featured grant must be persisted before searching');
   await anon.goto('/search?q=oak');
   await see(anon, /Sponsored/);
   assert.equal(await anon.locator('.listing-card-title', { hasText: 'Synthetic oak study table' }).count(), 1);
