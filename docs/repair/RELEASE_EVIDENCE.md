@@ -13,7 +13,7 @@ Status: **NOT CERTIFIED** (see `FINAL_LAUNCH_GATES.md`). All results are local, 
 | load smoke | 0 errors in 2,400 requests |
 | npm audit | 0 findings |
 | migration history | PASS (`scripts/check-migrations.sh 2a6cbea` — append-only) |
-| CI (this branch) | pending push; recorded in the PR |
+| CI (this branch) | PASS, run `51322716146` — all steps: typecheck, lint, unit, database, build, browser journeys, load, gitleaks, migration check |
 
 Hard gates unchanged: no live mode without written Razorpay approval for this exact model; the gate fails closed (`RAZORPAY_MODE` unset/missing credentials → checkout refuses); no secrets in Git/chat/docs.
 
