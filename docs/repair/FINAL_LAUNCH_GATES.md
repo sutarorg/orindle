@@ -10,7 +10,7 @@
 | Auth, TOTP, email templates | BLOCKED | Supabase project (staff MFA is verified locally against stand-ins) |
 | Storage upload, serve, delete | BLOCKED | Supabase project |
 | Email delivery and webhook | BLOCKED | Resend domain and keys |
-| Scheduler | BLOCKED | host; a 5-minute Vercel cron needs a plan that allows it (not verified) |
+| Scheduler | CONFIGURED; hosted execution not yet observed | daily Hobby cron (`0 4 * * *` via `vercel.json`) plus request-driven runs throttled to 5 minutes; Pro only needed for an unconditional 5-minute cadence on a site with zero traffic |
 | Staging smoke and two-account isolation | BLOCKED | deployment |
 | Backup and restore drill | BLOCKED | Supabase project |
 | Manual accessibility | NOT RUN | a person with keyboard and screen reader |
