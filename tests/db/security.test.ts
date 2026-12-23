@@ -179,7 +179,7 @@ test('payments: amount checked, idempotent, out-of-order safe, cancellation keep
   const buyer = await user();
   await as('service', "insert into public.subscriptions(user_id, provider, provider_subscription_id) values ($1,'test','sub_1')", [buyer]);
   const event = async (id: string, kind: string, at: string, amount = 49900) => (await as<{ r: string }>('service',
-    "select private.apply_payment_event('test',$1,'sub_1',$2,$3,$4,'INR',$5,now() + interval '30 days',$6) as r", [id, buyer, kind, amount, at, kind === 'payment_failed' ? 'inv_2' : 'inv_1']))[0]!.r;
+    "select private.apply_payment_event('test',$1,'sub_1',$2,$3,$4,'INR',$5,now() + interval '30 days',$6,null) as r", [id, buyer, kind, amount, at, kind === 'payment_failed' ? 'inv_2' : 'inv_1']))[0]!.r;
   const plan = async () => (await as<{ plan: string; quota: number }>(buyer, 'select * from public.my_plan()'))[0]!;
   assert.equal(await event('e0', 'payment_succeeded', '2026-01-02', 100), 'amount_mismatch');
   assert.equal((await plan()).plan, 'free');

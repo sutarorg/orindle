@@ -14,10 +14,18 @@ Enter secrets only in the hosting and provider dashboards, never in chat or Git.
 7. In `/admin/settings` set listing duration and grievance timings.
 8. Run the smoke checks: register, verify, post, approve, enquire, contact, reset; repeat the two-user access checks.
 
+## Payments (Razorpay) — after written approval
+1. Obtain **written Razorpay approval for this exact model** (ORINDLE Premium ₹499/month subscription; ORINDLE never touches buyer→seller money). Test Mode is not approval; never switch providers silently.
+2. Create the Razorpay account and complete Dashboard "Business Website Details" — live API keys are withheld until Shipping policy, Contact us, Pricing details, Terms and conditions, Privacy policy and Cancellation and Refunds pages are on the site (O-02/counsel first).
+3. Create the Plan (`period=monthly`, `interval=1`, `item.amount=49900`, `item.currency=INR`) and put its id in `RAZORPAY_PLAN_ID`.
+4. Enter `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_ID`, `RAZORPAY_MODE` **only in the hosting env dashboard** (start with `test`), plus `RAZORPAY_APPROVAL_REF` (the approval reference) before any live mode.
+5. Point a Razorpay webhook at `<SITE_URL>/api/webhooks/razorpay` for `subscription.*` events; the app verifies the raw-body HMAC and is idempotent on `x-razorpay-event-id`.
+6. Verify in staging: mandate/authorise with a test card, confirm entitlement activates only after the first captured invoice, cancel at period end, and check `/admin` payment queue facts.
+
 ## Decisions
 - Legal entity, addresses, customer care and grievance officer (env variables).
 - Counsel approval of all policy text; statutory classification; E-Commerce Amendment Rules 2026 (in force **1 January 2027**).
-- GST display, renewal/cancel/downgrade/expiry rules; written payment-provider approval for this model.
+- GST display, renewal/cancel/downgrade/expiry rules; written payment-provider approval for this model (Razorpay, see above).
 - Whether 3 listings is the right threshold for indexing city/category pages.
 - Retention periods and account-erasure procedure.
 - Confirm ownership of orindle.com.

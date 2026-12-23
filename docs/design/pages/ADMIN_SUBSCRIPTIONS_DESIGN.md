@@ -86,3 +86,5 @@ Page title is specific to staff task, description is factual and makes preview/u
 - **Proposed:** all endpoints, DTOs and capability identifiers in source/docs.
 - **Unresolved:** staff identity/provider, role matrix, data schema/service, policies/appeals, audit/retention, billing provider, support/CMS integrations, probe ownership and applicable legal review.
 - **Status:** frontend-only preview; not launch-ready and no authorization boundary. Prompt 6 must complete server-side access control, data/actions, tests, responsive browser review and accessibility audit.
+
+- **Addendum 2026-12-22 (Razorpay):** `/admin/subscriptions` renders real subscription rows under `admin.subscriptions.read`: provider subscription id, plan binding, mode, status (incl. `authenticated`/`past_due`/`cancelled`), current period, cancel-at-period-end, checkout-verified and recon timestamps. Provider truth arrives only via webhook/reconciliation; the page never infers payment from browser state.

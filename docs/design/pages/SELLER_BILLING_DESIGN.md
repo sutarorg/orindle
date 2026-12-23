@@ -69,3 +69,6 @@ No billing database, provider integration, user auth or ledger. Money utility ex
 
 ## 18. Assumptions, unresolved dependencies and status
 Receipts need owner-authorized access and short-lived links only if the future architecture approves. **Status:** frontend route shell exists; backend integration and browser/accessibility review are not verified.
+
+## 19. Addendum (2026-12-22) — ledger live, no invoices yet
+`/billing` now reads the real `payment_ledger` under RLS: date, description, amount/currency (paise integer, formatted at the boundary), state, and the provider **invoice id** column for Razorpay rows. Still no downloadable invoice/GST document (owner/accountant decision). No provider secrets or raw payloads appear on the page.

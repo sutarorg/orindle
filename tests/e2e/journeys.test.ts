@@ -181,6 +181,19 @@ test('a promoted listing appears once, labelled; the data export holds only the 
   assert.equal((await fetch(`${stack.base}/api/account/export`)).status, 401);
 });
 
+test('billing fails closed without an approved payment provider', async () => {
+  await seller.goto('/subscription');
+  await see(seller, 'Premium checkout is not open.');
+  const checkout = await seller.evaluate(async () => {
+    const response = await fetch('/api/billing/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ attemptKey: crypto.randomUUID() }) });
+    return { status: response.status, body: await response.json() as { status?: string; reason?: string } };
+  });
+  assert.equal(checkout.status, 403, 'checkout stays shut while the gate is closed');
+  assert.equal(checkout.body.status, 'unavailable');
+  assert.equal(checkout.body.reason, 'not_configured');
+  assert.equal((await fetch(`${stack.base}/api/webhooks/razorpay`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 503, 'the webhook refuses before touching anything');
+});
+
 test('contact form stores the message and returns a reference; cross-site posts are refused', async () => {
   await anon.goto('/contact?kind=grievance');
   await anon.getByLabel('Name').fill('Synthetic Person');

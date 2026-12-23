@@ -68,7 +68,9 @@ test('the app login holds nothing itself and the worker role is narrow', async (
   assert.deepEqual(attrs, { rolsuper: false, rolbypassrls: false, rolinherit: false });
   for (const table of ['public.private_contacts', 'public.listings', 'public.email_outbox', 'public.audit_log', 'private.storage_deletions'])
     await fails(as('worker', `select * from ${table}`), /permission denied/);
-  await fails(as('worker', "select private.apply_payment_event('t','e','s',$1,'payment_succeeded',49900,'INR',now(),now(),'i')", [admin.id]), /permission denied/);
+  // The worker executes only named functions: payment appliers are granted, attempt lifecycle is not.
+  assert.equal((await as<{ r: string }>('worker', "select private.apply_payment_event('t','e','s',$1,'payment_succeeded',49900,'INR',now(),now(),'i') as r", [admin.id]))[0]!.r, 'unknown_subscription');
+  await fails(as('worker', "select public.start_subscription_attempt($1,'test','plan_x')", [admin.id]), /permission denied/);
   await fails(as('worker', "select public.admin_set_setting('listing_duration_days',1,'synthetic reason')"), /permission denied/);
 });
 
@@ -214,7 +216,7 @@ test('refunding an old invoice does not remove a newer paid period', async () =>
   assert.equal(await event('r0', 'refund_succeeded', 'old', null), 'unknown_invoice');
   assert.equal(await event('p1', 'payment_succeeded', 'old', '10 days'), 'processed');
   assert.equal(await event('p2', 'payment_succeeded', 'new', '40 days'), 'processed');
-  assert.equal(await event('p2b', 'payment_succeeded', 'new', '40 days'), 'duplicate_invoice');
+  assert.equal(await event('p2b', 'payment_succeeded', 'new', '40 days'), 'duplicate');
   assert.equal(await event('r0', 'refund_succeeded', 'old', null), 'processed', 'an early refund is retryable');
   assert.equal(await plan(), 'premium');
   assert.equal(await event('r1', 'refund_succeeded', 'new', null, 10000), 'processed');

@@ -159,8 +159,8 @@ Common to every route: rendered per request; nonce CSP and security headers; hea
 - **Controls:** read-only
 - **States:** signed-out redirect / unauthorized / empty / data
 - **SEO:** noindex
-- **Evidence:** Build only
-- **Remaining / acceptance:** Read-only; no refunds or provider
+- **Evidence:** Sweep; renders ledger rows with provider payment/invoice ids and payment Configuration gates from readiness
+- **Remaining / acceptance:** Read-only; refunds are recorded by reconciliation, no staff refund action
 
 ## `/admin/reports`
 - **Files:** `app/admin/reports/page.tsx`, `components/admin/staff-page.tsx`
@@ -207,8 +207,8 @@ Common to every route: rendered per request; nonce CSP and security headers; hea
 - **Controls:** read-only
 - **States:** signed-out redirect / unauthorized / empty / data
 - **SEO:** noindex
-- **Evidence:** Build only
-- **Remaining / acceptance:** Read-only; no refunds or provider
+- **Evidence:** Sweep; renders provider subscription id, plan binding, mode, status, period, cancel/recon timestamps
+- **Remaining / acceptance:** Read-only; browser state is never evidence of payment (provider truth via webhook/reconciliation)
 
 ## `/admin/support`
 - **Files:** `app/admin/support/page.tsx`, `components/admin/staff-page.tsx`
@@ -284,15 +284,15 @@ Common to every route: rendered per request; nonce CSP and security headers; hea
 
 ## `/billing`
 - **Files:** `app/billing/page.tsx`
-- **Purpose:** Payment history
+- **Purpose:** Payment history: own ledger rows with period, invoice id, amount/currency and state; no provider secrets.
 - **Audience / authorization:** Signed-in, verified user. Database RLS plus SQL function checks.
 - **Components:** `components/page-shell`, `lib/billing/money`, `lib/server/db`, `lib/server/session`
-- **Data / API:** payment_ledger under RLS
+- **Data / API:** payment_ledger under RLS (invoice column populated for Razorpay payments)
 - **Controls:** -
-- **States:** empty
+- **States:** empty / data
 - **SEO:** noindex
 - **Evidence:** Sweep
-- **Remaining / acceptance:** No invoices or GST
+- **Remaining / acceptance:** No GST/invoice documents (owner/accountant decision)
 
 ## `/categories/[slug]`
 - **Files:** `app/categories/[slug]/page.tsx`
@@ -660,11 +660,11 @@ Common to every route: rendered per request; nonce CSP and security headers; hea
 - **Audience / authorization:** Public. Public data only; no private fields.
 - **Components:** `lib/marketplace`
 - **Data / API:** static contract constants
-- **Controls:** plan links
+- **Controls:** plan links ("Start Premium" -> `/subscription`)
 - **States:** static
 - **SEO:** Indexable
 - **Evidence:** Sweep
-- **Remaining / acceptance:** GST wording is an owner decision
+- **Remaining / acceptance:** GST wording is an owner decision; footnote notes checkout opens only after approval
 
 ## `/privacy`
 - **Files:** `app/privacy/page.tsx`
@@ -823,16 +823,16 @@ Common to every route: rendered per request; nonce CSP and security headers; hea
 - **Remaining / acceptance:** No email change; erasure is a manual request
 
 ## `/subscription`
-- **Files:** `app/subscription/page.tsx`
-- **Purpose:** Plan status
-- **Audience / authorization:** Signed-in, verified user. Database RLS plus SQL function checks.
-- **Components:** `components/page-shell`, `lib/marketplace`, `lib/server/db`, `lib/server/session`
-- **Data / API:** my_plan, subscriptions
-- **Controls:** links
-- **States:** Free; checkout unavailable
+- **Files:** `app/subscription/page.tsx`, `components/billing/subscription-controls.tsx`
+- **Purpose:** Premium status and Subscription Checkout: active period + cancel-at-period-end, verified-awaiting-first-charge, resume-or-start checkout, or the fail-closed notice when the payments gate is shut.
+- **Audience / authorization:** Signed-in, verified user. Database RLS plus SQL function checks; checkout POST re-checks the gate server-side.
+- **Components:** `components/billing/subscription-controls` (nonce-loaded Razorpay Checkout.js), `lib/server/env` gate
+- **Data / API:** my_plan, my_subscription; POST `/api/billing/checkout`, `/api/billing/verify`, `/api/billing/cancel`
+- **Controls:** Start Premium (opens Checkout), Cancel (at period end only)
+- **States:** gate closed notice / free start / checkout in progress / resume checkout / awaiting first charge / active + cancel / cancelled-not-renewing
 - **SEO:** noindex
-- **Evidence:** Sweep
-- **Remaining / acceptance:** No checkout
+- **Evidence:** Sweep; Journey (gate-closed notice + checkout 403)
+- **Remaining / acceptance:** Real Checkout.js rendering needs a Razorpay Test Mode account (staging gate); browser callbacks are never trusted — activation only via webhook/verify against provider truth
 
 ## `/terms`
 - **Files:** `app/terms/page.tsx`
@@ -878,8 +878,12 @@ Common to every route: rendered per request; nonce CSP and security headers; hea
 | `/api/listings/[id]/images` | upload photo | same-origin, session, ownership, limit, re-encode, 5-photo constraint | Journey |
 | `/api/listings/view` | count view | same-origin, bot filter, daily dedupe | Exercised, not asserted |
 | `/api/account/export` | own data | session, RLS, 5/hour | Build only |
-| `/api/cron/outbox` | send email, expire | bearer secret, timing-safe | 401 asserted; success path not run |
+| `/api/cron/outbox` | send email, expire, **reconcile Razorpay subscriptions** | bearer secret, timing-safe | 401 asserted; success path not run |
 | `/api/webhooks/resend` | delivery events | Svix signature, event dedupe | 503 when unconfigured asserted; dedupe tested in DB; signed request not tested |
+| `/api/webhooks/razorpay` | subscription lifecycle events | raw-body HMAC-SHA256, event-id idempotency, gate+plan+mode checks, durable receipt before 2xx | Journey: 503 unconfigured; DB: receipt idempotency, apply matrix; signed request not testable without a Razorpay account |
+| `/api/billing/checkout` | create Subscription Checkout attempt | same-origin, payments gate, verified viewer, hourly limit, server-side plan contract check, idempotency key, one-open-attempt lock | Journey: 403 `not_configured` while gate closed; DB: idempotency/conflict/concurrency |
+| `/api/billing/verify` | verify signed checkout result against provider | same-origin, gate, server-stored subscription id, HMAC `payment_id\|subscription_id`, provider plan check | Unit: signature matrix; DB: `mark_checkout_verified` ownership; provider call itself needs Test Mode |
+| `/api/billing/cancel` | cancel at period end only | same-origin, gate, session, owner-bound `request_subscription_cancel` | DB: owner-bound intent |
 | `/api/health` | readiness | status only | Used by test harness |
 | `/auth/callback` | PKCE exchange | safe return path | Journey |
 | `/auth/confirm` | token-hash verify | type allow-list | Build only |

@@ -26,6 +26,10 @@ export function env() {
       carePhone: read('CUSTOMER_CARE_PHONE'), officerName: read('GRIEVANCE_OFFICER_NAME'), officerEmail: read('GRIEVANCE_OFFICER_EMAIL'),
       officerPhone: read('GRIEVANCE_OFFICER_PHONE'),
     },
+    razorpay: {
+      keyId: read('RAZORPAY_KEY_ID'), keySecret: read('RAZORPAY_KEY_SECRET'), webhookSecret: read('RAZORPAY_WEBHOOK_SECRET'),
+      planId: read('RAZORPAY_PLAN_ID'), mode: read('RAZORPAY_MODE')?.toLowerCase(), approvalRef: read('RAZORPAY_APPROVAL_REF'),
+    },
   };
 }
 
@@ -43,8 +47,45 @@ export function readiness() {
     scheduler: (e.cronSecret?.length ?? 0) >= 32,
     operatorDetails: Object.values(e.legal).every(Boolean),
     trustedProxy: Boolean(e.trustedIpHeader),
-    payments: false, // No provider adapter exists.
+    // Distinct payment states; booleans only, never values or identifiers. See RAZORPAY_IMPLEMENTATION_PLAN.md.
+    payments: paymentsReadiness(),
   };
+}
+
+/**
+ * Payment readiness as separate facts. `credentials` alone never opens checkout:
+ * `live` additionally requires the recorded written approval, and mode must agree with the environment.
+ */
+export function paymentsReadiness() {
+  const e = env();
+  const mode = e.razorpay.mode === 'live' || e.razorpay.mode === 'test' ? e.razorpay.mode : null;
+  const credentials = Boolean(e.razorpay.keyId && e.razorpay.keySecret && e.razorpay.webhookSecret && e.razorpay.planId);
+  // test keys must never run in production; live keys only in production.
+  const modeConsistent = mode === 'live' ? e.appEnv === 'production' : mode === 'test' && e.appEnv !== 'production';
+  const approvalRecorded = Boolean(e.razorpay.approvalRef?.trim());
+  return {
+    code: true,
+    credentials,
+    modeConsistent,
+    approvalRecorded,
+    // Stays false here: only a succeeded reconciliation run (worker_runs, shown on the health page) proves reachability.
+    providerReachable: false,
+    webhookConfigured: Boolean(e.razorpay.webhookSecret),
+    liveEnabled: mode === 'live' && e.appEnv === 'production' && credentials && approvalRecorded,
+  };
+}
+
+export type PaymentsReadiness = ReturnType<typeof paymentsReadiness>;
+
+/** Fail-closed checkout gate: credentials, mode consistency, and approval before any live charge. */
+export function paymentsGate(): { open: boolean; mode: 'test' | 'live' | null; reason: string } {
+  const r = paymentsReadiness();
+  const mode = env().razorpay.mode === 'live' ? 'live' : env().razorpay.mode === 'test' ? 'test' : null;
+  if (!r.credentials || mode === null) return { open: false, mode, reason: 'not_configured' };
+  if (!r.modeConsistent) return { open: false, mode, reason: 'mode_mismatch' };
+  if (mode === 'live' && !r.approvalRecorded) return { open: false, mode, reason: 'approval_missing' };
+  if (mode === 'live' && env().appEnv !== 'production') return { open: false, mode, reason: 'not_production' };
+  return { open: true, mode, reason: 'ok' };
 }
 
 export const emailConfigured = () => Boolean(env().resendKey && env().resendFrom);

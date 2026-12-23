@@ -95,3 +95,5 @@ Exact pricing, photo caps, active limits and benefits only; no commission on sal
 - **Assumptions:** the supplied ORINDLE design skill is the visual source of truth; responsive rules are implemented from the system tokens.
 - **Open dependencies:** live taxonomy/listing APIs, authentication, user privacy settings, CMS content and production SEO policy as applicable.
 - **Status:** public frontend scaffold implemented with honest empty/unavailable states; data-backed behavior remains blocked on Prompt 6 integrations. Visual QA and browser accessibility audit must be performed after running the app; no claim of launch readiness.
+
+- **Addendum 2026-12-22 (Razorpay):** the Premium CTA reads "Start Premium" and routes to `/subscription`, where Subscription Checkout opens only if `paymentsGate()` is open (credentials + mode consistency + written approval for live). A footnote states checkout opens only after approval; pricing itself remains the frozen ₹499/30-listing/5-photo contract.

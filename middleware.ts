@@ -30,7 +30,10 @@ export async function middleware(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
   const csp = [
     "default-src 'self'", `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
-    "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'", `connect-src 'self'${process.env.NODE_ENV === 'development' ? ' ws: wss:' : ''}`,
+    "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
+    // Razorpay Subscription Checkout: iframe + its API. Checkout.js is nonce-loaded by the billing page.
+    `connect-src 'self' https://api.razorpay.com https://checkout.razorpay.com${process.env.NODE_ENV === 'development' ? ' ws: wss:' : ''}`,
+    "frame-src 'self' https://checkout.razorpay.com",
     "object-src 'none'", "base-uri 'self'", "form-action 'self'",
     // Previews outside staging/production are shown inside an iframe.
     ...(strict ? ["frame-ancestors 'none'", 'upgrade-insecure-requests'] : []),

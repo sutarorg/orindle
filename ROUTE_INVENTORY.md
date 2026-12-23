@@ -1,7 +1,7 @@
 # ORINDLE Route Inventory — Stage 1 Public Scope
 
 ## Current (2026-12-22)
-The authoritative per-route inventory is `docs/repair/ROUTE_BY_ROUTE_AUDIT.md`. New handlers: `/auth/callback`, `/auth/confirm`, `/media/[id]`, `/api/{contact,health,account/export,listings/view,listings/[id]/images,cron/outbox,webhooks/resend}`. The tables below are historical.
+The authoritative per-route inventory is `docs/repair/ROUTE_BY_ROUTE_AUDIT.md`. New handlers: `/auth/callback`, `/auth/confirm`, `/media/[id]`, `/api/{contact,health,account/export,listings/view,listings/[id]/images,cron/outbox,webhooks/resend}`, plus Razorpay billing `/api/{billing/checkout,billing/verify,billing/cancel,webhooks/razorpay}` (fail-closed behind `paymentsGate()`). The tables below are historical.
 
 
 | Route | Status | Page/document | Shared pieces | Data contract / dependency |

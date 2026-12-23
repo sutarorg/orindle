@@ -85,3 +85,5 @@ Page title is specific to staff task, description is factual and makes preview/u
 - **Proposed:** all endpoints, DTOs and capability identifiers in source/docs.
 - **Unresolved:** staff identity/provider, role matrix, data schema/service, policies/appeals, audit/retention, billing provider, support/CMS integrations, probe ownership and applicable legal review.
 - **Status:** frontend-only preview; not launch-ready and no authorization boundary. Prompt 6 must complete server-side access control, data/actions, tests, responsive browser review and accessibility audit.
+
+- **Addendum 2026-12-22 (Razorpay):** `/admin/payments` renders the real ledger under `admin.payments.read` with provider payment/invoice ids, amounts and states, plus a Configuration block derived from `paymentsReadiness()` (code/credentials/mode/approval/provider-reachable/webhook/live-enabled — booleans only, never values). Staff remain read-only; refunds are recorded by webhook/reconciliation, not by a staff action. Queue facts (stuck receipts, failed events, abandoned attempts) also surface on `/admin/system-health`.
