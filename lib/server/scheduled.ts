@@ -1,6 +1,5 @@
 import 'server-only';
 import { isConfigured } from './env';
-import { asService } from './db';
 import { logError } from './log';
 import { runMaintenance } from './maintenance';
 import { runReconciliation } from './reconcile';
@@ -8,8 +7,10 @@ import { runReconciliation } from './reconcile';
 /**
  * Same work as `/api/cron/outbox`, callable from request rendering so the site keeps its
  * 5-minute cadence on hosts whose free tier only allows a daily cron (Vercel Hobby).
- * Three guards keep it cheap and safe: an in-process cooldown, a `worker_runs` freshness
- * check (cross-instance spacing), and the existing `begin_run` lease inside each job.
+ * Two guards keep it cheap and safe: an in-process cooldown and the existing `begin_run`
+ * lease inside each job (which also refuses a second run while one is in progress).
+ * Deliberately no `worker_runs` read here: `orindle_worker` has no table SELECT by design
+ * (H-01), so a raw query would fail with 42501 and silently disable the whole path.
  */
 const COOLDOWN_MS = 5 * 60_000;
 let lastAttemptAt = 0;
@@ -17,9 +18,6 @@ let lastAttemptAt = 0;
 export type ScheduledAttempt = () => Promise<unknown>;
 
 const defaultAttempt: ScheduledAttempt = async () => {
-  // Another instance may have run recently; skip instead of stacking a duplicate run.
-  const [row] = await asService((q) => q<{ last_started_at: Date | null }>("select last_started_at from public.worker_runs where job = 'maintenance'"));
-  if (row?.last_started_at && Date.now() - new Date(row.last_started_at).getTime() < COOLDOWN_MS) return { skipped: 'recent' };
   const maintenance = await runMaintenance();
   const reconciliation = await runReconciliation();
   return { maintenance, reconciliation };
