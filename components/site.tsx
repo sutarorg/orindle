@@ -6,7 +6,7 @@ import { withReturnPath } from '@/lib/auth';
 import { MobileMenu } from '@/components/mobile-menu';
 
 export function Brand({ light = false }: { light?: boolean }) {
-  return <Link className={`brand ${light ? 'brand-light' : ''}`} href="/" aria-label="ORINDLE home"><span className="brand-mark" aria-hidden="true"><span /></span><span>ORINDLE</span></Link>;
+  return <Link className={`brand ${light ? 'brand-light' : ''}`} href="/" aria-label="ORINDLE home"><Image className="brand-mark" src="/brand-logo.png" alt="" aria-hidden="true" width={34} height={34} priority /><span>ORINDLE</span></Link>;
 }
 export function Header({ signedIn = false }: { signedIn?: boolean }) {
   const postAdHref = signedIn ? '/post-ad' : withReturnPath('/register', '/post-ad');

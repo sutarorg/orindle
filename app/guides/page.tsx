@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { guides } from '@/lib/guides';
 
 export const metadata: Metadata = {
-  title: 'Marketplace guides',
-  description: 'Practical guidance for buying and selling locally on ORINDLE.',
+  title: 'Buying & Selling Guides',
+  description: 'Read practical ORINDLE guides for buying safely, creating trustworthy classified ads, arranging local handoffs and recognising common marketplace scams.',
+  keywords: ['local marketplace buying and selling guides', 'safe local seller buying guide', 'create a classified ad', 'safe in-person marketplace exchange', 'online marketplace scam awareness'],
   alternates: { canonical: '/guides' },
 };
 
