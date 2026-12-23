@@ -8,7 +8,7 @@ import type { ListingCard } from '@/lib/server/listings';
 
 type Props = { params: Promise<{ username: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: `Seller ${(await params).username.slice(0, 30)}`, robots: { index: false, follow: true } };
+  return { title: `Seller ${(await params).username.slice(0, 30)}` };
 }
 export default async function SellerPage({ params }: Props) {
   const { username } = await params;

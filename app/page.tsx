@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-export const metadata: Metadata = { title: 'Buy and sell near you', description: 'Search local classifieds, explore categories and learn how ORINDLE works.', alternates: { canonical: '/' } };
+export const metadata: Metadata = { description: 'Search local classifieds, explore categories and learn how ORINDLE works.', alternates: { canonical: '/' } };
 import { ArrowRight, ShieldCheck, UsersRound, Layers3 } from 'lucide-react';
 import { CategoryGrid, SearchBox } from '@/components/category-browse';
 import { HeroArtwork, SellerBanner, SellerPlansBanner } from '@/components/site';
