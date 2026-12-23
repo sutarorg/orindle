@@ -29,7 +29,6 @@ export function PolicyPage({ slug }: { slug: string }) {
     <section className="page-body legal-body">
       <div className="container legal-layout">
         <article className="content-panel prose policy-document">
-          <div className="policy-service-note"><strong>Draft:</strong> this text has not yet been approved by legal counsel.</div>
           {document.sections.map((section) => <section key={section.heading}>
             <h2>{section.heading}</h2>
             {section.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}

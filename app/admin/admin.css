@@ -1,7 +1,7 @@
 /* Staff operations shell: compact, legible and aligned to the ORINDLE forest/lime system. */
 .admin-app{min-height:100vh;background:var(--neutral-50);color:var(--text-900)}
 .admin-skip-link{position:fixed;z-index:100;top:8px;left:8px;padding:12px 16px;border-radius:var(--radius-sm);background:white;color:var(--forest-950);transform:translateY(-150%)}
-.admin-skip-link:focus{transform:none;outline:3px solid var(--lime-500);outline-offset:3px}
+.admin-skip-link:focus-visible{transform:none;outline:3px solid var(--lime-500);outline-offset:3px}
 .admin-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px;padding:10px 28px;background:var(--forest-950);color:white;border-bottom:1px solid rgba(255,255,255,.13)}
 .admin-brand{display:inline-flex;align-items:center;gap:11px;color:white;font-size:16px;font-weight:850;letter-spacing:-.04em;white-space:nowrap}.admin-brand>span:last-child>span{display:block;color:rgba(255,255,255,.66);font-size:9px;letter-spacing:.17em}.admin-brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--lime-500);color:var(--forest-950);font-size:21px;font-weight:900;transform:rotate(-5deg)}
 .admin-top-meta{display:flex;align-items:center;gap:18px;font-size:12px}.admin-no-session{display:inline-flex;align-items:center;gap:8px;color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:8px 12px;font-weight:700}.admin-no-session>span{color:#f7c66c;font-size:9px}.admin-boundary-note{color:rgba(255,255,255,.7)}
