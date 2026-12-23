@@ -1,3 +1,23 @@
+# ORINDLE Build Status — Razorpay Subscriptions (in progress)
+
+## Current status (2026-12-22) — supersedes every section below
+
+Branch `arena/27ce2aac-orindle`, branched from `2a6cbea` (hardening merge). Full work order: `docs/repair/RAZORPAY_IMPLEMENTATION_PLAN.md`; design source: `docs/repair/RAZORPAY_INTEGRATION_RESEARCH.md`; revalidation: `docs/repair/CURRENT_LAUNCH_AUDIT.md`.
+
+| Area | State |
+|---|---|
+| typecheck, lint (0 errors, 4 pre-existing `<img>` warnings), unit+server 22/22, database 36/36, build, audit 0 | PASS |
+| Browser journeys | PASS 13/13 incl. new "billing fails closed without an approved payment provider" |
+| Load smoke (400 requests per path, concurrency 20) | PASS, 0 errors in 2,400 requests |
+| Migration history vs `2a6cbea` | PASS (append-only) |
+| Razorpay Subscriptions integration (checkout/verify/cancel, raw-body webhook, reconciliation, billing screens, CSP) | CODE COMPLETE behind fail-closed gate |
+| Written Razorpay approval, Test Mode account, hosted staging, email delivery, backup/restore | NOT RUN (BLOCKED on owner accounts/approval) |
+| Legal approval (O-01..O-03) | BLOCKED |
+
+Overall: **NOT CERTIFIED** — status label for this work order: **ENGINEERING COMPLETE — EXTERNAL GATES BLOCKED**. Never "production ready". Live mode requires the written approval hard gate (D-55).
+
+---
+
 # ORINDLE Build Status — Launch hardening (in progress)
 
 ## Current status (2026-12-22) — supersedes every section below

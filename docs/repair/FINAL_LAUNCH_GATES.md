@@ -16,7 +16,7 @@
 | Manual accessibility | NOT RUN | a person with keyboard and screen reader |
 | Operator details, approved policies | BLOCKED | owner, counsel |
 | E-Commerce Amendment Rules (from 1 January 2027) | FAIL | findings O-01 to O-03 |
-| Premium payments | BLOCKED | provider approval, then build |
+| Premium payments | BLOCKED (code complete, gate closed) | written Razorpay approval for this exact model, Test Mode account + plan + webhook, staging verification; live mode additionally needs production env + recorded approval ref + the six policy pages Razorpay requires for live keys |
 
 Order: owner intake → staging → hosted gates → counsel sign-off → production.
 Rollback: redeploy the previous build. The migration is forward-only; take a backup before applying it.

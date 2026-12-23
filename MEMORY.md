@@ -1,7 +1,9 @@
 # ORINDLE Shared Project Memory
 
 ## Current state (2026-12-22) — read first; older sections are history
-Server-backed app on `arena/c8297d56-orindle`. Writes go only through SQL functions in `supabase/migrations/` (edit by new forward migration once applied anywhere). Tests: `npm test`, `test:db`, `test:e2e`. No hosted services verified. Gaps: `docs/repair/KNOWN_LIMITATIONS.md`. Font priority is Manrope, Inter, Plus Jakarta Sans.
+Server-backed app on `arena/27ce2aac-orindle` (from `2a6cbea`). Writes go only through SQL functions in `supabase/migrations/` (edit by new forward migration once applied anywhere). Tests: `npm test`, `test:db`, `test:e2e`. No hosted services verified. Gaps: `docs/repair/KNOWN_LIMITATIONS.md`. Font priority is Manrope, Inter, Plus Jakarta Sans.
+
+Razorpay Subscriptions integration is code-complete behind a fail-closed payments gate: `lib/billing/razorpay.ts`, `/api/billing/{checkout,verify,cancel}`, `/api/webhooks/razorpay` (raw-body HMAC + durable receipt + event-id idempotency), `lib/server/reconcile.ts` on the cron, billing/subscription/admin screens, migration `20261222000006`. Entitlement only from a server-verified captured 49,900-paise invoice; mandate auth never activates Premium. Design source of truth: `docs/repair/RAZORPAY_IMPLEMENTATION_PLAN.md` + `RAZORPAY_INTEGRATION_RESEARCH.md`. **No Razorpay account, credentials or approval exist — nothing may run live until the written approval gate (D-55) is recorded.**
 
 
 ## Product

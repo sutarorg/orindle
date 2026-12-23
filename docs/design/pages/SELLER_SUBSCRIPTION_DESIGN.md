@@ -69,3 +69,6 @@ No provider, subscription ledger, webhooks or auth. Uses only published product 
 
 ## 18. Assumptions, unresolved dependencies and status
 Provider eligibility, cancellation, renewal, refund, tax, mandate and grace rules remain unresolved. **Status:** frontend route shell exists; backend integration and browser/accessibility review are not verified.
+
+## 19. Addendum (2026-12-22) — Razorpay checkout states
+Server-backed now: `/subscription` renders from `my_plan` + `my_subscription` behind `paymentsGate()`. States: **gate closed** ("Premium checkout is not open." — current production-default until written approval), **Start Premium** (Subscription Checkout via nonce-loaded checkout.js; server creates the attempt with an idempotency key), **Checkout in progress / resume**, **awaiting first charge** (mandate authenticated; never shown as active), **Premium active** with paid-through date and Cancel (at period end only), **cancelled, not renewing**. Amounts are server-set (49,900 paise INR); the browser never states success — verification is `payment_id|subscription_id` HMAC plus webhook truth. Spec sections above about "no checkout" are superseded by this addendum; provider UI rendering needs a Razorpay Test Mode account (staging gate).

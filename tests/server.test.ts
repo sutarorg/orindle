@@ -42,6 +42,6 @@ test('animated images are refused', async () => {
 test('readiness flags are independent and payments stay off', () => {
   withEnv({ APP_ENV: 'production', SITE_URL: 'http://insecure.example', RESEND_API_KEY: 'x', RESEND_FROM_EMAIL: 'y', CRON_SECRET: 'short', LEGAL_ENTITY_NAME: undefined }, () => {
     const r = readiness();
-    assert.deepEqual([r.core, r.emailSending, r.scheduler, r.operatorDetails, r.payments], [false, true, false, false, false]);
+    assert.deepEqual([r.core, r.emailSending, r.scheduler, r.operatorDetails, r.payments.credentials, r.payments.liveEnabled], [false, true, false, false, false, false]);
   });
 });

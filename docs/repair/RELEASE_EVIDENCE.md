@@ -1,4 +1,25 @@
-# Release evidence (2026-12-22, branch `arena/3eaf1984-orindle`)
+# Release evidence (2026-12-22, branch `arena/27ce2aac-orindle`) — Razorpay Subscriptions
+
+Status: **NOT CERTIFIED** (see `FINAL_LAUNCH_GATES.md`). All results are local, with embedded PostgreSQL and stand-ins for Auth, Storage, email and **Razorpay** (no account, no credentials, no provider API call was ever made).
+
+| Gate | Result |
+|---|---|
+| typecheck | PASS |
+| lint | PASS (0 errors, 4 pre-existing `<img>` warnings) |
+| unit + server | PASS 22/22 (includes `tests/razorpay.test.ts`: both HMAC contracts, PII-free parsing, event mapping matrix, plan contract, gate across mode×environment×approval) |
+| database | PASS 36/36 (hardening 15, security 14, new `razorpay` 7: attempts, attach, receipts, mandate-vs-paid entitlement, refunds, recon, grant matrix) |
+| production build | PASS |
+| browser | PASS 13/13, 0 skipped, including new journey "billing fails closed without an approved payment provider" (page notice, checkout 403 `not_configured`, webhook 503) |
+| load smoke | 0 errors in 2,400 requests |
+| npm audit | 0 findings |
+| migration history | PASS (`scripts/check-migrations.sh 2a6cbea` — append-only) |
+| CI (this branch) | PASS, run `51322716146` — all steps: typecheck, lint, unit, database, build, browser journeys, load, gitleaks, migration check |
+
+Hard gates unchanged: no live mode without written Razorpay approval for this exact model; the gate fails closed (`RAZORPAY_MODE` unset/missing credentials → checkout refuses); no secrets in Git/chat/docs.
+
+---
+
+# Earlier release evidence (2026-12-22, branch `arena/3eaf1984-orindle`)
 
 Status: **NOT CERTIFIED** (see `FINAL_LAUNCH_GATES.md`). All results are local, with embedded PostgreSQL and stand-ins for Auth, Storage and email.
 

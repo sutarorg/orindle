@@ -31,6 +31,11 @@ const MESSAGES: Record<string, string> = {
   no_request: 'There is no open privacy request from this account.',
   body_too_large: 'Each photo must be 8 MB or smaller.',
   unavailable: 'This service is temporarily unavailable. Nothing was changed.',
+  subscription_open: 'You already have a Premium subscription or checkout in progress.',
+  subscription_state: 'This checkout is no longer open. Reload the page and try again.',
+  subscription_conflict: 'This checkout was already started elsewhere. Reload the page to continue.',
+  invalid_event: 'The event could not be accepted.',
+  plan_mismatch: 'The payment plan does not match this service. Nothing was changed.',
 };
 
 export function errorCode(error: unknown): string {

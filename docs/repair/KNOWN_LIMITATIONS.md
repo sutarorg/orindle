@@ -3,7 +3,7 @@
 # Known limitations
 
 Not built:
-- Payments: no checkout, provider adapter, payment webhook, reconciliation or invoices. Only the database lifecycle and the `PaymentProvider` interface exist. Premium cannot be bought.
+- Payments: the Razorpay Subscriptions integration (checkout, verify, cancel, raw-body webhook, reconciliation, admin/user billing screens) is code-complete behind a fail-closed gate, but there is **no Razorpay account, written approval, Test Mode verification or live credentials**, so Premium still cannot be bought anywhere. Nothing was ever called on the provider API from this environment. See `RAZORPAY_IMPLEMENTATION_PLAN.md` and the O-05 row in `CURRENT_LAUNCH_AUDIT.md`.
 - MFA enrolment; change-email; avatars; phone OTP verification; self-service erasure.
 - CMS for guides/policies; editable SEO pages; admin bulk actions, case assignment to others.
 - Orphaned-image sweeper; scheduler configuration (host specific).
