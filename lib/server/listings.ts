@@ -49,13 +49,20 @@ export async function getListing(by: 'slug' | 'id', value: string, viewer: DbIde
   });
 }
 
-export const myListings = (viewer: DbIdentity, status: string) =>
+/** `statuses` null = every status except archived (the "All" view). Otherwise only the listed real statuses. */
+export const myListings = (viewer: DbIdentity, statuses: readonly string[] | null) =>
   asViewer(viewer, (q) => q<ListingCard & { status_reason: string | null; version: number; views: number; enquiries: number }>(
     `select ${CARD}, l.status_reason, l.version,
       (select coalesce(sum(views),0)::int from public.listing_view_daily v where v.listing_id = l.id) as views,
       (select count(*)::int from public.enquiries e where e.listing_id = l.id) as enquiries
-     from public.listings l where l.owner_id = $1 and ($2 = '' or l.status::text = $2) and ($2 <> '' or l.status <> 'archived')
-     order by l.updated_at desc limit 100`, [viewer.id, status]));
+     from public.listings l where l.owner_id = $1
+       and (($2::text[] is null and l.status <> 'archived') or l.status::text = any($2::text[]))
+     order by l.updated_at desc limit 100`, [viewer.id, statuses ? [...statuses] : null]));
+
+/** Real per-status counts for the seller's own listings (archived excluded). */
+export const myListingStatusCounts = (viewer: DbIdentity) =>
+  asViewer(viewer, (q) => q<{ status: string; n: number }>(
+    `select status::text as status, count(*)::int as n from public.listings where owner_id = $1 and status <> 'archived' group by status`, [viewer.id]));
 
 export const activeCategories = () =>
   asViewer(null, (q) => q<{ slug: string; name: string; condition_applicable: boolean }>('select slug, name, condition_applicable from public.categories where active order by sort_order, name'));
