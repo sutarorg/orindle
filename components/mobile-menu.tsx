@@ -47,7 +47,7 @@ export function MobileMenu({ postAdHref, signedIn = false }: { postAdHref: strin
         <Link href="/pricing" onClick={closeMenu}>Pricing</Link>
         <Link href="/how-it-works" onClick={closeMenu}>How it works</Link>
         <Link href="/contact" onClick={closeMenu}>Contact</Link>
-        <Link href={signedIn ? '/my-listings' : '/login'} onClick={closeMenu}>{signedIn ? 'My account' : 'Login'}</Link>
+        {!signedIn && <Link href="/login" onClick={closeMenu}>Login</Link>}
         <Link href={postAdHref} onClick={closeMenu}>Post an Ad</Link>
       </nav>
     </details>
