@@ -49,13 +49,24 @@ export async function getListing(by: 'slug' | 'id', value: string, viewer: DbIde
   });
 }
 
+export type MyListingRow = ListingCard & {
+  locality: string | null;
+  category_name: string | null;
+  status_reason: string | null;
+  updated_at: Date;
+  expires_at: Date | null;
+  version: number;
+  views: number;
+  enquiries: number;
+};
+
 /** `statuses` null = every status except archived (the "All" view). Otherwise only the listed real statuses. */
 export const myListings = (viewer: DbIdentity, statuses: readonly string[] | null) =>
-  asViewer(viewer, (q) => q<ListingCard & { status_reason: string | null; version: number; views: number; enquiries: number }>(
-    `select ${CARD}, l.status_reason, l.version,
+  asViewer(viewer, (q) => q<MyListingRow>(
+    `select ${CARD}, l.locality, c.name as category_name, l.status_reason, l.updated_at, l.expires_at, l.version,
       (select coalesce(sum(views),0)::int from public.listing_view_daily v where v.listing_id = l.id) as views,
       (select count(*)::int from public.enquiries e where e.listing_id = l.id) as enquiries
-     from public.listings l where l.owner_id = $1
+     from public.listings l left join public.categories c on c.slug = l.category_slug where l.owner_id = $1
        and (($2::text[] is null and l.status <> 'archived') or l.status::text = any($2::text[]))
      order by l.updated_at desc limit 100`, [viewer.id, statuses ? [...statuses] : null]));
 

@@ -5,6 +5,7 @@ import './globals.css';
 import './auth.css';
 import './app.css';
 import './navigation.css';
+import './account.css';
 import { SiteChrome, SiteFooter } from '@/components/site-chrome';
 import { getViewer } from '@/lib/server/session';
 import { env } from '@/lib/server/env';

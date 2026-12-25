@@ -82,6 +82,7 @@ export async function updateEnquiry(_: ActionState, form: FormData): Promise<Act
     const data = fields(form);
     await mutate((q) => q('select public.set_enquiry_status($1,$2)', [uuid.parse(data.id), data.status]));
     revalidatePath('/enquiries');
+    revalidatePath('/', 'layout');
     return { ok: true, message: `Marked ${data.status}.` };
   });
 }

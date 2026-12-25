@@ -48,7 +48,13 @@ export function ProfileMenu() {
   }, [open]);
 
   return (
-    <div className="profile-menu" ref={wrapRef}>
+    <div
+      className="profile-menu"
+      ref={wrapRef}
+      onBlur={(event) => {
+        if (open && !wrapRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
@@ -102,7 +108,24 @@ export function MobileAppBar({ unread }: { unread: number }) {
   useEffect(() => {
     if (!sheetOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSheetOpen(false);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeSheet();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const focusable = Array.from(sheetRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []);
+        if (!focusable.length) return;
+        const first = focusable[0]!;
+        const last = focusable[focusable.length - 1]!;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener('keydown', onKey);
     sheetRef.current?.querySelector<HTMLElement>('button')?.focus();
@@ -140,7 +163,7 @@ export function MobileAppBar({ unread }: { unread: number }) {
               <strong>Account</strong>
               <button type="button" className="header-icon-button dark" aria-label="Close account menu" onClick={closeSheet}>×</button>
             </div>
-            <nav className="app-sheet-links" aria-label="Account">
+            <nav className="app-sheet-links scroll-region" aria-label="Account" tabIndex={0}>
               {ACCOUNT_MENU.map((item) => (
                 <Link key={item.href} href={item.href} onClick={() => setSheetOpen(false)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</Link>
               ))}
