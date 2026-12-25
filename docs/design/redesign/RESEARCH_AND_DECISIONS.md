@@ -1,56 +1,52 @@
-# Seller experience redesign — research and decisions
+# Account Pages Redesign — Research and Decisions
 
-Status: working record · Repo state inspected: `main` at `a1c0c8e` · Date: 24 December 2026
+Status: active working record
+Current branch: `arena/8467a4bf-orindle` (branched from `main` at commit `81212f17bd8f4a6d8b1e0c01957234a308a46542`)
+Access date: 25 December 2026 (UTC)
+Location context: Pune, Maharashtra, India
 
-## 1. What was actually inspected
+## 1. Sources Inspected and Access Record (25 December 2026)
 
-| Source | Accessed | What was checked | Confidence |
-|---|---|---|---|
-| OLX India Help Center — "How can I post an ad?" | 24 Dec 2026 | Official published posting steps (Sell → category → details → images → price → location → goes live after review) | Official help text; may lag the app |
-| OLX India Help Center — "Where can I see the Ads that I posted?" | 24 Dec 2026 | My Ads groups: Active (live), Inactive (expired or deleted by user), Pending (quality check), Moderated (rejected) | Official help text |
-| ORINDLE repo (`components/`, `app/`, `lib/`, `middleware.ts`, SQL migrations) | 24 Dec 2026 | Real navigation, account pages, status enum, enquiry statuses, payment code, CSP | Direct evidence |
-| Vercel project env (names, scopes, encryption flags only) | 24 Dec 2026 | Presence of payment-related variable names | Values were NOT read |
+| Source | URL | Access date | Access outcome & confidence | Key finding |
+|---|---|---|---|---|
+| OLX India Help Center — "Where can I see the Ads that I posted?" | https://help.olx.in/hc/en-us/articles/10877307825821-Where-can-I-see-the-Ads-that-I-posted | 25 Dec 2026 | Accessed directly (official primary help text) | My Ads displays all posted ads regardless of status, distinguishing Active (live), Inactive (expired/deleted), Pending (quality check), and Moderated (rejected). |
+| OLX India Help Center — "How to edit/delete an ad or mark an ad as sold?" | https://help.olx.in/hc/en-us/articles/10877248005661-How-to-edit-delete-an-ad-or-mark-an-ad-as-sold | 25 Dec 2026 | Accessed directly (official primary help text) | Contextual per-ad action menu (three dots) exposes Edit, Deactivate, Delete (with confirmation pop-up), and Mark as Sold, while explaining quota/limit implications. |
+| OLX India Help Center — "Why isn't my ad live yet?" | https://help.olx.in/hc/en-us/articles/10876973174557-Why-isn-t-my-ad-live-yet | 25 Dec 2026 | Accessed directly (official primary help text) | Statuses (Active, Rejected, Pending/Processing, Expired, Sold) are paired with plain-language explanations, including explicit rejection reason copy so the seller knows how to act. |
+| OLX India Help Center — Favourites (`How can I find Ads that I have seen before?` & `I am unable to add Ads under 'Favourite'`) | https://help.olx.in/hc/en-us/articles/10833978328605-How-can-I-find-Ads-that-I-have-seen-before ; https://help.olx.in/hc/en-us/articles/36406693294493-I-am-unable-to-add-Ads-under-Favourite | 25 Dec 2026 | Accessed directly (official primary help text) | Saved ads are image-led cards accessible from the account area; saved items depend on listing availability and can become unavailable when removed or deactivated. |
+| OLX India live public marketplace | https://www.olx.in/ | 25 Dec 2026 | **Restricted / unavailable in this environment (HTTP 500)** | Live signed-in OLX web/app UI could not be inspected due to access/HTTP restriction. No visual claim is made about the live signed-in OLX interface beyond the official India Help Center articles above. |
+| WhatsApp Web live app & official Help Center | https://web.whatsapp.com/ ; https://faq.whatsapp.com/668538004658079/?cms_platform=web | 25 Dec 2026 | **Restricted (HTTP 403 and requires QR-code linked phone session)** | Live signed-in WhatsApp Web interface could not be inspected without a linked WhatsApp account. No claim is made to have inspected an authenticated WhatsApp Web session. |
+| WhatsApp Web third-party walkthrough (secondary evidence only) | https://gadgets.beebom.com/guides/how-to-use-whatsapp-web | 25 Dec 2026 | Accessed directly (secondary walkthrough) | Describes two-pane layout: scrollable chat list on the left with search bar and filter chips (All / Unread), selected conversation detail on the right, and clear participant header. |
+| Google Gmail Help — "Personalize your inbox" (reading pane & density) | https://support.google.com/mail/answer/9259769 | 25 Dec 2026 | Accessed directly (official primary documentation) | Documents inbox density control and the right-side split reading pane ("Right of inbox"), allowing users to scan list previews on the left while reading the selected item clearly on the right. |
+| Material Design 3 — Navigation bar (Overview & Accessibility) | https://m3.material.io/components/navigation-bar/overview ; https://m3.material.io/components/navigation-bar/accessibility | 25 Dec 2026 | Accessed directly (official primary guidance) | Navigation bars apply at compact/medium widths with 3–5 persistent destinations, active visual indicator (filled icon / bold label), keyboard Tab/Space/Enter support, and visible labels under text scaling. |
+| W3C WCAG 2.2 (Recommendation & Understanding SC 1.4.10, 2.4.11, 2.5.8) | https://www.w3.org/TR/WCAG22/ ; https://www.w3.org/WAI/WCAG22/Understanding/reflow.html ; https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html ; https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html | 25 Dec 2026 | Accessed directly (official W3C standard) | SC 1.4.10 requires single-direction reflow down to 320 CSS px without horizontal page scrolling; SC 2.4.11 requires focused controls not to be obscured behind sticky headers/bottom bars (use `scroll-padding`); SC 2.5.8 sets minimum 24×24 px target size (aiming for ≥44×44 px on primary touch targets). |
+| MDN — `scrollbar-width` CSS property | https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scrollbar-width | 25 Dec 2026 | Accessed directly (official technical reference) | Documents `scrollbar-width: none` hides scrollbar appearance while keeping scrollability, **explicitly warns that hiding scrollbars can negatively impact accessibility**, and notes Chromium/WebKit `::-webkit-scrollbar` interaction. |
+| ORINDLE repository (`app/`, `components/`, `lib/`, `supabase/migrations/`, `middleware.ts`, `tests/`) | Local checkout `/home/user/orindle` at `81212f17bd8f4a6d8b1e0c01957234a308a46542` | 25 Dec 2026 | Direct code inspection | Confirmed exact schema, RLS policies, `SECURITY DEFINER` functions, Razorpay fail-closed gate, CSP nonce setup, and existing test harnesses. |
 
-Not yet done (honest gap): a live, signed-in walkthrough of olx.in on desktop/mobile, and the
-second and third competitor reviews the brief asks for. Those need a browser session and are
-listed as open in `IMPLEMENTATION_STATUS.md`. No OLX UI claim beyond the two help articles above is made here.
+## 2. Patterns Adapted (Without Copying Brand Assets or Adding Fake Capabilities)
 
-## 2. Patterns adopted and why
-
-| Pattern | Evidence | Applied to ORINDLE as |
+| Pattern | Source evidence | ORINDLE application |
 |---|---|---|
-| "My Ads" grouped by real lifecycle state (live / pending review / inactive / rejected) | OLX help: Active, Pending, Moderated, Inactive | My Listings groups: All · Active · Under review · Drafts & inactive, mapped onto real statuses (see §3) |
-| Posting as ordered steps ending in a review step | OLX help steps 1–7 | Post an Ad wizard (planned, Phase E); submission still goes to `pending_review` only |
-| Compact, icon-led header for signed-in users | Common marketplace pattern; brief §5 | Desktop: icon My listings, Inquiries (real count), profile menu, Post an Ad |
-| Fixed bottom bar with a raised primary action on phones | Android compact navigation guidance (developer.android.com) | Mobile five-item bar with centred Post an Ad; Profile opens a sheet |
-| One navigation system per viewport; no repeated account row | Brief §5.4; Nielsen heuristic 4 (consistency) | Removed the account-wide nav row from every account page |
-| Visible focus only for keyboard users | WCAG 2.2 focus visible; owner request | Pointer taps set an input-mode flag; the decorative white box is hidden for pointer input, full ring kept for keyboard |
+| Visible status badges + plain-language rejection reason + contextual actions with confirmation for destructive actions | OLX India Help Center (My Ads, Edit/Delete/Sold, Moderation) | `/my-listings`: image-first listing cards, exact ORINDLE status badges, visible reviewer notes (never hidden in tooltips), contextual action menu exposing only `ACTIONS[status]`, and confirmation dialog for Delete (`archive`) and Mark sold (`sold`). |
+| All + focused lifecycle filters without horizontal tab overflow | OLX India Help Center + WCAG 2.2 SC 1.4.10 reflow | `/my-listings`: exactly three responsive segmented tabs (`All`, `Active`, `Under review`) fitting cleanly down to 320px; drafts, paused, rejected, sold, expired and removed listings remain accessible in `All` with zero records deleted. |
+| Two-pane inbox list + detail with clear reading hierarchy and responsive mobile list→detail navigation | Gmail reading pane (official docs) + WhatsApp Web layout pattern (secondary walkthrough) | `/enquiries`: desktop two-pane inbox (left searchable Received/Sent list, right selected enquiry detail with participant header, listing context, directional message card, and real contact/status actions); mobile dedicated list → detail view with Back control and URL deep-linking. **Strictly one-record enquiry model — no fake composer, delivery ticks, online presence, or multi-message chat.** |
+| Image-led saved collection distinguishing available vs unavailable listings | OLX India Help Center (Favourites) + ORINDLE public `ListingCards` | `/favourites`: responsive image-first card grid using real public listing fields via RLS-safe query, calm non-linked unavailable state when listing is no longer public, keyboard-accessible remove via `setFavourite`, and honest empty state. |
+| Grouped profile editor with explicit public vs private separation and live public preview | WCAG 2.2 forms & labels + ORINDLE privacy model (`public_profiles` vs `private_contacts`) | `/profile`: top identity & live public preview card (initials avatar, no fabricated photo upload) + structured sections (Public profile, About, Location, Contact preferences, Enquiry notifications) keeping email private and preserving exact `updateProfile` semantics. |
+| Transparent, low-friction, no-dark-pattern two-plan comparison with contextual purchase CTA | ORINDLE `lib/marketplace.ts` + FTC/consumer clarity + WCAG 2.2 | `/subscription`: aligned Free and Premium cards sourced from `lib/marketplace.ts`, Subscribe to Premium / status control directly inside the Premium card, strict respect for `paymentsGate()` (disabled with plain explanation when closed), explicit recurring billing, cancellation, and direct buyer–seller terms. |
+| Real time-series visualization with accessible text/table equivalent and honest empty/gated states | WCAG 2.2 non-text contrast & alternatives + ORINDLE `listing_view_daily` and `enquiries` schema | `/analytics`: preserves Premium gate (no data leaked to Free users), displays genuine 30-day continuous daily views + enquiries SVG chart (no new dependency, distinct color + stroke/marker), accessible daily data table disclosure, and responsive per-listing performance list. |
+| Grouped settings centre with separated danger zone and explicit confirmation | WCAG 2.2 accessible forms/dialogs + ORINDLE account actions | `/settings`: compact overview jump links, separate Account/Security, Privacy & Data, Session/Sign out (never nested in another form), and separated Danger Zone with consequence copy and explicit deactivation confirmation dialog. |
+| Hidden visual scrollbars without breaking scrolling or accessibility | Owner visual requirement + MDN `scrollbar-width` warning + WCAG 2.2 SC 1.4.10 & 2.4.11 | Hide scrollbar tracks/thumbs visually across `html` and internal scroll containers (`scrollbar-width: none` + `::-webkit-scrollbar { display: none }`), NEVER use `overflow: hidden` on `html`/`body`, fix all horizontal overflow at its source, add `tabIndex={0}` + `aria-label` + visible item counts/affordances on internal scroll regions, and set `scroll-padding` above/below so focused items are never obscured. |
 
-## 3. Decisions taken in this slice
+## 3. Concrete Implementation Decision per Page
 
-1. **Status groups.** `All` = every status except `archived` (existing behaviour). `Active` = `published`.
-   `Under review` = `pending_review`. `Drafts & inactive` = `draft`, `paused`, `rejected`, `sold`, `expired`, `removed`.
-   Every row still shows its exact status badge. `rejected` is grouped with inactive because it needs owner action
-   rather than review; this is a judgement call the owner may change in one line (`lib/listing-groups.ts`).
-2. **Inquiries badge.** The enquiry status enum is `new | read | replied | closed` (`supabase/migrations/20261222000001_schema.sql`).
-   `new` on the seller's own rows is the only robust "unread" meaning, and `set_enquiry_status` can move it to `read`.
-   The badge therefore counts `status = 'new'` for `seller_id = viewer`. A failed lookup shows no badge (logged), never an invented number.
-3. **Account navigation source of truth.** `lib/account-menu.ts` holds the six destinations in the specified order
-   (Favourites, Profile, Subscription, Billing, Analytics, Settings). Desktop menu and mobile sheet both read it.
-4. **Sign-out** reuses the existing `signOut` server action; no new auth path.
-5. **No new routes.** No dashboard/home page was created; `/admin/**` was not touched.
-6. **Payments.** Not changed in this slice. See `docs/repair/CHECKOUT_FAILURE_ROOT_CAUSE.md`.
+1. **`/my-listings`**: Replace plain quota banner, 4th tab (`Drafts & inactive`), and bare list rows with a compact workspace header (`Post an Ad` CTA), real allowance progress module from `my_plan()`, 3 equal-width non-scrolling segmented tabs (`All`, `Active`, `Under review`), and image-first listing cards with visible reviewer notes and accessible contextual actions + delete/sold confirmation dialog. No listings are deleted; drafts/inactive/rejected/sold/expired/removed listings remain accessible via `All` (and legacy `?group=inactive` falls back safely to `all`).
+2. **`/enquiries`**: Replace stacked Received/Sent cards with a calm two-pane inbox on wide screens (≥900px) and a natural single-flow list→detail view on mobile (<900px) using URL query state (`?scope=received|sent&id=<uuid>&q=<query>`). Enrich server query via `asViewer` to fetch safe participant names from `public.public_profiles` and live listing availability from `public.listings` under RLS. Expose only real email (`mailto:`) or phone (`tel:`) reply actions for Received enquiries, explicit `Mark read / replied / closed` transitions via `updateEnquiry`, and zero fabricated chat/messaging controls.
+3. **`/favourites`**: Replace plain text rows with an image-first responsive card grid matching ORINDLE's public `ListingCards`. Query `public.my_favourites()` left-joined to publicly visible `public.listings` (`status = 'published' and coalesce(expires_at > now(), true)`) and `public.categories` under `asViewer` (requiring **no database migration**). Unavailable items render a calm non-linked state with safe remove via `setFavourite`.
+4. **`/profile`**: Replace plain vertical form with a two-column workspace: top/left live public profile identity & preview card (initials avatar, `@username`, location, View public profile link, explicit public vs private explanation) and grouped sections (Public profile, Location, Contact preferences, Enquiry notifications) with visible labels, helper text, validation preservation, and single `Save profile` action via `updateProfile`.
+5. **`/subscription`**: Replace detached status panel and static plan cards with a clear current-plan bar, two well-aligned Free & Premium cards sourced from `lib/marketplace.ts`, contextual Subscribe / status / cancel control directly inside the Premium card honoring `paymentsGate()` fail-closed behavior, and plain-language recurring billing, cancellation, and direct buyer–seller deal disclosure.
+6. **`/analytics`**: Keep strict Premium gate (Free users see benefit explanation + `/subscription` CTA, zero analytics data). For Premium sellers, compute genuine 30-day continuous daily views (`listing_view_daily`) and enquiries (`enquiries`) series plus real totals and per-listing performance rows via `asViewer`. Render responsive custom SVG dual-series chart (Forest line + Lime/Info dashed line + markers), accessible daily data table disclosure, honest empty/partial states, and responsive stacked per-listing cards on mobile.
+7. **`/settings`**: Reorganize stacked forms into a clear settings centre with owner-only account identity strip, quick anchor index, legal notice banner (when pending), Profile visibility shortcut card, Account & Security group (Email + Password), Privacy & Data group (JSON export + privacy request + policy status), standalone Sign out card, and visually separated Danger Zone for account deactivation with explicit confirmation dialog.
 
-## 4. Provider decision (payments) — status
+## 4. Payment Provider Status (Unchanged — Fail-Closed)
 
-- Dodo Payments: the repo already records (`docs/design/STAGE_6_RESEARCH_AND_DECISIONS.md`, `docs/repair/RESEARCH_REGISTER.md`) that
-  Dodo's merchant policy was reviewed and no written approval exists for ORINDLE's marketplace model. **Dodo is not integrated and must not be enabled**
-  without written eligibility confirmation from Dodo for this exact model. This slice does not change that.
-- Razorpay: the code path exists behind a fail-closed gate. Live mode requires `APP_ENV=production`, `RAZORPAY_MODE=live`,
-  full credentials and a recorded `RAZORPAY_APPROVAL_REF`. Whether that gate is open in production could not be confirmed without reading
-  encrypted values; see the root-cause report. **The owner must confirm the provider choice and the approval status in writing.**
-
-## 5. Competitor and standards sources to complete (not yet fetched)
-
-- Baymard mobile product-list and filtering research; NN/g ten usability heuristics; W3C WCAG 2.2; Android navigation bar guidance.
-  These are cited as standards only where a pattern is applied above. Full review is pending.
+- **Current implementation**: Razorpay Subscriptions (`lib/billing/razorpay.ts`, `/api/billing/{checkout,verify,cancel}`, `/api/webhooks/razorpay`), gated by `paymentsGate()`. Dodo Payments remains disabled (no written eligibility confirmation for ORINDLE's marketplace model).
+- **Gate state**: Fail-closed when credentials, mode consistency, or written approval reference are absent. No live charge or provider switch is performed in this UI redesign.
