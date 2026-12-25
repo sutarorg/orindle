@@ -9,6 +9,12 @@ type CheckoutProps = {
   keyId: string;
   /** Resume state: the stored idempotency key and, once created, the provider subscription id. */
   resume?: { idempotencyKey: string; providerSubscriptionId: string | null };
+  /** Optional button label override (preserves default for existing callers). */
+  buttonLabel?: string;
+  /** Optional CSS class override. */
+  buttonClassName?: string;
+  /** Whether to render the inline direct-deal reminder under the button. */
+  showDirectDealNote?: boolean;
 };
 
 type Status = { kind: 'idle' | 'busy' | 'info' | 'error'; message: string };
@@ -23,8 +29,8 @@ function loadCheckout(nonce?: string): Promise<NonNullable<Window['Razorpay']>> 
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
     if (nonce) script.setAttribute('nonce', nonce);
-    script.onload = () => (window.Razorpay ? resolve(window.Razorpay) : reject(new Error('checkout_unavailable')));
-    script.onerror = () => reject(new Error('checkout_unavailable'));
+    script.onload = () => (window.Razorpay ? resolve(window.Razorpay) : reject(new Error('ORD:checkout_script')));
+    script.onerror = () => reject(new Error('ORD:checkout_script'));
     document.head.appendChild(script);
   });
 }
@@ -33,7 +39,14 @@ function loadCheckout(nonce?: string): Promise<NonNullable<Window['Razorpay']>> 
  * Opens Razorpay Subscription Checkout. The browser only ever holds the key id and the
  * provider subscription id created by the server; success here still requires server verification.
  */
-export function CheckoutButton({ nonce, keyId, resume }: CheckoutProps) {
+export function CheckoutButton({
+  nonce,
+  keyId,
+  resume,
+  buttonLabel = 'Subscribe to Premium · ₹499/month',
+  buttonClassName = 'acct-btn acct-btn-primary',
+  showDirectDealNote = false,
+}: CheckoutProps) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>({ kind: 'idle', message: '' });
 
@@ -68,19 +81,26 @@ export function CheckoutButton({ nonce, keyId, resume }: CheckoutProps) {
       });
       const data = (await response.json()) as { keyId?: string; providerSubscriptionId?: string; message?: string };
       if (!response.ok || !data.keyId || !data.providerSubscriptionId) {
-        setStatus({ kind: 'error', message: data.message ?? 'Premium checkout could not be started. Nothing was charged.' });
+        setStatus({
+          kind: 'error',
+          message: data.message ?? `Premium checkout could not be started (HTTP ${response.status}). Nothing was charged.`,
+        });
         return;
       }
       await openWith(data.keyId, data.providerSubscriptionId);
-    } catch {
-      setStatus({ kind: 'error', message: 'Premium checkout could not be started. Nothing was charged.' });
+    } catch (error) {
+      const code = error instanceof Error && error.message.startsWith('ORD:') ? ` (${error.message})` : '';
+      setStatus({
+        kind: 'error',
+        message: `Premium checkout could not be started${code}. Nothing was charged.`,
+      });
     }
   };
 
-  const openWith = async (keyId: string, subscriptionId: string) => {
+  const openWith = async (checkoutKeyId: string, subscriptionId: string) => {
     const Razorpay = await loadCheckout(nonce);
     const instance = new Razorpay({
-      key: keyId,
+      key: checkoutKeyId,
       subscription_id: subscriptionId,
       name: 'ORINDLE',
       description: 'Premium · ₹499/month',
@@ -94,17 +114,37 @@ export function CheckoutButton({ nonce, keyId, resume }: CheckoutProps) {
     setStatus({ kind: 'info', message: 'Complete the payment in the secure window. You can close it without being charged.' });
   };
 
-  return <div>
-    <button className="button button-lime" onClick={() => void open()} disabled={status.kind === 'busy'}>
-      {status.kind === 'busy' ? 'Opening…' : 'Start Premium · ₹499/month'}
-    </button>
-    {status.message && <p role={status.kind === 'error' ? 'alert' : 'status'} className={status.kind === 'error' ? 'form-message form-message-error' : 'form-message form-message-ok'} style={{ marginTop: 12 }}>{status.message}</p>}
-    <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>Buyers pay sellers directly — ORINDLE never handles purchase payments. This subscription is only for your ORINDLE Premium plan.</p>
-  </div>;
+  return (
+    <div style={{ display: 'grid', gap: 10 }}>
+      <button
+        type="button"
+        className={buttonClassName}
+        onClick={() => void open()}
+        disabled={status.kind === 'busy'}
+        aria-busy={status.kind === 'busy'}
+      >
+        {status.kind === 'busy' ? 'Opening secure checkout…' : buttonLabel}
+      </button>
+      {status.message && (
+        <p
+          role={status.kind === 'error' ? 'alert' : 'status'}
+          className={`acct-alert ${status.kind === 'error' ? 'acct-alert-danger' : 'acct-alert-info'}`}
+          style={{ margin: 0 }}
+        >
+          {status.message}
+        </p>
+      )}
+      {showDirectDealNote && (
+        <p className="acct-card-desc" style={{ margin: 0 }}>
+          Buyers pay sellers directly — ORINDLE never handles purchase payments. This subscription is only for your ORINDLE Premium plan.
+        </p>
+      )}
+    </div>
+  );
 }
 
 /** Cancels at the end of the paid period only; no refund is implied. */
-export function CancelButton() {
+export function CancelButton({ buttonClassName = 'acct-btn acct-btn-outline' }: { buttonClassName?: string } = {}) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>({ kind: 'idle', message: '' });
   const cancel = async () => {
@@ -115,13 +155,23 @@ export function CancelButton() {
       setStatus({ kind: response.ok ? 'info' : 'error', message: data.message ?? 'The subscription could not be changed. Nothing was changed.' });
       router.refresh();
     } catch {
-      setStatus({ kind: 'error', message: 'The subscription could not be changed. Nothing was changed.' });
+      setStatus({ kind: 'error', message: 'The subscription could not be changed due to a connection problem. Nothing was changed.' });
     }
   };
-  return <div>
-    <button className="button button-outline" onClick={() => void cancel()} disabled={status.kind === 'busy'}>
-      {status.kind === 'busy' ? 'Cancelling…' : 'Cancel at period end'}
-    </button>
-    {status.message && <p role={status.kind === 'error' ? 'alert' : 'status'} className={status.kind === 'error' ? 'form-message form-message-error' : 'form-message form-message-ok'} style={{ marginTop: 12 }}>{status.message}</p>}
-  </div>;
+  return (
+    <div style={{ display: 'grid', gap: 10 }}>
+      <button type="button" className={buttonClassName} onClick={() => void cancel()} disabled={status.kind === 'busy'} aria-busy={status.kind === 'busy'}>
+        {status.kind === 'busy' ? 'Updating…' : 'Cancel at period end'}
+      </button>
+      {status.message && (
+        <p
+          role={status.kind === 'error' ? 'alert' : 'status'}
+          className={`acct-alert ${status.kind === 'error' ? 'acct-alert-danger' : 'acct-alert-info'}`}
+          style={{ margin: 0 }}
+        >
+          {status.message}
+        </p>
+      )}
+    </div>
+  );
 }
